@@ -1,0 +1,3206 @@
+ <!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- =====================================================================
+       SEO COMPLET & RÉFÉRENCEMENT NATUREL (GOOGLE, BING, RÉSEAUX SOCIAUX)
+  ====================================================================== -->
+  <title>Premium Agency | Réinventez Votre Marque — Marketing Digital, Studio Live & Encoche Bleue à Lomé</title>
+  <meta name="description" content="Premium Agency propulse la visibilité des entreprises au Togo : création de sites web pro & e-commerce, studio Live & Podcast 4K, obtention de l'encoche bleue (WhatsApp, Facebook, Instagram, TikTok) et SEO/SEA." />
+  <meta name="keywords" content="Premium Agency, agence marketing digital Lomé, encoche bleue WhatsApp Facebook Instagram TikTok Togo, création site web Lomé, studio podcast Lomé, live boosté, SEO SEA Togo, Rue 304 TOT Lomé" />
+  <meta name="author" content="Premium Agency" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0B132B" />
+  <link rel="canonical" href="https://www.premium-agency.tg/" />
+
+  <!-- FAVICON CHROME & NAVIGATEURS -->
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/logos/favicon.svg" />
+
+  <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Premium Agency" />
+  <meta property="og:title" content="Premium Agency | Réinventez Votre Marque — Studio Live, Web & Encoche Bleue" />
+  <meta property="og:description" content="Sites web haute conversion, studio Live interactif, obtention de l'encoche bleue (WhatsApp, Meta, TikTok) et jusqu'à 40 000 partages par mois." />
+  <meta property="og:url" content="https://www.premium-agency.tg/" />
+  <meta property="og:image" content="assets/images/affiche-1.jpg" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Premium Agency | Réinventez Votre Marque" />
+  <meta name="twitter:description" content="Agence 360° de marketing digital, création web, certification encoche bleue et studio Live à Lomé." />
+  <meta name="twitter:image" content="assets/images/affiche-1.jpg" />
+
+  <!-- Données Structurées Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Premium Agency",
+    "slogan": "Réinventez Votre Marque",
+    "description": "Agence de marketing digital, communication, création de sites web, studio Live & Podcast et obtention de l'encoche bleue à Lomé, Togo.",
+    "telephone": "+228 73 22 39 39",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rue 304 TOT (à côté de AKAM BTP Ingénierie)",
+      "addressLocality": "Lomé",
+      "addressCountry": "TG"
+    },
+    "areaServed": ["Togo", "Afrique de l'Ouest", "International"],
+    "priceRange": "59 900 F CFA - 240 900 F CFA"
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B132B',
+              darker: '#070D1F',
+              red: '#B91C1C',
+              redHover: '#991B1B',
+              light: '#F4F5F7',
+              muted: '#8E929B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Feuille de style externe -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- =====================================================================
+       STYLES UNIFIÉS : CARROUSEL 4K + LIVE TIKTOK + ENCOCHE BLEUE + OUTILS
+  ====================================================================== -->
+  <style>
+    /* --- BANDEAU LIVE DYNAMIQUE --- */
+    .pa-live-banner {
+      background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 50%, #7F1D1D 100%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pa-live-pill {
+      background: #ffffff;
+      color: #B91C1C;
+      font-weight: 800;
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- CARROUSEL DIFFUSION 4K --- */
+    .broadcast-hero {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 116px);
+      min-height: 520px;
+      max-height: 880px;
+      overflow: hidden;
+      background-color: #070D1F;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+    }
+    .bh-track { position: relative; width: 100%; height: 100%; }
+    .bh-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 1;
+      transition: opacity 0.8s ease-in-out, visibility 0.8s;
+    }
+    .bh-slide.active { opacity: 1; visibility: visible; z-index: 2; }
+    .bh-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .bh-slide.active .bh-zoom { animation: bhSmoothScale 9s ease-out forwards; }
+    @keyframes bhSmoothScale { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
+    .bh-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 13, 31, 0.92) 0%, rgba(11, 19, 43, 0.58) 50%, rgba(11, 19, 43, 0.18) 100%),
+        linear-gradient(0deg, rgba(7, 13, 31, 0.96) 0%, rgba(7, 13, 31, 0.15) 35%, rgba(7, 13, 31, 0.3) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .bh-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 24px 75px 24px;
+    }
+    .bh-meta { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; opacity: 0; transform: translateY(18px); }
+    .bh-live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 0 12px #EF4444;
+      animation: bhPulse 1.5s infinite;
+    }
+    @keyframes bhPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
+    .bh-category {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #F87171;
+    }
+    .bh-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 4.3vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 760px;
+      margin: 0 0 16px 0;
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    .bh-subtitle {
+      font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+      line-height: 1.6;
+      color: #CBD5E1;
+      max-width: 600px;
+      margin: 0 0 30px 0;
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    .bh-cta-group { display: flex; flex-wrap: wrap; gap: 14px; opacity: 0; transform: translateY(22px); }
+    .bh-slide.active .bh-meta      { animation: bhReveal 0.6s 0.1s forwards; }
+    .bh-slide.active .bh-title     { animation: bhReveal 0.6s 0.25s forwards; }
+    .bh-slide.active .bh-subtitle  { animation: bhReveal 0.6s 0.4s forwards; }
+    .bh-slide.active .bh-cta-group { animation: bhReveal 0.6s 0.55s forwards; }
+    @keyframes bhReveal { to { opacity: 1; transform: translateY(0); } }
+    .bh-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 9999px;
+      background: #B91C1C;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(185, 28, 28, 0.35);
+      transition: all 0.25s ease;
+    }
+    .bh-btn-primary:hover { background: #991B1B; transform: translateY(-2px); }
+    .bh-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 26px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .bh-btn-glass:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+    .bh-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(11, 19, 43, 0.55);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+    .bh-arrow:hover { background: #B91C1C; border-color: #B91C1C; transform: translateY(-50%) scale(1.08); }
+    .bh-prev { left: 20px; }
+    .bh-next { right: 20px; }
+    .bh-console {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      background: linear-gradient(0deg, rgba(7, 13, 31, 0.98) 0%, rgba(11, 19, 43, 0.72) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+    }
+    .bh-console-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .bh-chapters { display: flex; flex: 1; gap: 16px; }
+    .bh-chapter {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.55);
+      transition: color 0.3s;
+    }
+    .bh-chapter.active, .bh-chapter:hover { color: #ffffff; }
+    .bh-chapter-label {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bh-bar-bg { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.18); border-radius: 3px; overflow: hidden; }
+    .bh-bar-fill { width: 0%; height: 100%; background: #B91C1C; }
+    .bh-deck-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .bh-counter { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; color: #CBD5E1; margin-right: 4px; }
+    .bh-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .bh-icon-btn:hover { background: #B91C1C; border-color: #B91C1C; }
+
+    /* --- RUBAN DÉFILANT INFINI (MARQUEE 4K) --- */
+    .pa-marquee-wrap {
+      background: #B91C1C;
+      color: #ffffff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .pa-marquee-track { display: inline-block; animation: paMarqueeScroll 26s linear infinite; }
+    .pa-marquee-wrap:hover .pa-marquee-track { animation-play-state: paused; }
+    @keyframes paMarqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* --- PLATEAU LIVE INTERACTIF TYPE TIKTOK SUR LE SITE --- */
+    .pa-tiktok-live-shell {
+      background: #070D1F;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      box-shadow: 0 25px 55px rgba(7, 13, 31, 0.35);
+      color: #ffffff;
+    }
+    .pa-tl-stage {
+      position: relative;
+      background: #000000;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .pa-tl-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pa-tl-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,13,31,0.75) 0%, rgba(0,0,0,0.1) 38%, rgba(7,13,31,0.92) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .pa-tl-top {
+      position: relative;
+      z-index: 3;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pa-tl-bottom {
+      position: relative;
+      z-index: 3;
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pa-tl-chat-feed {
+      max-height: 185px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      max-width: 440px;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
+    }
+    .pa-tl-msg {
+      background: rgba(11, 19, 43, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .pa-tl-hearts-zone {
+      position: absolute;
+      right: 22px;
+      bottom: 85px;
+      width: 70px;
+      height: 260px;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .pa-floating-heart {
+      position: absolute;
+      bottom: 0;
+      font-size: 1.5rem;
+      animation: paHeartFloat 2.4s ease-out forwards;
+    }
+    @keyframes paHeartFloat {
+      0%   { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 1; }
+      50%  { transform: translateY(-120px) translateX(-14px) scale(1.15) rotate(-12deg); opacity: 0.9; }
+      100% { transform: translateY(-240px) translateX(12px) scale(1.3) rotate(10deg); opacity: 0; }
+    }
+
+    /* --- COMPARATEUR VISUEL AVANT / APRÈS --- */
+    .pa-ba-container {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      height: 360px;
+      margin: 28px auto 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(11, 19, 43, 0.22);
+      border: 2px solid rgba(11, 19, 43, 0.14);
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+    .pa-ba-side {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 36px;
+      pointer-events: none;
+    }
+    .pa-ba-after { z-index: 1; background: linear-gradient(135deg, #070D1F 0%, #0B132B 60%, #7F1D1D 100%); color: #ffffff; }
+    .pa-ba-before { z-index: 2; background: #E2E8F0; color: #334155; clip-path: inset(0 50% 0 0); will-change: clip-path; }
+    .pa-ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #ffffff;
+      z-index: 10;
+      transform: translateX(-50%);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+    .pa-ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #B91C1C;
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* --- LECTEUR PODCAST AUDIO --- */
+    .pa-audio-card {
+      margin-top: 28px;
+      background: #0B132B;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 15px 35px rgba(11, 19, 43, 0.12);
+    }
+    .pa-audio-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #B91C1C;
+      color: #ffffff;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .pa-audio-btn:hover { background: #991B1B; transform: scale(1.06); }
+    .pa-audio-bar { flex: 1; min-width: 180px; height: 6px; background: rgba(255, 255, 255, 0.16); border-radius: 999px; overflow: hidden; cursor: pointer; }
+    .pa-audio-fill { width: 0%; height: 100%; background: #EF4444; transition: width 0.15s linear; }
+
+    /* --- SIMULATEUR DE PACK, ROI & DEVIS --- */
+    .pa-sim-box {
+      background: linear-gradient(135deg, #0B132B 0%, #070D1F 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 26px;
+      color: #ffffff;
+      margin-bottom: 36px;
+      box-shadow: 0 20px 40px rgba(11, 19, 43, 0.14);
+    }
+    .pa-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
+    .pa-sim-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .pa-sim-select option { background: #0B132B; color: #ffffff; }
+    .pa-sim-result {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(185, 28, 28, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pa-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 32px; }
+    .pa-tool-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 20px; padding: 26px; box-shadow: 0 10px 30px rgba(11, 19, 43, 0.05); }
+    .pa-range { width: 100%; accent-color: #B91C1C; cursor: pointer; }
+
+    /* --- BOUTON WHATSAPP FLOTTANT & TOAST LIVE --- */
+    .pa-wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #16A34A;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 9999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.38);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .pa-wa-float:hover { background: #15803D; transform: translateY(-3px); }
+    .pa-wa-badge { position: absolute; top: -3px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: #EF4444; border: 2px solid #ffffff; }
+    .pa-toast {
+      position: fixed;
+      left: 20px;
+      bottom: 24px;
+      z-index: 43;
+      max-width: 310px;
+      background: #0B132B;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-left: 4px solid #B91C1C;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 15px 35px rgba(7, 13, 31, 0.35);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pa-toast.show { transform: translateY(0); opacity: 1; }
+
+    /* --- RESPONSIVE MOBILE --- */
+     .pa-mobile-dock, .pa-mobile-packs { display: none; }
+.pa-desktop-table { display: block; }
+    @media (max-width: 768px) {
+      #carouselTrack, .carousel-container, section:has(#carouselTrack) { max-width: 100vw; overflow-x: hidden; }
+      [id*="carousel"] button, [id*="carousel"] [role="tab"] { font-size: 10px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+      .broadcast-hero { height: 78vh; min-height: 480px; }
+      .bh-arrow, .bh-counter, .pa-wa-text { display: none; }
+      .bh-chapter-label { font-size: 0.65rem; }
+      .pa-ba-container { height: 280px; }
+      .pa-wa-float { bottom: 76px; right: 14px; padding: 11px 14px; }
+      .pa-toast { left: 12px; right: 72px; bottom: 76px; max-width: none; }
+      .pa-desktop-table { display: none !important; }
+      .pa-mobile-dock {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 44;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: #070D1F;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .pa-dock-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 4px;
+        border-radius: 10px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #E2E8F0;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .pa-dock-btn.primary { background: #B91C1C; color: #ffffff; }
+      .pa-mobile-packs { display: block; margin-bottom: 24px; }
+      .pa-mp-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
+      .pa-mp-tab {
+        padding: 8px 14px;
+        border-radius: 9999px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        border: 1px solid #CBD5E1;
+        background: #F8FAFC;
+        color: #0B132B;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .pa-mp-tab.active { background: #B91C1C; border-color: #B91C1C; color: #ffffff; }
+      .pa-mp-card {
+        margin-top: 12px;
+        background: #0B132B;
+        color: #ffffff;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 12px 28px rgba(11, 19, 43, 0.16);
+      }
+      body { padding-bottom: 64px; }
+    }
+  </style>
+</head>
+<body class="bg-brand-light text-slate-900 antialiased selection:bg-brand-red selection:text-white">
+
+  <!-- =====================================================================
+       0. BANDEAU DYNAMIQUE "EN DIRECT / STUDIO LIVE"
+  ====================================================================== -->
+  <div id="paLiveBanner" class="pa-live-banner"></div>
+
+  <!-- =====================================================================
+       BARRE SUPÉRIEURE RÉSEAUX SOCIAUX & CONTACT DIRECT
+  ====================================================================== -->
+  <div class="bg-brand-dark text-slate-300 text-xs border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="tel:+22873223939" class="hover:text-white font-semibold flex items-center gap-1.5 transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="js-phone-display">+228 73 22 39 39</span>
+        </a>
+        <span class="hidden sm:inline text-white/20">|</span>
+        <span class="hidden sm:inline text-slate-400">Rue 304 TOT (à côté AKAM BTP), Lomé</span>
+      </div>
+
+      <div class="flex items-center gap-3.5 font-medium">
+        <a data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-white transition">Facebook</a>
+        <a data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-white transition">Instagram</a>
+        <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok" class="hover:text-white transition">TikTok</a>
+        <a data-social="youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube" class="hover:text-white transition">YouTube</a>
+        <a data-social="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" class="hidden sm:inline hover:text-white transition">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER ÉDITORIAL + MENU HAMBURGER CIRCULAIRE
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-brand-light/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      
+      <!-- Logo Premium Agency -->
+      <a href="#top" class="flex items-center group" aria-label="Premium Agency Accueil">
+        <svg class="h-11 sm:h-12 w-auto transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 385 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 12H52C66.3594 12 78 23.6406 78 38C78 52.3594 66.3594 64 52 64H30V86L12 74V12Z" fill="#0B132B"/>
+          <path d="M30 28H50C55.5228 28 60 32.4772 60 38C60 43.5228 55.5228 48 50 48H30V28Z" fill="#F4F5F7"/>
+          <text x="155" y="34" fill="#0B132B" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="14" letter-spacing="3.5">AGENCY</text>
+          <text x="86" y="66" fill="#0B132B" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="36" letter-spacing="1.5">REMIUM</text>
+          <rect x="248" y="14" width="2.2" height="68" fill="#0B132B"/>
+          <text x="262" y="33" fill="#1E293B" font-family="Inter, sans-serif" font-weight="500" font-size="13.5">Reinventez</text>
+          <text x="262" y="52" fill="#1E293B" font-family="Inter, sans-serif" font-weight="500" font-size="13.5">Votre</text>
+          <text x="262" y="71" fill="#B91C1C" font-family="Inter, sans-serif" font-weight="700" font-size="13.5">Marque</text>
+        </svg>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-700" aria-label="Navigation principale">
+        <a href="#live-tv" class="text-brand-red font-bold flex items-center gap-1.5 hover:opacity-80 transition">
+          <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span> Live Direct
+        </a>
+        <a href="#vision" class="hover:text-brand-red transition">L'Agence</a>
+        <a href="#studio" class="hover:text-brand-red transition">Studio & Médias</a>
+        <a href="#encoche-bleue" class="hover:text-brand-red transition">Encoche Bleue ✓</a>
+        <a href="#packs" class="hover:text-brand-red transition">Les 5 Packs</a>
+      </nav>
+
+      <!-- Actions Header : CTA rapide + Bouton Sommaire -->
+      <div class="flex items-center gap-3">
+        <a href="#audit" class="hidden sm:inline-flex btn-pill-red items-center gap-3 pl-5 pr-2 py-2 rounded-full font-display font-bold text-xs shadow">
+          <span>Audit Gratuit</span>
+          <span class="arrow-circle w-6 h-6 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+        </a>
+        <button onclick="toggleDrawer(true)" aria-label="Ouvrir le menu sommaire" class="w-11 h-11 rounded-full bg-white shadow-md border border-slate-200/80 flex items-center justify-center text-brand-dark hover:border-brand-red hover:rotate-90 transition-all duration-300 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       CARROUSEL + DIFFUSION 4K PLEIN ÉCRAN
+  ====================================================================== -->
+  <section class="broadcast-hero" id="broadcastCarousel" aria-label="Diffusion en direct et à la une">
+    <div class="bh-track">
+
+      <!-- SLIDE 1 : DIFFUSION VIDÉO PLEIN ÉCRAN -->
+      <div class="bh-slide active" data-duration="9000" data-label="01 • SPOT VIDÉO">
+        <video class="bh-media" autoplay muted loop playsinline poster="assets/images/affiche-1.jpg">
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-architecture-house-with-pool-27501-large.mp4" type="video/mp4">
+        </video>
+        <div class="bh-vignette"></div>
+        <div class="bh-content">
+          <div class="bh-meta">
+            <span class="bh-live-dot"></span>
+            <span class="bh-category">DIFFUSION SOUSCRIPTEUR • À LA UNE</span>
+          </div>
+          <h2 class="bh-title">Propulsez Votre Marque en Direct & en 4K</h2>
+          <p class="bh-subtitle">Suivez nos directs gratuits interactifs, obtenez votre encoche bleue officielle (WhatsApp, Meta, TikTok) et réservez votre passage plateau.</p>
+          <div class="bh-cta-group">
+            <a href="#live-tv" class="bh-btn-primary">Regarder le Live Direct →</a>
+            <button type="button" onclick="openAdModal()" class="bh-btn-glass cursor-pointer">Diffuser votre pub ici</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 : ENCOCHE BLEUE & CERTIFICATION -->
+      <div class="bh-slide" data-duration="6500" data-label="02 • ENCOCHE BLEUE">
+        <img class="bh-media bh-zoom" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1920&q=85" alt="Certification Encoche Bleue Réseaux Sociaux">
+        <div class="bh-vignette"></div>
+        <div class="bh-content">
+          <div class="bh-meta">
+            <span class="bh-category">CERTIFICATION OFFICIELLE • BADGE VÉRIFIÉ</span>
+          </div>
+          <h2 class="bh-title">Obtenez Votre Encoche Bleue (WhatsApp, Facebook, Instagram, TikTok)</h2>
+          <p class="bh-subtitle">Protégez votre marque contre l'usurpation et multipliez immédiatement la confiance de vos clients grâce au badge vérifié officiel.</p>
+          <div class="bh-cta-group">
+            <a href="#encoche-bleue" class="bh-btn-primary">Certifier mes comptes →</a>
+            <button type="button" onclick="openAdModal()" class="bh-btn-glass cursor-pointer">Devenir souscripteur</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 : VITRINE SOUSCRIPTEUR -->
+      <div class="bh-slide" data-duration="6500" data-label="03 • RÉSEAU MÉDIAS">
+        <img class="bh-media bh-zoom" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85" alt="Partenaire Business">
+        <div class="bh-vignette"></div>
+        <div class="bh-content">
+          <div class="bh-meta">
+            <span class="bh-category">ACTUALITÉ & RÉSEAU • EN CONTINU</span>
+          </div>
+          <h2 class="bh-title">40 000+ Partages Mensuels & Sites Haute Conversion</h2>
+          <p class="bh-subtitle">Lancements, promotions flash, événements et créations web professionnelles à Lomé et à l'international.</p>
+          <div class="bh-cta-group">
+            <a href="#packs" class="bh-btn-primary">Voir nos 5 Packs →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="bh-arrow bh-prev" id="bhPrev" aria-label="Précédent">&#10094;</button>
+    <button class="bh-arrow bh-next" id="bhNext" aria-label="Suivant">&#10095;</button>
+
+    <div class="bh-console">
+      <div class="bh-console-inner">
+        <div class="bh-chapters" id="bhChapters"></div>
+        <div class="bh-deck-controls">
+          <span class="bh-counter" id="bhCounter">01 / 03</span>
+          <button class="bh-icon-btn" id="bhMuteBtn" title="Son" aria-label="Activer ou couper le son">🔇</button>
+          <button class="bh-icon-btn" id="bhPlayPauseBtn" title="Pause / Lecture" aria-label="Lecture ou Pause">❚❚</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       RUBAN DÉFILANT INFINI (MARQUEE 4K)
+  ====================================================================== -->
+  <div class="pa-marquee-wrap">
+    <div class="pa-marquee-track">
+      <span>★ LIVE DIRECT INTERACTIF SUR LE SITE</span> &nbsp;&bull;&nbsp;
+      <span>OBTENTION ENCOCHE BLEUE (WHATSAPP • FACEBOOK • INSTAGRAM • TIKTOK)</span> &nbsp;&bull;&nbsp;
+      <span>40 000+ PARTAGES MENSUELS</span> &nbsp;&bull;&nbsp;
+      <span>SITES WEB & E-COMMERCE HAUTE CONVERSION</span> &nbsp;&bull;&nbsp;
+      <span>RUE 304 TOT LOMÉ</span> &nbsp;&bull;&nbsp;
+      <span>★ LIVE DIRECT INTERACTIF SUR LE SITE</span> &nbsp;&bull;&nbsp;
+      <span>OBTENTION ENCOCHE BLEUE (WHATSAPP • FACEBOOK • INSTAGRAM • TIKTOK)</span> &nbsp;&bull;&nbsp;
+      <span>40 000+ PARTAGES MENSUELS</span> &nbsp;&bull;&nbsp;
+      <span>SITES WEB & E-COMMERCE HAUTE CONVERSION</span> &nbsp;&bull;&nbsp;
+      <span>RUE 304 TOT LOMÉ</span> &nbsp;&bull;&nbsp;
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MENU DRAWER PLEIN ÉCRAN SOMBRE
+  ====================================================================== -->
+  <div id="fullscreen-drawer" class="fixed inset-0 z-50 bg-brand-dark text-white hidden flex-col justify-between p-6 sm:p-10 overflow-y-auto">
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
+      <svg class="h-10 w-auto" viewBox="0 0 385 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 12H52C66.3594 12 78 23.6406 78 38C78 52.3594 66.3594 64 52 64H30V86L12 74V12Z" fill="#FFFFFF"/>
+        <path d="M30 28H50C55.5228 28 60 32.4772 60 38C60 43.5228 55.5228 48 50 48H30V28Z" fill="#0B132B"/>
+        <text x="155" y="34" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="14" letter-spacing="3.5">AGENCY</text>
+        <text x="86" y="66" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="36" letter-spacing="1.5">REMIUM</text>
+        <rect x="248" y="14" width="2" height="68" fill="#FFFFFF"/>
+        <text x="262" y="33" fill="#E2E8F0" font-family="Inter, sans-serif" font-weight="500" font-size="13.5">Reinventez</text>
+        <text x="262" y="52" fill="#E2E8F0" font-family="Inter, sans-serif" font-weight="500" font-size="13.5">Votre</text>
+        <text x="262" y="71" fill="#EF4444" font-family="Inter, sans-serif" font-weight="700" font-size="13.5">Marque</text>
+      </svg>
+
+      <button onclick="toggleDrawer(false)" aria-label="Fermer le menu" class="w-11 h-11 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center text-white transition cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto my-auto py-6">
+      <span class="badge-red mb-5">SOMMAIRE</span>
+      <nav class="divide-y divide-white/10 border-t border-b border-white/10">
+        <a href="#live-tv" onclick="toggleDrawer(false)" class="py-3.5 flex items-center justify-between group">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-red-400">01</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-red-400 transition">🔴 Live Direct & Réservation Plateau</span>
+          </div>
+          <span class="text-slate-400 group-hover:translate-x-2 transition">→</span>
+        </a>
+        <a href="#encoche-bleue" onclick="toggleDrawer(false)" class="py-3.5 flex items-center justify-between group">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-blue-400">02</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-blue-400 transition">✓ Obtention Encoche Bleue</span>
+          </div>
+          <span class="text-slate-400 group-hover:translate-x-2 transition">→</span>
+        </a>
+        <a href="#vision" onclick="toggleDrawer(false)" class="py-3.5 flex items-center justify-between group">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-slate-400">03</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-red-400 transition">L'Agence & Vision</span>
+          </div>
+          <span class="text-slate-400 group-hover:translate-x-2 transition">→</span>
+        </a>
+        <a href="#studio" onclick="toggleDrawer(false)" class="py-3.5 flex items-center justify-between group">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-slate-400">04</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-red-400 transition">Studio Live & Podcast</span>
+          </div>
+          <span class="text-slate-400 group-hover:translate-x-2 transition">→</span>
+        </a>
+        <a href="#packs" onclick="toggleDrawer(false)" class="py-3.5 flex items-center justify-between group">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-slate-400">05</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-red-400 transition">Les 5 Packs & Tarifs</span>
+          </div>
+          <span class="text-slate-400 group-hover:translate-x-2 transition">→</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4">
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold">SUIVEZ PREMIUM AGENCY</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a data-social="facebook" href="#" target="_blank" rel="noopener" class="social-pill bg-white/10 hover:bg-brand-red text-white">Facebook</a>
+          <a data-social="instagram" href="#" target="_blank" rel="noopener" class="social-pill bg-white/10 hover:bg-brand-red text-white">Instagram</a>
+          <a data-social="tiktok" href="#" target="_blank" rel="noopener" class="social-pill bg-white/10 hover:bg-brand-red text-white">TikTok</a>
+          <a data-social="youtube" href="#" target="_blank" rel="noopener" class="social-pill bg-white/10 hover:bg-brand-red text-white">YouTube</a>
+          <a data-social="linkedin" href="#" target="_blank" rel="noopener" class="social-pill bg-white/10 hover:bg-brand-red text-white">LinkedIn</a>
+        </div>
+      </div>
+      <a href="#audit" onclick="toggleDrawer(false)" class="btn-pill-red inline-flex items-center justify-between gap-6 px-6 py-3.5 rounded-full font-display font-bold text-sm shadow-lg">
+        <span>Réserver mon audit gratuit</span>
+        <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         SECTION NOUVELLE : PLATEAU LIVE INTERACTIF (TYPE TIKTOK SUR LE SITE)
+    ====================================================================== -->
+    <section id="live-tv" class="py-16 sm:py-20 bg-brand-light px-4 sm:px-6 border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="badge-red">🔴 DIFFUSION DIRECTE & INTERACTIVE</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark leading-[1.1] mt-3">
+              Regardez nos Lives <span class="text-brand-muted">en direct sur le site.</span>
+            </h2>
+            <p class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">
+              Accès 100 % gratuit pour les spectateurs : envoyez des réactions en direct, posez vos questions dans le chat ou réservez votre propre passage en direct pour présenter votre entreprise.
+            </p>
+          </div>
+          <button type="button" onclick="openLiveBookingModal()" class="btn-pill-red inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm shadow-lg cursor-pointer">
+            <span>🎙️ Réserver ma place pour passer en Live</span>
+            <span class="arrow-circle w-8 h-8 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+          </button>
+        </div>
+
+        <!-- ÉCRAN LIVE INTERACTIF TYPE TIKTOK -->
+        <div class="pa-tiktok-live-shell">
+          <div class="pa-tl-stage" id="paLiveStage">
+            <!-- Flux Vidéo (Remplaçable par lien YouTube Live / Caméra Téléphone) -->
+            <div id="paLiveEmbedContainer" class="absolute inset-0 w-full h-full">
+              <video id="paLiveFallbackVideo" class="pa-tl-video" autoplay muted loop playsinline poster="assets/images/affiche-1.jpg">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-man-working-on-his-laptop-308-large.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="pa-tl-gradient"></div>
+
+            <!-- BARRE SUPÉRIEURE DU LIVE (PROFIL, BADGE BLEU, SPECTATEURS, LIKES) -->
+            <div class="pa-tl-top">
+              <div class="flex items-center gap-3 bg-black/55 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/15">
+                <div class="w-9 h-9 rounded-full bg-brand-red flex items-center justify-center font-display font-extrabold text-sm">PA</div>
+                <div>
+                  <p class="font-display font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>Premium Agency Official</span>
+                    <span title="Compte Vérifié" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] font-bold">✓</span>
+                  </p>
+                  <p class="text-[11px] text-slate-300" id="paLiveHostLabel">Plateau Direct · Rue 304 TOT, Lomé</p>
+                </div>
+                <span class="ml-2 px-2.5 py-0.5 rounded-full bg-brand-red text-white text-[10px] font-extrabold uppercase tracking-wider animate-pulse">EN DIRECT</span>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs font-bold flex items-center gap-1.5">
+                  <span>👁️</span> <span id="paLiveViewers">1 284</span> spectateurs
+                </span>
+                <span class="px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs font-bold flex items-center gap-1.5">
+                  <span>❤️</span> <span id="paLiveLikesCount">8 420</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- ZONE DES CŒURS FLOTTANTS -->
+            <div class="pa-tl-hearts-zone" id="paHeartsZone"></div>
+
+            <!-- ZONE INFÉRIEURE : CHAT EN DIRECT + BOUTONS D'INTERACTION -->
+            <div class="pa-tl-bottom">
+              <div class="flex-1 min-w-0">
+                <div class="pa-tl-chat-feed" id="paLiveChatFeed">
+                  <div class="pa-tl-msg"><strong class="text-sky-400">Koffi_Lomé :</strong> Super qualité d'image depuis le téléphone ! 🔥</div>
+                  <div class="pa-tl-msg"><strong class="text-emerald-400">Afiwa_Shop :</strong> Bonsoir Premium Agency, intéressée par le Pack Gold et l'encoche bleue.</div>
+                  <div class="pa-tl-msg"><strong class="text-amber-400">Mawuli_Tech :</strong> Comment réserver un passage pour présenter ma boutique la semaine prochaine ?</div>
+                </div>
+
+                <!-- OFFRE ÉPINGLÉE EN DIRECT -->
+                <div class="mt-3 inline-flex flex-wrap items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3.5 py-2">
+                  <span class="px-2 py-0.5 rounded bg-brand-red text-[10px] font-extrabold uppercase">OFFRE LIVE</span>
+                  <span class="text-xs font-semibold">Audit Gratuit + Encoche Bleue + Pack Visibilité</span>
+                  <a href="#audit" class="text-xs font-bold text-amber-300 underline">Profiter →</a>
+                </div>
+              </div>
+
+              <!-- COLONNE D'ACTIONS DROITE TYPE TIKTOK -->
+              <div class="flex flex-col items-center gap-3 shrink-0">
+                <button type="button" id="paLikeLiveBtn" class="w-12 h-12 rounded-full bg-brand-red hover:bg-brand-redHover text-white flex flex-col items-center justify-center shadow-lg active:scale-90 transition cursor-pointer" title="Envoyer un J'aime">
+                  <span class="text-lg leading-none">❤️</span>
+                  <span class="text-[9px] font-bold mt-0.5">J'aime</span>
+                </button>
+                <button type="button" onclick="openLiveBookingModal()" class="w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/25 text-white flex flex-col items-center justify-center transition cursor-pointer" title="Passer en Live">
+                  <span class="text-base leading-none">🎙️</span>
+                  <span class="text-[9px] font-bold mt-0.5">Participer</span>
+                </button>
+                <button type="button" id="paShareLiveBtn" class="w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/25 text-white flex flex-col items-center justify-center transition cursor-pointer" title="Partager le Live">
+                  <span class="text-base leading-none">↗️</span>
+                  <span class="text-[9px] font-bold mt-0.5">Partager</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BARRE DE COMMENTAIRE SPECTATEUR + CONSOLE RÉGIE TÉLÉPHONE -->
+          <div class="p-4 bg-brand-dark border-t border-white/10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <form id="paLiveChatForm" class="flex-1 flex items-center gap-2">
+              <input type="text" id="paLiveChatName" placeholder="Votre prénom" class="w-28 sm:w-32 px-3 py-2.5 rounded-full bg-brand-darker border border-white/15 text-white text-xs outline-none focus:border-brand-red" />
+              <input type="text" id="paLiveChatInput" required placeholder="Écrire un commentaire en direct..." class="flex-1 px-4 py-2.5 rounded-full bg-brand-darker border border-white/15 text-white text-xs outline-none focus:border-brand-red" />
+              <button type="submit" class="px-4 py-2.5 rounded-full bg-brand-red hover:bg-brand-redHover text-white font-display font-bold text-xs shrink-0 cursor-pointer">Envoyer</button>
+            </form>
+
+            <!-- BOUTON RÉGIE POUR DIFFUSER DEPUIS VOTRE TÉLÉPHONE -->
+            <div class="flex items-center gap-2 justify-end">
+              <button type="button" onclick="toggleRegiePanel()" class="px-3.5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-200 cursor-pointer">
+                📱 Régie Téléphone (Diffuser un Live)
+              </button>
+            </div>
+          </div>
+
+          <!-- PANNEAU RÉGIE RAPIDE (POUR COLLER VOTRE LIEN YOUTUBE LIVE / STREAM TÉLÉPHONE) -->
+          <div id="paRegiePanel" class="hidden p-4 sm:p-5 bg-brand-darker border-t border-white/10 text-xs text-slate-300">
+            <p class="font-display font-bold text-white text-sm mb-1">📱 Connecter le direct de votre téléphone sur le site :</p>
+            <p class="text-slate-400 mb-3">1. Lancez un Live sur votre téléphone (YouTube Live ou VDO.Ninja). &nbsp;2. Collez le lien ci-dessous et cliquez sur <strong>Diffuser maintenant</strong> :</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="paStreamUrlInput" placeholder="Ex: https://www.youtube.com/watch?v=... ou lien VDO.Ninja" class="flex-1 px-3.5 py-2.5 rounded-xl bg-brand-dark border border-white/15 text-white outline-none focus:border-brand-red" />
+              <input type="text" id="paStreamHostInput" placeholder="Titre / Invité du Live (ex: En direct avec ...)" class="sm:w-64 px-3.5 py-2.5 rounded-xl bg-brand-dark border border-white/15 text-white outline-none focus:border-brand-red" />
+              <button type="button" onclick="applyPhoneLiveStream()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">Diffuser maintenant</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION HERO ÉDITORIAL + DECK 3 AFFICHES + COMPTEUR
+    ====================================================================== -->
+    <section id="top" class="pt-14 pb-20 sm:pt-16 sm:pb-24 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.08] text-brand-dark">
+          Propulsez votre marque <span class="text-brand-muted">vers une visibilité maximale</span>
+        </h1>
+
+        <p class="mt-5 text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
+          Premium Agency accompagne les entreprises ambitieuses à Lomé et à l'international : sites web haute conversion, studio Live interactif, obtention de l'encoche bleue et relais massifs.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#audit" class="btn-pill-red w-full sm:w-auto inline-flex items-center justify-center gap-5 pl-7 pr-2.5 py-2.5 rounded-full font-display font-bold text-sm sm:text-base shadow-xl shadow-red-900/15">
+            <span>Demander mon audit gratuit</span>
+            <span class="arrow-circle w-9 h-9 rounded-full bg-white text-brand-red flex items-center justify-center font-bold text-lg">→</span>
+          </a>
+          <a href="#packs" class="btn-outline-editorial w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white border border-slate-300 hover:border-brand-dark font-display font-bold text-sm text-brand-dark">
+            Voir nos 5 Packs
+          </a>
+        </div>
+
+        <!-- DECK DE 3 AFFICHES EN ÉVENTAIL + CARTE COMPTEUR -->
+        <div class="mt-14 relative max-w-md mx-auto">
+          <div onclick="openPosterModal()" class="poster-group cursor-pointer flex justify-center items-end h-36 sm:h-40 px-4 -mb-6 relative z-0" title="Cliquez pour agrandir nos affiches">
+            <div class="poster-fan-left w-28 sm:w-32 h-36 rounded-t-xl overflow-hidden shadow-lg border-2 border-white bg-brand-dark">
+              <img id="poster-img-0" src="" alt="Affiche Campagne Visibilité" class="w-full h-full object-cover opacity-90" />
+            </div>
+            <div class="poster-fan-center w-32 sm:w-36 h-40 rounded-t-xl overflow-hidden shadow-2xl border-2 border-white bg-brand-dark z-10 -mx-3">
+              <img id="poster-img-1" src="" alt="Affiche Studio Live & Podcast" class="w-full h-full object-cover" />
+            </div>
+            <div class="poster-fan-right w-28 sm:w-32 h-36 rounded-t-xl overflow-hidden shadow-lg border-2 border-white bg-brand-dark">
+              <img id="poster-img-2" src="" alt="Affiche Digitalisation & Web" class="w-full h-full object-cover opacity-90" />
+            </div>
+          </div>
+
+          <div class="relative z-10 bg-white rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-6 text-left">
+            <div onclick="openPosterModal()" class="flex items-center justify-between pb-4 border-b border-slate-100 cursor-pointer group">
+              <div>
+                <p class="font-display font-bold text-brand-dark text-sm sm:text-base group-hover:text-brand-red transition">Nos affiches & campagnes</p>
+                <p class="text-xs text-slate-500">Cliquez pour voir nos 03 visuels officiels</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-brand-red group-hover:bg-brand-redHover group-hover:scale-105 text-white flex items-center justify-center font-bold shadow transition-all">→</span>
+            </div>
+
+            <div class="py-4 border-b border-slate-100 space-y-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Siège & Studio Plateau</span>
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-xl border border-slate-200 flex flex-col items-center justify-center shrink-0 bg-slate-50">
+                  <span class="text-[10px] font-bold uppercase text-brand-red">5 Packs</span>
+                  <span class="font-display font-extrabold text-brand-dark text-sm">360°</span>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-brand-dark text-sm sm:text-base">Studio Live, Podcast & Certification</p>
+                  <p class="text-xs text-blue-600 font-semibold flex items-center gap-1 mt-0.5">
+                    <span>●</span> Rue 304 TOT (côté AKAM BTP), Lomé
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <p class="text-xs font-semibold text-slate-600 flex items-center gap-1.5 mb-2.5">
+                <span class="w-2 h-2 rounded-full bg-brand-red inline-block animate-ping"></span>
+                <span>Prochain créneau Live boosté dans</span>
+              </p>
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <div>
+                  <span id="cd-days" class="font-display text-2xl sm:text-3xl font-extrabold text-brand-dark">04</span>
+                  <span class="block text-[11px] text-slate-400">jours</span>
+                </div>
+                <div class="border-l border-slate-200">
+                  <span id="cd-hours" class="font-display text-2xl sm:text-3xl font-extrabold text-brand-dark">14</span>
+                  <span class="block text-[11px] text-slate-400">heures</span>
+                </div>
+                <div class="border-l border-slate-200">
+                  <span id="cd-mins" class="font-display text-2xl sm:text-3xl font-extrabold text-brand-dark">20</span>
+                  <span class="block text-[11px] text-slate-400">minutes</span>
+                </div>
+                <div class="border-l border-slate-200">
+                  <span id="cd-secs" class="font-display text-2xl sm:text-3xl font-extrabold text-brand-red">55</span>
+                  <span class="block text-[11px] text-slate-400">secondes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION NOUVELLE : OBTENTION DE L'ENCOCHE BLEUE (BADGE VÉRIFIÉ)
+    ====================================================================== -->
+    <section id="encoche-bleue" class="py-16 sm:py-24 bg-brand-dark text-white border-t border-white/10 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 font-display font-bold text-xs uppercase tracking-wider">
+            ✓ CERTIFICATION OFFICIELLE
+          </span>
+          <span class="badge-red">NOUVEAU SERVICE</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.1] mt-4">
+          Obtenez votre <span class="text-sky-400">Encoche Bleue</span> sur tous vos réseaux.
+        </h2>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+          Nous prenons en charge la préparation complète de votre dossier, la conformité de vos pages et l'activation officielle du badge vérifié sur vos comptes professionnels et personnels.
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-sky-400/50 transition">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-extrabold text-lg text-white">WhatsApp Business</span>
+              <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-xs font-bold">✓</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Badge vérifié officiel Meta Verified à côté du nom de votre entreprise dans les discussions clients.</p>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-sky-400/50 transition">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-extrabold text-lg text-white">Facebook Pro</span>
+              <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-xs font-bold">✓</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Certification de votre Page Entreprise ou Profil Créateur + protection active contre les faux comptes.</p>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-sky-400/50 transition">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-extrabold text-lg text-white">Instagram</span>
+              <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-xs font-bold">✓</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Meilleure portée organique, crédibilité immédiate auprès des partenaires et support prioritaire.</p>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:border-sky-400/50 transition">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-extrabold text-lg text-white">TikTok & YouTube</span>
+              <span class="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-xs font-bold">✓</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Accompagnement à la vérification officielle des chaînes et comptes créateurs/entreprises à forte audience.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 bg-white/5 border border-sky-400/30 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-display font-bold text-white text-base sm:text-lg">Prêt à certifier votre marque avec le badge bleu officiel ?</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Vérification d'éligibilité gratuite et lancement sous 24h à 72h.</p>
+          </div>
+          <button type="button" onclick="selectPack('Obtention Encoche Bleue (WhatsApp / Facebook / Instagram / TikTok)')" class="btn-pill-red inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm shrink-0 cursor-pointer">
+            <span>Demander mon encoche bleue</span>
+            <span class="arrow-circle w-8 h-8 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION L'AGENCE + COMPARATEUR AVANT / APRÈS + CHIFFRES CLÉS
+    ====================================================================== -->
+    <section id="vision" class="reveal-on-scroll py-16 sm:py-24 bg-white border-t border-slate-200/80 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <span class="badge-red">PREMIUM AGENCY</span>
+        
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark leading-[1.1] mt-4">
+          Une stratégie digitale <span class="text-brand-muted">de haut niveau.</span>
+        </h2>
+
+        <p class="mt-5 text-slate-600 text-base sm:text-lg leading-relaxed">
+          Un accompagnement structuré, conçu pour les PME, commerces, institutions et grandes entreprises : création de votre identité de marque, site web professionnel, tournages en plateau <strong>Live & Podcast</strong>, certification <strong>Encoche Bleue</strong> et relais massif sur les réseaux sociaux.
+        </p>
+
+        <div class="grid grid-cols-2 gap-8 mt-10 pt-8 border-t border-slate-200">
+          <div>
+            <p class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark">40 000+</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">partages mensuels via nos relais</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark">+2 000</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5">spectateurs ciblés par Live boosté</p>
+          </div>
+        </div>
+
+        <!-- COMPARATEUR VISUEL AVANT / APRÈS (0% -> 100% FLUIDE) -->
+        <div class="mt-12">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="badge-red">TRANSFORMATION DIGITALE</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-brand-dark mt-1.5">Faites glisser pour voir l'impact Premium Agency</h3>
+            </div>
+            <span class="text-xs text-slate-500 font-semibold">↔ Glissez le curseur de gauche à droite</span>
+          </div>
+
+          <div class="pa-ba-container" id="paBaBox">
+            <div class="pa-ba-side pa-ba-after">
+              <span style="display:inline-block;width:fit-content;padding:4px 12px;border-radius:999px;background:#B91C1C;font-size:0.7rem;font-weight:800;letter-spacing:1px;margin-bottom:12px;">APRÈS PREMIUM AGENCY</span>
+              <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.2rem,2.5vw,1.95rem);font-weight:800;line-height:1.15;max-width:480px;">
+                Marque Certifiée ✓, Site Pro & +2 000 Spectateurs en Live
+              </h4>
+              <ul style="margin-top:14px;font-size:0.85rem;color:#CBD5E1;line-height:1.65;">
+                <li>✓ Comptes vérifiés avec Encoche Bleue & site web rapide 24h/24</li>
+                <li>✓ 1ère page Google (SEO/SEA) & relais 40 000 partages</li>
+                <li>✓ Vidéos 4K & Lives interactifs qui convertissent vos prospects</li>
+              </ul>
+            </div>
+
+            <div class="pa-ba-side pa-ba-before" id="paBaBefore">
+              <span style="display:inline-block;width:fit-content;padding:4px 12px;border-radius:999px;background:#64748B;color:#ffffff;font-size:0.7rem;font-weight:800;letter-spacing:1px;margin-bottom:12px;">AVANT (VISIBILITÉ LIMITÉE)</span>
+              <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.2rem,2.5vw,1.95rem);font-weight:800;line-height:1.15;max-width:480px;color:#1E293B;">
+                Absence sur Google & Publications Sans Portée
+              </h4>
+              <ul style="margin-top:14px;font-size:0.85rem;color:#334155;line-height:1.65;">
+                <li>✕ Aucun site professionnel pour rassurer les clients</li>
+                <li>✕ Visuels amateurs et faible engagement sur les réseaux</li>
+                <li>✕ Dépendance uniquement au bouche-à-oreille</li>
+              </ul>
+            </div>
+
+            <div class="pa-ba-divider" id="paBaDivider">
+              <div class="pa-ba-handle">↔</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloc Réseaux Sociaux Officiels -->
+        <div class="mt-10 pt-8 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-display font-bold text-brand-dark text-sm">Suivez nos lives, podcasts et coulisses :</p>
+            <p class="text-xs text-slate-500">Retrouvez-nous sur nos chaînes officielles</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a data-social="facebook" href="#" target="_blank" rel="noopener" class="social-pill bg-slate-100 hover:bg-[#1877F2] hover:text-white text-brand-dark">Facebook</a>
+            <a data-social="instagram" href="#" target="_blank" rel="noopener" class="social-pill bg-slate-100 hover:bg-[#E4405F] hover:text-white text-brand-dark">Instagram</a>
+            <a data-social="tiktok" href="#" target="_blank" rel="noopener" class="social-pill bg-slate-100 hover:bg-black hover:text-white text-brand-dark">TikTok</a>
+            <a data-social="youtube" href="#" target="_blank" rel="noopener" class="social-pill bg-slate-100 hover:bg-[#FF0000] hover:text-white text-brand-dark">YouTube</a>
+            <a data-social="linkedin" href="#" target="_blank" rel="noopener" class="social-pill bg-slate-100 hover:bg-[#0A66C2] hover:text-white text-brand-dark">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION GALERIE INTERACTIVE MÉDIA + LECTEUR PODCAST AUDIO
+    ====================================================================== -->
+    <section id="studio" class="reveal-on-scroll py-16 sm:py-24 bg-brand-light border-t border-slate-200/80 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        
+        <span class="badge-red">PREMIUM STUDIO & MÉDIAS</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark leading-[1.1] mt-4">
+          Une vitrine médiatique <span class="text-brand-muted">au service de votre marque.</span>
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg max-w-2xl">
+          Émission après émission, campagne après campagne, notre plateau Live & Podcast et notre studio de création propulsent la crédibilité des entreprises ambitieuses.
+        </p>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div onclick="openActiveMedia()" class="lg:col-span-6 relative rounded-2xl overflow-hidden shadow-xl bg-brand-dark min-h-[340px] sm:min-h-[400px] group cursor-pointer">
+            <img id="showcase-main-img" src="" alt="Aperçu Studio" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+            
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+              <span class="px-3 py-1 rounded bg-brand-red text-white font-display font-bold text-xs uppercase tracking-wider">
+                Premium Studio
+              </span>
+              <span id="showcase-media-badge" class="px-3 py-1 rounded-full bg-black/60 backdrop-blur text-white text-[11px] font-semibold">
+                ▶ Voir l'aperçu
+              </span>
+            </div>
+
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <p id="showcase-overlay-tag" class="text-xs font-bold uppercase tracking-widest text-red-400">N°1 · STUDIO LIVE</p>
+              <h3 id="showcase-overlay-title" class="font-display text-xl sm:text-2xl font-extrabold mt-1 leading-snug">
+                Émission Business & Vente en Direct
+              </h3>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4" id="showcase-thumbs-grid"></div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div class="flex items-center gap-3 sm:gap-5 overflow-x-auto py-1" id="showcase-tabs"></div>
+
+          <button id="showcase-play-btn" onclick="toggleShowcaseAutoplay()" aria-label="Lecture automatique" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:border-brand-dark flex items-center justify-center text-brand-dark shrink-0 shadow-sm transition cursor-pointer">
+            <span id="showcase-play-icon" class="text-xs font-bold">❚❚</span>
+          </button>
+        </div>
+
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p id="showcase-caption-tag" class="text-xs font-bold uppercase tracking-wider text-brand-red">N°1 · STUDIO LIVE</p>
+            <h4 id="showcase-caption-title" class="font-display text-xl sm:text-2xl font-extrabold text-brand-dark mt-1">
+              Émission Business & Vente en Direct
+            </h4>
+            <p id="showcase-caption-guest" class="text-sm text-slate-600 mt-1">
+              Diffusion boostée auprès de +2 000 spectateurs qualifiés à Lomé
+            </p>
+          </div>
+          <a id="showcase-caption-cta" href="#audit" class="btn-pill-red inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full font-display font-bold text-xs sm:text-sm shrink-0">
+            <span>Réserver ce format</span>
+            <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+          </a>
+        </div>
+
+        <!-- LECTEUR PODCAST AUDIO INTÉGRÉ -->
+        <div class="pa-audio-card">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <button type="button" class="pa-audio-btn" id="paPodcastPlay" aria-label="Écouter l'extrait podcast">▶</button>
+            <div>
+              <span style="font-size:0.7rem;font-weight:800;letter-spacing:1.5px;color:#F87171;text-transform:uppercase;">🎙️ EXTRAIT PODCAST STUDIO</span>
+              <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;margin:2px 0 0 0;">Comment doubler ses ventes locales grâce au digital à Lomé</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
+            <div class="pa-audio-bar" id="paAudioBar"><div class="pa-audio-fill" id="paAudioFill"></div></div>
+            <span id="paAudioTime" style="font-size:0.78rem;font-family:monospace;color:#CBD5E1;">00:00 / 00:45</span>
+          </div>
+          <audio id="paPodcastAudio" preload="none" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION PROGRAMME & PÔLES SUR FOND BLEU NUIT + TIMELINE BLEUE
+    ====================================================================== -->
+    <section id="poles" class="reveal-on-scroll py-16 sm:py-24 bg-brand-dark text-white px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        
+        <span class="badge-red">NOS EXPERTISES</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.1] mt-4">
+          Quatre pôles, <span class="text-slate-400">une seule agence.</span>
+        </h2>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base">
+          Du lancement de votre identité jusqu'à la vente en ligne, l'encoche bleue et le passage en direct.<br>
+          Accompagnement sur-mesure · Rue 304 TOT, Lomé
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-white/15 mt-8">
+          <button onclick="switchDarkTab(0)" class="dark-tab text-left py-3.5 px-2 border-b-2 border-white text-white transition cursor-pointer">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-400">Pôle 01</span>
+            <span class="block font-display font-bold text-sm sm:text-base mt-0.5">Web & SEO</span>
+            <span class="block text-xs text-slate-400">Niveaux 1 à 5</span>
+          </button>
+          <button onclick="switchDarkTab(1)" class="dark-tab text-left py-3.5 px-2 border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-500">Pôle 02</span>
+            <span class="block font-display font-bold text-sm sm:text-base mt-0.5">Live & Podcast</span>
+            <span class="block text-xs text-slate-500">Studio Interactif</span>
+          </button>
+          <button onclick="switchDarkTab(2)" class="dark-tab text-left py-3.5 px-2 border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-500">Pôle 03</span>
+            <span class="block font-display font-bold text-sm sm:text-base mt-0.5">Relais & Badge ✓</span>
+            <span class="block text-xs text-slate-500">40 000 partages</span>
+          </button>
+          <button onclick="switchDarkTab(3)" class="dark-tab text-left py-3.5 px-2 border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-500">Pôle 04</span>
+            <span class="block font-display font-bold text-sm sm:text-base mt-0.5">Formation & Print</span>
+            <span class="block text-xs text-slate-500">Équipe & Office</span>
+          </button>
+        </div>
+
+        <div id="dark-tab-panel" class="mt-8"></div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION SIMULATEUR + TABLEAU 5 PACKS + CALCULATEUR ROI + DEVIS
+    ====================================================================== -->
+    <section id="packs" class="reveal-on-scroll py-16 sm:py-24 bg-white px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="max-w-3xl mb-8">
+          <span class="badge-red">OFFRES & TARIFS</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark leading-[1.1] mt-4">
+            Nos 5 Packs <span class="text-brand-muted">de Communication.</span>
+          </h2>
+          <p class="mt-4 text-slate-600 text-base sm:text-lg">
+            Chaque pack inclut automatiquement l'intégralité du pack précédent. Plus la durée est longue, plus votre entreprise gagne en visibilité et en clients.
+          </p>
+          <div style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:9999px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:0.78rem;font-weight:700;">
+            <span style="width:8px;height:8px;border-radius:50%;background:#DC2626;display:inline-block;"></span>
+            <span>Disponibilité Studio & Accompagnement : <strong>3 places restantes</strong> ce mois-ci</span>
+          </div>
+        </div>
+
+        <!-- SIMULATEUR DE PACK EN 3 CLICS -->
+        <div class="pa-sim-box">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="badge-red">ASSISTANT DE CHOIX RAPIDE</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Quel pack correspond le mieux à votre entreprise ?</h3>
+            </div>
+            <span class="text-xs text-slate-400">Recommandation instantanée</span>
+          </div>
+
+          <div class="pa-sim-grid">
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">1. Votre objectif prioritaire</label>
+              <select id="sim-goal" class="pa-sim-select">
+                <option value="vitrine">Être présent en ligne (Site vitrine + Google)</option>
+                <option value="leads" selected>Attirer des clients rapidement (Lives + Vidéos + SEO)</option>
+                <option value="ecommerce">Vendre mes produits en ligne (Boutique E-commerce)</option>
+                <option value="domination">Dominer mon marché sur 6 mois (Tout inclus + Encoche Bleue)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">2. Passage Studio Live & Podcast ?</label>
+              <select id="sim-studio" class="pa-sim-select">
+                <option value="no">Pas pour le moment</option>
+                <option value="yes" selected>Oui, je veux passer en direct et en vidéo</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">3. Votre enveloppe budget</label>
+              <select id="sim-budget" class="pa-sim-select">
+                <option value="low">Moins de 90 000 F CFA</option>
+                <option value="mid" selected>Entre 90 000 et 150 000 F CFA</option>
+                <option value="high">Plus de 180 000 F CFA</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pa-sim-result" id="sim-output"></div>
+        </div>
+
+        <!-- COMPARATEUR MOBILE PAR ONGLETS -->
+        <div class="pa-mobile-packs">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">📱 Vue rapide mobile (touchez un pack) :</p>
+          <div class="pa-mp-tabs" id="paMpTabs"></div>
+          <div class="pa-mp-card" id="paMpCard"></div>
+        </div>
+
+        <!-- TABLEAU COMPARATIF DES 5 PACKS -->
+        <div class="pa-desktop-table overflow-x-auto custom-scrollbar border border-slate-200 rounded-2xl shadow-xl bg-white">
+          <table class="w-full min-w-[1050px] text-left border-collapse">
+            <thead>
+              <tr class="bg-brand-dark text-white">
+                <th class="p-5 font-display text-xs uppercase tracking-wider text-slate-300 w-64 sticky left-0 bg-brand-dark z-10 border-r border-white/10">
+                  Prestations incluses
+                </th>
+                <th class="p-5 text-center border-r border-white/10 align-top">
+                  <span class="block text-xs uppercase tracking-widest text-slate-400">Pack Bronze</span>
+                  <span class="block font-display text-2xl font-extrabold text-white mt-1">59 900 <span class="text-xs font-normal">F CFA</span></span>
+                  <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] text-slate-300">Durée : 1 mois</span>
+                </th>
+                <th class="p-5 text-center border-r border-white/10 align-top">
+                  <span class="block text-xs uppercase tracking-widest text-slate-400">Pack Argent</span>
+                  <span class="block font-display text-2xl font-extrabold text-white mt-1">89 900 <span class="text-xs font-normal">F CFA</span></span>
+                  <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] text-slate-300">Durée : 2 mois</span>
+                </th>
+                <th class="p-5 text-center border-r border-white/10 bg-slate-900 relative align-top">
+                  <span class="inline-block px-2.5 py-0.5 rounded bg-brand-red text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">Le plus choisi</span>
+                  <span class="block text-xs uppercase tracking-widest text-red-400">Pack Gold</span>
+                  <span class="block font-display text-2xl font-extrabold text-white mt-1">128 900 <span class="text-xs font-normal">F CFA</span></span>
+                  <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-brand-red/30 text-[11px] text-red-200">Durée : 3 mois</span>
+                </th>
+                <th class="p-5 text-center border-r border-white/10 align-top">
+                  <span class="block text-xs uppercase tracking-widest text-slate-400">Pack Platine</span>
+                  <span class="block font-display text-2xl font-extrabold text-white mt-1">183 900 <span class="text-xs font-normal">F CFA</span></span>
+                  <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] text-slate-300">Durée : 4 mois</span>
+                </th>
+                <th class="p-5 text-center align-top bg-brand-darker">
+                  <span class="inline-block px-2.5 py-0.5 rounded bg-white/15 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">Prestige 360°</span>
+                  <span class="block text-xs uppercase tracking-widest text-slate-300">Pack Diamant</span>
+                  <span class="block font-display text-2xl font-extrabold text-white mt-1">240 900 <span class="text-xs font-normal">F CFA</span></span>
+                  <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] text-slate-300">Durée : 6 mois</span>
+                </th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Création de Site Web</td>
+                <td class="p-4 text-center border-r border-slate-200">Niveau 1 : Site vitrine essentiel (1 an)</td>
+                <td class="p-4 text-center border-r border-slate-200">Niveau 2 : Site vitrine personnalisé</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 font-semibold">Niveau 3 : Site pro + Gestionnaire</td>
+                <td class="p-4 text-center border-r border-slate-200 font-semibold">Niveau 4 : Site E-Commerce qui vend</td>
+                <td class="p-4 text-center font-bold text-brand-dark">Niveau 5 : Site Premium Complet</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Google SEO & SEA</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-500">Fiche Google Maps</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-500">Fiche Google Maps</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 text-emerald-700 font-bold">✓ SEO & SEA gratuits</td>
+                <td class="p-4 text-center border-r border-slate-200 text-emerald-700 font-bold">✓ SEO & SEA inclus</td>
+                <td class="p-4 text-center text-emerald-700 font-bold">✓ SEO & SEA prioritaires</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Logo & Charte Graphique</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-400">Non inclus</td>
+                <td class="p-4 text-center border-r border-slate-200 font-medium">Logo gratuit + Charte Niv. 1</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 font-medium">Logo + Charte Niv. 2</td>
+                <td class="p-4 text-center border-r border-slate-200 font-medium">Logo + Charte Niv. 3</td>
+                <td class="p-4 text-center font-bold text-brand-dark">Logo + Charte Niv. 3 Complète</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Lives Boostés (Studio & Site)</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-400">En option</td>
+                <td class="p-4 text-center border-r border-slate-200 font-medium">2 lives (1 000 spectateurs)</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 font-medium">2 lives (1 000 spectateurs)</td>
+                <td class="p-4 text-center border-r border-slate-200 font-medium">3 lives (+1 000 spectateurs)</td>
+                <td class="p-4 text-center font-bold text-brand-dark">4 lives/mois (+2 000 spectateurs)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Vidéos Promo & Podcasts</td>
+                <td class="p-4 text-center border-r border-slate-200">Scripts fournis</td>
+                <td class="p-4 text-center border-r border-slate-200">Scripts fournis</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 font-bold text-brand-dark">4 vidéos + 1 podcast / mois</td>
+                <td class="p-4 text-center border-r border-slate-200 font-bold text-brand-dark">8 vidéos + 2 podcasts</td>
+                <td class="p-4 text-center font-bold text-brand-dark">12 vidéos + 3 podcasts</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Relais & Partages Mensuels</td>
+                <td class="p-4 text-center border-r border-slate-200">10 000 partages / mois</td>
+                <td class="p-4 text-center border-r border-slate-200">10 000 partages / mois</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 font-semibold">30 000 partages/mois + 20 statuts WhatsApp/sem.</td>
+                <td class="p-4 text-center border-r border-slate-200 font-semibold">40 000 partages/mois + Pub WhatsApp</td>
+                <td class="p-4 text-center font-bold text-brand-dark">40 000+ partages/mois + Diffusion max</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Obtention Encoche Bleue ✓</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-500">En option</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-500">En option</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 text-sky-700 font-semibold">Accompagnement dossier</td>
+                <td class="p-4 text-center border-r border-slate-200 text-sky-700 font-bold">✓ Certification 1 réseau</td>
+                <td class="p-4 text-center text-sky-700 font-bold">✓ Certification Multi-réseaux</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Supports Imprimés (Print)</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-400">Non inclus</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-400">Non inclus</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 text-slate-400">Non inclus</td>
+                <td class="p-4 text-center border-r border-slate-200 font-medium">100 cartes, 50 flyers, 1 kakémono</td>
+                <td class="p-4 text-center font-bold text-brand-dark">200 cartes, 200 flyers, 2 kakémonos</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-4 font-bold text-brand-dark sticky left-0 bg-white border-r border-slate-200">Formation & Pack Office</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-500">En option (4 999 F)</td>
+                <td class="p-4 text-center border-r border-slate-200 text-slate-500">En option (4 999 F)</td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30 text-slate-500">En option (4 999 F)</td>
+                <td class="p-4 text-center border-r border-slate-200 font-medium">Formation équipe + 3 Pack Office à vie</td>
+                <td class="p-4 text-center font-bold text-brand-dark">Formation équipe + 5 Pack Office à vie</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-5 font-display font-bold text-brand-dark sticky left-0 bg-slate-50 border-r border-slate-200">Choisir cette formule</td>
+                <td class="p-4 text-center border-r border-slate-200">
+                  <button onclick="selectPack('Pack Bronze (59 900 F CFA - 1 mois)')" class="w-full py-2.5 px-3 rounded-full bg-brand-dark hover:bg-brand-red text-white font-bold text-xs transition hover:-translate-y-0.5 cursor-pointer">Choisir Bronze</button>
+                </td>
+                <td class="p-4 text-center border-r border-slate-200">
+                  <button onclick="selectPack('Pack Argent (89 900 F CFA - 2 mois)')" class="w-full py-2.5 px-3 rounded-full bg-brand-dark hover:bg-brand-red text-white font-bold text-xs transition hover:-translate-y-0.5 cursor-pointer">Choisir Argent</button>
+                </td>
+                <td class="p-4 text-center border-r border-slate-200 bg-red-50/30">
+                  <button onclick="selectPack('Pack Gold (128 900 F CFA - 3 mois)')" class="w-full py-2.5 px-3 rounded-full bg-brand-red hover:bg-brand-redHover text-white font-bold text-xs transition shadow hover:-translate-y-0.5 cursor-pointer">Choisir Gold</button>
+                </td>
+                <td class="p-4 text-center border-r border-slate-200">
+                  <button onclick="selectPack('Pack Platine (183 900 F CFA - 4 mois)')" class="w-full py-2.5 px-3 rounded-full bg-brand-dark hover:bg-brand-red text-white font-bold text-xs transition hover:-translate-y-0.5 cursor-pointer">Choisir Platine</button>
+                </td>
+                <td class="p-4 text-center">
+                  <button onclick="selectPack('Pack Diamant (240 900 F CFA - 6 mois)')" class="w-full py-2.5 px-3 rounded-full bg-brand-dark hover:bg-brand-red text-white font-bold text-xs transition hover:-translate-y-0.5 cursor-pointer">Choisir Diamant</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- OUTILS DE RENTABILITÉ : CALCULATEUR ROI + GÉNÉRATEUR DE DEVIS -->
+        <div class="pa-tools-grid">
+          <div class="pa-tool-card">
+            <span class="badge-red">SIMULATEUR DE RENTABILITÉ</span>
+            <h3 class="font-display text-xl font-extrabold text-brand-dark mt-2">Estimez votre gain mensuel</h3>
+            <p class="text-xs text-slate-500 mt-1">Ajustez vos chiffres pour visualiser le retour sur investissement d'une campagne Premium Agency.</p>
+
+            <div class="mt-4 space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-brand-dark mb-1">
+                  <span>Panier moyen d'un client :</span>
+                  <span id="roiAvgVal" class="text-brand-red">25 000 F CFA</span>
+                </div>
+                <input type="range" id="roiAvgRange" min="5000" max="200000" step="5000" value="25000" class="pa-range" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold text-brand-dark mb-1">
+                  <span>Nouveaux clients / mois visés :</span>
+                  <span id="roiClientsVal" class="text-brand-red">15 clients</span>
+                </div>
+                <input type="range" id="roiClientsRange" min="3" max="80" step="1" value="15" class="pa-range" />
+              </div>
+
+              <div class="p-4 rounded-xl bg-brand-dark text-white">
+                <span class="block text-[11px] uppercase tracking-wider text-slate-400">Chiffre d'affaires additionnel estimé</span>
+                <span id="roiTotalRevenue" class="block font-display text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">375 000 F CFA / mois</span>
+                <span id="roiQuarterRevenue" class="block text-[11px] text-slate-300 mt-1">Soit <strong>1 125 000 F CFA</strong> sur la durée d'un Pack Gold (3 mois).</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pa-tool-card">
+            <span class="badge-red">DEVIS INSTANTANÉ</span>
+            <h3 class="font-display text-xl font-extrabold text-brand-dark mt-2">Composez votre devis chiffré</h3>
+            <p class="text-xs text-slate-500 mt-1">Sélectionnez votre formule et vos options pour obtenir un récapitulatif prêt à valider.</p>
+
+            <div class="mt-4 space-y-3">
+              <select id="quotePackSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-brand-dark text-sm font-semibold outline-none">
+                <option value="59900" data-label="Pack Bronze (1 mois)">Pack Bronze (1 mois) — 59 900 F CFA</option>
+                <option value="89900" data-label="Pack Argent (2 mois)">Pack Argent (2 mois) — 89 900 F CFA</option>
+                <option value="128900" data-label="Pack Gold (3 mois)" selected>Pack Gold (3 mois) — 128 900 F CFA</option>
+                <option value="183900" data-label="Pack Platine (4 mois)">Pack Platine (4 mois) — 183 900 F CFA</option>
+                <option value="240900" data-label="Pack Diamant (6 mois)">Pack Diamant (6 mois) — 240 900 F CFA</option>
+              </select>
+
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                <span class="font-medium text-slate-700">Licences Pack Office à vie (4 999 F/PC) :</span>
+                <input type="number" id="quoteOfficeQty" min="0" max="20" value="0" class="w-16 text-center font-bold border border-slate-300 rounded-lg py-1 text-brand-dark" />
+              </div>
+
+              <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[11px] uppercase text-slate-400 font-bold">Total Estimé TTC</span>
+                  <span id="quoteTotalDisplay" class="font-display text-2xl font-extrabold text-brand-dark">128 900 F CFA</span>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="quoteCopyBtn" class="px-3.5 py-2 rounded-full border border-slate-300 hover:border-brand-dark text-xs font-bold text-brand-dark cursor-pointer">Copier</button>
+                  <button type="button" id="quoteWaBtn" class="px-4 py-2 rounded-full bg-brand-red hover:bg-brand-redHover text-white text-xs font-bold cursor-pointer">Envoyer →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             NOUVEAU : APERÇU DU TYPE DE SITE PAR PACK + LIVE PREVIEW
+        ================================================================ -->
+        <div id="demo-sites" class="mt-14 bg-brand-dark text-white rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="badge-red">APERÇU INTERACTIF DES SITES</span>
+              <h3 class="font-display text-2xl sm:text-4xl font-extrabold mt-2">
+                Découvrez le type de site inclus <span class="text-slate-400">dans chaque pack.</span>
+              </h3>
+              <p class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-2xl">
+                Cliquez sur un pack (Bronze, Argent, Gold, Platine ou Diamant) pour explorer l'architecture du site livré et tester son rendu en direct sur ordinateur ou mobile.
+              </p>
+            </div>
+
+            <div class="inline-flex items-center bg-white/10 p-1 rounded-full border border-white/15 self-start shrink-0">
+              <button type="button" id="paPreviewDesktopBtn" class="px-4 py-1.5 rounded-full text-xs font-bold bg-brand-red text-white transition cursor-pointer">
+                🖥 Vue Ordinateur
+              </button>
+              <button type="button" id="paPreviewMobileBtn" class="px-4 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                📱 Vue Mobile
+              </button>
+            </div>
+          </div>
+
+          <!-- Onglets des 5 Packs -->
+          <div id="paSiteDemoTabs" class="flex flex-wrap gap-2 mb-6"></div>
+
+          <!-- Grille Fiche Explication + Fenêtre Navigateur Live Preview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-4 bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="paDemoLevelBadge" class="px-3 py-1 rounded-full bg-red-500/20 border border-red-400/30 text-red-300 text-xs font-bold">Niveau 3</span>
+                  <span id="paDemoPriceLabel" class="font-display font-extrabold text-lg text-white">128 900 F CFA</span>
+                </div>
+
+                <h4 id="paDemoSiteTitle" class="font-display text-xl font-extrabold text-white leading-snug">
+                  Site Pro + Gestionnaire & SEO Google
+                </h4>
+                <p id="paDemoSiteDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Un site professionnel multi-pages conçu pour générer des contacts qualifiés et apparaître sur Google.
+                </p>
+
+                <div class="rounded-xl overflow-hidden border border-white/15 bg-black aspect-video">
+                  <img id="paDemoThumbImg" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Aperçu du type de site" class="w-full h-full object-cover" />
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Fonctionnalités clés du modèle :</p>
+                  <ul id="paDemoFeaturesList" class="space-y-1.5 text-xs text-slate-200"></ul>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 space-y-2">
+                <button type="button" id="paDemoOrderBtn" class="btn-pill-red w-full flex items-center justify-between pl-5 pr-2 py-2.5 rounded-full font-display font-bold text-xs cursor-pointer">
+                  <span>Commander ce pack</span>
+                  <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+                </button>
+                <a id="paDemoFullUrlBtn" href="#demo-sites" target="_blank" rel="noopener" class="hidden block w-full text-center py-2 px-4 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+                  Ouvrir la démo réelle en plein écran ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Simulateur de Navigateur Live Preview -->
+            <div class="lg:col-span-8 bg-brand-darker border border-white/10 rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+              <div id="paDemoBrowserShell" class="w-full transition-all duration-300 bg-white text-slate-900 rounded-xl overflow-hidden shadow-2xl border border-slate-700">
+                <div class="bg-slate-200 px-3.5 py-2 flex items-center justify-between gap-3 border-b border-slate-300">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  </div>
+                  <div id="paDemoBrowserUrl" class="flex-1 bg-white rounded-md px-3 py-1 text-[11px] text-slate-600 font-mono truncate text-center">
+                    https://demo.premium-agency.tg/pack-gold
+                  </div>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Live Preview</span>
+                </div>
+                <div id="paDemoViewport" class="w-full h-[430px] overflow-y-auto bg-white"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             ENCART PACK OFFICE À VIE + AFFICHE PUBLICITAIRE CÔTE À CÔTE
+        ================================================================ -->
+        <div id="pack-office" class="mt-10 bg-brand-light border border-slate-200 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span id="paOfficeBadge" class="badge-red">SERVICE EXPRESS WINDOWS & MAC</span>
+            <h3 id="paOfficeTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-brand-dark leading-tight">
+              Activation Pack Office (Word, Excel, PowerPoint) à vie — 4 999 F CFA
+            </h3>
+            <p id="paOfficeDesc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Licence permanente installée et activée sur votre ordinateur (inclus gratuitement pour 3 PC dans le Pack Platine et 5 PC dans le Pack Diamant).
+            </p>
+            <ul id="paOfficeBullets" class="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700 pt-1">
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Word, Excel, PowerPoint, Outlook</span></li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Activation définitive sans abonnement</span></li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Installation en agence ou à distance</span></li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Assistance technique garantie</span></li>
+            </ul>
+            <div class="pt-2">
+              <button id="paOfficeCtaBtn" onclick="selectPack('Activation Pack Office à vie (4 999 F CFA)')" class="btn-pill-red inline-flex items-center gap-4 pl-6 pr-2.5 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm cursor-pointer">
+                <span id="paOfficeCtaText">Activer mon PC maintenant</span>
+                <span class="arrow-circle w-8 h-8 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Affiche Publicitaire Pack Office à droite -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border border-slate-300/80 shadow-xl bg-brand-dark aspect-[4/3]">
+              <img id="paOfficePosterImg" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80" alt="Affiche Publicitaire Pack Office" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent flex items-end p-5">
+                <div class="text-white">
+                  <span id="paOfficePosterTag" class="inline-block px-2.5 py-0.5 rounded bg-brand-red text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                    OFFRE SPÉCIALE BUREAUTIQUE
+                  </span>
+                  <p id="paOfficePosterCaption" class="font-display font-bold text-sm sm:text-base leading-snug">
+                    Pack Office Complet installé en 15 min — 4 999 F CFA
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION TÉMOIGNAGES CLIENTS & RÉSULTATS CHIFFRÉS
+    ====================================================================== -->
+    <section id="avis-clients" class="reveal-on-scroll py-16 sm:py-24 bg-white border-t border-slate-200 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <span class="badge-red">RÉSULTATS VÉRIFIÉS</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark leading-[1.1] mt-4">
+          Ce que nos clients <span class="text-brand-muted">disent de nous.</span>
+        </h2>
+        <p class="mt-3 text-slate-600 text-base sm:text-lg">
+          Des retours concrets d'entreprises accompagnées à Lomé avec nos packs, nos lives et nos certifications.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-6 mt-10">
+          <div class="bg-brand-light border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-500 font-bold text-sm">★★★★★</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">+140 prospects / mois</span>
+              </div>
+              <p class="text-slate-700 text-sm leading-relaxed italic">
+                « Grâce au Pack Gold et aux deux passages en Live boosté, notre boutique a écoulé son arrivage en moins de 10 jours. Le site web inspire immédiatement confiance. »
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200">
+              <p class="font-display font-bold text-brand-dark text-sm">Koffi A. — Gérant Commerce & Import</p>
+              <p class="text-xs text-slate-500">Tokoin, Lomé · Pack Gold</p>
+            </div>
+          </div>
+
+          <div class="bg-brand-dark text-white rounded-2xl p-6 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-400 font-bold text-sm">★★★★★</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-500 text-white text-[11px] font-bold">Encoche Bleue ✓</span>
+              </div>
+              <p class="text-slate-200 text-sm leading-relaxed italic">
+                « Premium Agency a obtenu notre encoche bleue WhatsApp Business et Instagram en quelques jours et conçu notre boutique en ligne. Nos commandes ont explosé. »
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <p class="font-display font-bold text-white text-sm">Afiwa D. — Fondatrice Marque Cosmétique</p>
+              <p class="text-xs text-slate-400">Adidogomé, Lomé · Pack Platine</p>
+            </div>
+          </div>
+
+          <div class="bg-brand-light border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-500 font-bold text-sm">★★★★★</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">1er sur Google Maps</span>
+              </div>
+              <p class="text-slate-700 text-sm leading-relaxed italic">
+                « Le tournage du podcast en studio 4K a donné une crédibilité immédiate à notre cabinet. Nous recevons des appels qualifiés chaque semaine grâce au référencement. »
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200">
+              <p class="font-display font-bold text-brand-dark text-sm">Mawuli K. — Directeur Cabinet Conseil</p>
+              <p class="text-xs text-slate-500">Totsi, Lomé · Pack Diamant</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION PARTENAIRES & RÉFÉRENCES
+    ====================================================================== -->
+    <section id="partenaires" class="reveal-on-scroll py-16 sm:py-24 bg-brand-light border-t border-slate-200/80 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <span class="badge-red">ILS NOUS FONT CONFIANCE</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark leading-[1.1] mt-4">
+          Nos partenaires <span class="text-brand-muted">& clients.</span>
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          PME, commerces, startups, institutions et marques locales accompagnés dans leur visibilité digitale. Votre entreprise à leurs côtés ?
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-8" id="partners-grid">
+          <div class="bg-white border border-slate-200/80 rounded-xl h-20 flex items-center justify-center p-4 font-display font-extrabold text-slate-400 text-xs sm:text-sm tracking-wider uppercase hover:border-brand-red transition">Afrique Plus BTP</div>
+          <div class="bg-white border border-slate-200/80 rounded-xl h-20 flex items-center justify-center p-4 font-display font-extrabold text-slate-400 text-xs sm:text-sm tracking-wider uppercase hover:border-brand-red transition">AKAM BTP Ingénierie</div>
+          <div class="bg-white border border-slate-200/80 rounded-xl h-20 flex items-center justify-center p-4 font-display font-extrabold text-slate-400 text-xs sm:text-sm tracking-wider uppercase hover:border-brand-red transition">Studio Guest</div>
+          <div class="bg-white border border-slate-200/80 rounded-xl h-20 flex items-center justify-center p-4 font-display font-extrabold text-slate-400 text-xs sm:text-sm tracking-wider uppercase hover:border-brand-red transition">Entreprise Pro</div>
+          <div class="bg-white border border-slate-200/80 rounded-xl h-20 flex items-center justify-center p-4 font-display font-extrabold text-slate-400 text-xs sm:text-sm tracking-wider uppercase hover:border-brand-red transition">Commerce Lomé</div>
+          <div class="bg-white border border-slate-200/80 rounded-xl h-20 flex items-center justify-center p-4 font-display font-extrabold text-slate-400 text-xs sm:text-sm tracking-wider uppercase hover:border-brand-red transition">Réseau Médias</div>
+        </div>
+
+        <div class="mt-8 space-y-3">
+          <a href="#audit" class="btn-pill-red w-full flex items-center justify-between pl-7 pr-2.5 py-3 rounded-full font-display font-bold text-sm sm:text-base shadow-lg">
+            <span>Devenir client partenaire</span>
+            <span class="arrow-circle w-9 h-9 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+          </a>
+          <a href="#lexique" class="btn-outline-editorial w-full flex items-center justify-center py-3.5 px-6 rounded-full bg-white border border-slate-300 hover:border-brand-dark font-display font-bold text-sm text-brand-dark">
+            Comprendre tous nos services (Lexique)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION LEXIQUE EXPLICATIF (ACCORDÉON)
+    ====================================================================== -->
+    <section id="lexique" class="reveal-on-scroll py-16 bg-white border-t border-slate-200 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <span class="badge-red">TRANSPARENCE</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-brand-dark mt-3 mb-8">
+          Les mots-clés expliqués simplement.
+        </h2>
+
+        <div class="divide-y divide-slate-200 border-t border-b border-slate-200">
+          <div class="py-4">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-display font-bold text-brand-dark text-base sm:text-lg cursor-pointer">
+              <span>Obtention de l'Encoche Bleue (WhatsApp, Facebook, Instagram, TikTok)</span>
+              <span class="text-brand-red text-2xl font-normal">+</span>
+            </button>
+            <div class="hidden pt-3 text-sm text-slate-600 leading-relaxed">
+              <strong>Badge Vérifié Officiel :</strong> Nous configurons vos paramètres de sécurité, préparons les justificatifs officiels et activons la certification Meta Verified / TikTok pour afficher l'encoche bleue de confiance sur vos comptes.
+            </div>
+          </div>
+          <div class="py-4">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-display font-bold text-brand-dark text-base sm:text-lg cursor-pointer">
+              <span>Live Direct sur le Site & Live Boosté : Comment ça marche ?</span>
+              <span class="text-brand-red text-2xl font-normal">+</span>
+            </button>
+            <div class="hidden pt-3 text-sm text-slate-600 leading-relaxed">
+              <strong>Live Interactif sur le site :</strong> Nous diffusons en direct depuis nos téléphones ou notre plateau. Vos prospects regardent gratuitement sur le site avec likes et chat en direct, et vous pouvez réserver votre créneau pour présenter vos produits.
+            </div>
+          </div>
+          <div class="py-4">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-display font-bold text-brand-dark text-base sm:text-lg cursor-pointer">
+              <span>SEO, SEA, Relais de communication & Kakémono</span>
+              <span class="text-brand-red text-2xl font-normal">+</span>
+            </button>
+            <div class="hidden pt-3 text-sm text-slate-600 leading-relaxed">
+              <strong>SEO & SEA :</strong> Référencement naturel et sponsorisé sur Google.<br>
+              <strong>Relais :</strong> Partage massif de vos publications par notre réseau (10 000 à 40 000 partages/mois).<br>
+              <strong>Kakémono :</strong> Bannière verticale sur pied pour vos boutiques et événements.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION FORMULAIRE DOUBLE ENVOI + CARTE GPS RUE 304 TOT + FOOTER
+    ====================================================================== -->
+    <section id="audit" class="py-16 sm:py-24 bg-brand-dark text-white px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        
+        <span class="badge-red">INSCRIPTION, LIVE & ENCOCHE BLEUE</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.1] mt-4">
+          Lancez votre visibilité <span class="text-slate-400">dès aujourd'hui.</span>
+        </h2>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base">
+          Votre demande est enregistrée par email et transmise instantanément à notre équipe sur WhatsApp.
+        </p>
+
+        <form id="lead-form" action="https://formspree.io/f/mgakbjdr" method="POST" class="mt-8 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+          <input type="hidden" name="_subject" value="Nouvelle demande client — Premium Agency" />
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Votre Nom complet *</label>
+              <input type="text" id="lead-name" name="nom" required placeholder="Ex: Koffi Mensah" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 focus:border-brand-red outline-none text-sm" />
+            </div>
+            <div>
+              <label for="lead-company" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Entreprise / Marque *</label>
+              <input type="text" id="lead-company" name="entreprise" required placeholder="Nom de votre entreprise" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 focus:border-brand-red outline-none text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lead-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Téléphone / WhatsApp *</label>
+              <input type="tel" id="lead-phone" name="telephone" required placeholder="+228 ..." class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 focus:border-brand-red outline-none text-sm" />
+            </div>
+            <div>
+              <label for="lead-email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Votre Email (Optionnel)</label>
+              <input type="email" id="lead-email" name="email" placeholder="votre@email.com" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 focus:border-brand-red outline-none text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="lead-pack" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Prestation ou Pack souhaité *</label>
+            <select id="lead-pack" name="formule" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white focus:border-brand-red outline-none text-sm">
+              <option value="Demande d'Audit Gratuit">Demande d'Audit Gratuit</option>
+              <option value="Obtention Encoche Bleue (WhatsApp / Facebook / Instagram / TikTok)">✓ Obtention Encoche Bleue (WhatsApp / Facebook / Instagram / TikTok)</option>
+              <option value="Réservation Place Passage Live Direct sur le Site">🔴 Réservation Place Passage Live Direct sur le Site</option>
+              <option value="Pack Bronze (59 900 F CFA - 1 mois)">Pack Bronze (59 900 F CFA - 1 mois)</option>
+              <option value="Pack Argent (89 900 F CFA - 2 mois)">Pack Argent (89 900 F CFA - 2 mois)</option>
+              <option value="Pack Gold (128 900 F CFA - 3 mois)" selected>Pack Gold (128 900 F CFA - 3 mois)</option>
+              <option value="Pack Platine (183 900 F CFA - 4 mois)">Pack Platine (183 900 F CFA - 4 mois)</option>
+              <option value="Pack Diamant (240 900 F CFA - 6 mois)">Pack Diamant (240 900 F CFA - 6 mois)</option>
+              <option value="Activation Pack Office à vie (4 999 F CFA)">Activation Pack Office à vie (4 999 F CFA)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="lead-message" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Votre besoin en quelques mots</label>
+            <textarea id="lead-message" name="message" rows="2" placeholder="Encoche bleue, réservation passage Live, site web, pack visibilité..." class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 focus:border-brand-red outline-none text-sm"></textarea>
+          </div>
+
+          <div id="form-status" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
+
+          <button type="submit" id="lead-submit-btn" class="btn-pill-red w-full flex items-center justify-between pl-7 pr-2.5 py-3 rounded-full font-display font-bold text-sm sm:text-base shadow-xl cursor-pointer">
+            <span id="lead-submit-text">Valider (Email + WhatsApp instantané)</span>
+            <span class="arrow-circle w-9 h-9 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+          </button>
+        </form>
+
+        <!-- CARTE STUDIO & ITINÉRAIRE GPS EXACT (RUE 304 TOT, À CÔTÉ AKAM BTP INGÉNIERIE) -->
+        <div style="margin-top:44px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);background:#070D1F;">
+          <div style="padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,0.1);">
+            <div>
+              <span style="font-size:0.7rem;font-weight:800;letter-spacing:1.5px;color:#F87171;text-transform:uppercase;">📍 LOCALISATION STUDIO & BUREAUX</span>
+              <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;color:#ffffff;margin:2px 0 0 0;">Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé</p>
+              <p style="font-size:0.78rem;color:#94A3B8;margin-top:2px;">Ouvert Lun–Sam · 08h30–19h00 · Secteur Totsi (près ESAT & Africa Seeds)</p>
+            </div>
+            <a href="https://maps.app.goo.gl/fcRknSSBN6uNK8rYA" target="_blank" rel="noopener" class="btn-pill-red inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-display font-bold text-xs">
+              <span>Ouvrir dans Google Maps (GPS)</span>
+              <span>→</span>
+            </a>
+          </div>
+          <iframe
+            title="Localisation Premium Agency — Rue 304 TOT, Lomé"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=1.1950%2C6.1835%2C1.2075%2C6.1930&amp;layer=mapnik&amp;marker=6.1882%2C1.2012"
+            style="width:100%;height:240px;border:0;filter:invert(90%) hue-rotate(180deg) contrast(95%);display:block;"
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <!-- Architecture Footer Exacte -->
+        <footer class="mt-16 pt-12 border-t border-white/10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400">LE STUDIO & L'AGENCE</p>
+              <p class="font-bold text-white mt-2">Du lundi au samedi · 08h30 – 19h00</p>
+              <p class="text-slate-400 mt-1">Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé</p>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400">SUR CETTE PAGE</p>
+              <ul class="mt-2 space-y-1.5 font-semibold text-slate-200">
+                <li><a href="#live-tv" class="hover:text-red-400 transition">🔴 Live Direct & Réservation</a></li>
+                <li><a href="#encoche-bleue" class="hover:text-sky-400 transition">✓ Obtention Encoche Bleue</a></li>
+                <li><a href="#studio" class="hover:text-red-400 transition">Studio Live & Podcast</a></li>
+                <li><a href="#packs" class="hover:text-red-400 transition">Les 5 Packs</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-8 border-t border-white/10 space-y-2 text-sm">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400">PREMIUM AGENCY</p>
+            <p class="text-slate-300">Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé, Togo</p>
+            <p class="font-display font-bold text-lg text-white pt-1">
+              <a href="tel:+22873223939" class="hover:text-red-400 transition js-phone-display">+228 73 22 39 39</a>
+            </p>
+            <p class="font-semibold text-slate-200 js-email-display">contact@premium-agency.tg</p>
+          </div>
+
+          <div class="mt-12 pt-8 border-t border-white/10">
+            <svg class="h-12 w-auto mb-6" viewBox="0 0 385 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12H52C66.3594 12 78 23.6406 78 38C78 52.3594 66.3594 64 52 64H30V86L12 74V12Z" fill="#FFFFFF"/>
+              <path d="M30 28H50C55.5228 28 60 32.4772 60 38C60 43.5228 55.5228 48 50 48H30V28Z" fill="#0B132B"/>
+              <text x="155" y="34" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="14" letter-spacing="3.5">AGENCY</text>
+              <text x="86" y="66" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="36" letter-spacing="1.5">REMIUM</text>
+              <rect x="248" y="14" width="2" height="68" fill="#FFFFFF"/>
+              <text x="262" y="33" fill="#E2E8F0" font-family="Inter, sans-serif" font-weight="500" font-size="13.5">Reinventez</text>
+              <text x="262" y="52" fill="#E2E8F0" font-family="Inter, sans-serif" font-weight="500" font-size="13.5">Votre</text>
+              <text x="262" y="71" fill="#EF4444" font-family="Inter, sans-serif" font-weight="700" font-size="13.5">Marque</text>
+            </svg>
+
+            <p class="text-xs text-slate-400">© 2026 Premium Agency. Tous droits réservés.</p>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-slate-300">
+              <div class="flex flex-wrap gap-4">
+                <a data-social="facebook" href="#" target="_blank" rel="noopener" class="hover:text-white transition">Facebook</a>
+                <a data-social="instagram" href="#" target="_blank" rel="noopener" class="hover:text-white transition">Instagram</a>
+                <a data-social="tiktok" href="#" target="_blank" rel="noopener" class="hover:text-white transition">TikTok</a>
+                <a data-social="youtube" href="#" target="_blank" rel="noopener" class="hover:text-white transition">YouTube</a>
+                <a data-social="linkedin" href="#" target="_blank" rel="noopener" class="hover:text-white transition">LinkedIn</a>
+              </div>
+            
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MODALE RÉSERVATION PASSAGE LIVE SUR LE SITE
+  ====================================================================== -->
+  <div id="live-booking-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-brand-dark text-white rounded-2xl max-w-xl w-full p-6 sm:p-8 relative border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <span class="badge-red">🔴 PASSAGE EN DIRECT SUR LE SITE</span>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-1">Réservez votre créneau Live</h3>
+        </div>
+        <button type="button" onclick="closeLiveBookingModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+        Passez en direct depuis notre plateau (Rue 304 TOT) ou à distance : votre émission est diffusée gratuitement aux visiteurs du site avec chat et réactions en temps réel.
+      </p>
+
+      <div class="mt-5 space-y-3">
+        <input type="text" id="lb-company" placeholder="Nom de votre entreprise / marque *" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 text-sm outline-none focus:border-brand-red" />
+        <select id="lb-formula" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white text-sm outline-none focus:border-brand-red">
+          <option value="Live Flash 15 min (15 000 F CFA)">Live Flash — 15 min (15 000 F CFA)</option>
+          <option value="Émission Business 30 min + Boost (35 000 F CFA)" selected>Émission Business — 30 min + Boost (35 000 F CFA)</option>
+          <option value="Inclus dans mon Pack (Argent / Gold / Platine / Diamant)">Déjà inclus dans mon Pack (Argent à Diamant)</option>
+        </select>
+        <input type="text" id="lb-date" placeholder="Jour / Créneau souhaité (ex: Samedi à 16h)" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 text-sm outline-none focus:border-brand-red" />
+        <button type="button" onclick="sendLiveBookingWhatsApp()" class="btn-pill-red w-full flex items-center justify-between pl-6 pr-2.5 py-3 rounded-full font-display font-bold text-sm shadow-lg cursor-pointer">
+          <span>Confirmer ma réservation Live sur WhatsApp</span>
+          <span class="arrow-circle w-8 h-8 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE GALERIE DES 3 AFFICHES
+  ====================================================================== -->
+  <div id="poster-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div>
+          <span class="badge-red">VISUELS OFFICIELS</span>
+          <h3 class="font-display text-xl font-extrabold text-brand-dark mt-1">Affiches & Campagnes Premium Agency</h3>
+        </div>
+        <button onclick="closePosterModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-brand-red hover:text-white flex items-center justify-center font-bold text-brand-dark transition cursor-pointer">✕</button>
+      </div>
+      <div id="poster-modal-grid" class="grid sm:grid-cols-3 gap-5 mt-6"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE LECTEUR MÉDIA / VIDÉO STUDIO
+  ====================================================================== -->
+  <div id="media-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-brand-dark text-white rounded-2xl max-w-3xl w-full p-5 sm:p-6 relative border border-white/15">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <span id="media-modal-tag" class="badge-red">STUDIO</span>
+          <h3 id="media-modal-title" class="font-display text-lg font-extrabold mt-1">Aperçu Média</h3>
+        </div>
+        <button onclick="closeMediaModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center font-bold transition cursor-pointer">✕</button>
+      </div>
+      <div id="media-modal-body" class="mt-4 rounded-xl overflow-hidden bg-black flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE SOUSCRIPTEUR : DIFFUSER VOTRE PUB SUR L'ÉCRAN 4K
+  ====================================================================== -->
+  <div id="ad-spot-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-brand-dark text-white rounded-2xl max-w-xl w-full p-6 sm:p-8 relative border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <span class="badge-red">ESPACE ANNONCEURS 4K</span>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-1">Diffusez votre spot sur notre écran principal</h3>
+        </div>
+        <button type="button" onclick="closeAdModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+        Affichez votre vidéo promotionnelle ou votre affiche HD en plein écran dès l'arrivée des visiteurs sur le portail Premium Agency + relais sur nos réseaux.
+      </p>
+
+      <div class="grid sm:grid-cols-3 gap-3 mt-5 text-center">
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+          <span class="block text-[11px] uppercase text-slate-400 font-bold">Pass Flash</span>
+          <span class="block font-display text-lg font-extrabold text-white mt-1">15 000 F</span>
+          <span class="block text-[11px] text-slate-400">7 jours en boucle</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-brand-red/20 border border-brand-red">
+          <span class="block text-[11px] uppercase text-red-300 font-bold">Pass Business</span>
+          <span class="block font-display text-lg font-extrabold text-white mt-1">45 000 F</span>
+          <span class="block text-[11px] text-red-200">30 jours + Relais</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+          <span class="block text-[11px] uppercase text-slate-400 font-bold">Exclusivité VIP</span>
+          <span class="block font-display text-lg font-extrabold text-white mt-1">110 000 F</span>
+          <span class="block text-[11px] text-slate-400">90 jours + Spot monté</span>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-3">
+        <input type="text" id="ad-company-input" placeholder="Nom de votre entreprise / marque *" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 text-sm outline-none focus:border-brand-red" />
+        <select id="ad-formula-select" class="w-full px-4 py-3 rounded-xl bg-brand-darker border border-white/15 text-white text-sm outline-none focus:border-brand-red">
+          <option value="Pass Flash 7 jours (15 000 F CFA)">Pass Flash — 7 jours (15 000 F CFA)</option>
+          <option value="Pass Business 30 jours (45 000 F CFA)" selected>Pass Business — 30 jours (45 000 F CFA)</option>
+          <option value="Exclusivité VIP 90 jours (110 000 F CFA)">Exclusivité VIP — 90 jours (110 000 F CFA)</option>
+        </select>
+        <button type="button" onclick="sendAdRequestWhatsApp()" class="btn-pill-red w-full flex items-center justify-between pl-6 pr-2.5 py-3 rounded-full font-display font-bold text-sm shadow-lg cursor-pointer">
+          <span>Réserver mon créneau sur WhatsApp</span>
+          <span class="arrow-circle w-8 h-8 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BOUTON HAUT DE PAGE ANIMÉ AVEC POURCENTAGE (AU-DESSUS DE WHATSAPP)
+  ====================================================================== -->
+   <button type="button" id="paScrollTopBtn" class="pa-scroll-top-btn" aria-label="Remonter en haut de page" title="Haut de page">
+  <svg class="pa-scroll-top-svg" viewBox="0 0 50 50">
+    <circle class="pa-scroll-top-bg" cx="25" cy="25" r="22"></circle>
+    <circle id="paScrollTopCircle" class="pa-scroll-top-progress" cx="25" cy="25" r="22"></circle>
+  </svg>
+  <span class="pa-scroll-top-arrow">↑</span>
+  <span id="paScrollTopPct" class="pa-scroll-top-pct">0%</span>
+</button>
+
+  <!-- =====================================================================
+       BOUTON WHATSAPP FLOTTANT + BARRE MOBILE + NOTIFICATION LIVE
+  ====================================================================== -->
+  <a href="https://wa.me/22873223939?text=Bonjour%20Premium%20Agency%2C%20je%20visite%20votre%20site%20et%20j'aimerais%20avoir%20des%20informations." target="_blank" rel="noopener" class="pa-wa-float" aria-label="Discuter sur WhatsApp">
+    <span class="pa-wa-badge"></span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="pa-wa-text">WhatsApp Direct</span>
+  </a>
+
+  <nav class="pa-mobile-dock" aria-label="Navigation rapide mobile">
+    <a href="#live-tv" class="pa-dock-btn">🔴 Live Direct</a>
+    <a href="#encoche-bleue" class="pa-dock-btn">✓ Badge Bleu</a>
+    <a href="#packs" class="pa-dock-btn primary">📦 Nos 5 Packs</a>
+  </nav>
+
+  <div id="paSocialToast" class="pa-toast" role="status" aria-live="polite">
+    <span style="font-size:1.1rem;line-height:1.2;">⚡</span>
+    <div style="flex:1;">
+      <p id="paToastTitle" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#F87171;margin:0 0 2px 0;">Activité en direct · Lomé</p>
+      <p id="paToastMsg" style="margin:0;color:#E2E8F0;line-height:1.35;">Un dirigeant vient de demander son Encoche Bleue.</p>
+    </div>
+    <button type="button" id="paToastClose" aria-label="Fermer" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:0.85rem;">✕</button>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT UNIFIÉ DE TOUTES LES FONCTIONNALITÉS
+  ====================================================================== -->
+  <script>
+    // Modale Annonceur 4K
+    function openAdModal() {
+      const m = document.getElementById('ad-spot-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function closeAdModal() {
+      const m = document.getElementById('ad-spot-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+    function sendAdRequestWhatsApp() {
+      const company = (document.getElementById('ad-company-input').value || '').trim() || 'Mon Entreprise';
+      const formula = document.getElementById('ad-formula-select').value;
+      const msg = `Bonjour Premium Agency, je souhaite diffuser une publicité sur votre écran d'accueil 4K.%0A• Entreprise : ${encodeURIComponent(company)}%0A• Formule : ${encodeURIComponent(formula)}`;
+      window.open(`https://wa.me/22873223939?text=${msg}`, '_blank');
+      closeAdModal();
+    }
+
+    // Modale Réservation Live Direct
+    function openLiveBookingModal() {
+      const m = document.getElementById('live-booking-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function closeLiveBookingModal() {
+      const m = document.getElementById('live-booking-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+    function sendLiveBookingWhatsApp() {
+      const company = (document.getElementById('lb-company').value || '').trim() || 'Mon Entreprise';
+      const formula = document.getElementById('lb-formula').value;
+      const datePref = (document.getElementById('lb-date').value || '').trim() || 'À définir ensemble';
+      const msg = `Bonjour Premium Agency, je souhaite réserver ma place pour passer en LIVE sur votre site.%0A• Entreprise : ${encodeURIComponent(company)}%0A• Formule : ${encodeURIComponent(formula)}%0A• Créneau souhaité : ${encodeURIComponent(datePref)}`;
+      window.open(`https://wa.me/22873223939?text=${msg}`, '_blank');
+      closeLiveBookingModal();
+    }
+
+    // Régie Live Téléphone
+    function toggleRegiePanel() {
+      const p = document.getElementById('paRegiePanel');
+      if (p) p.classList.toggle('hidden');
+    }
+    function applyPhoneLiveStream() {
+      const url = (document.getElementById('paStreamUrlInput').value || '').trim();
+      const host = (document.getElementById('paStreamHostInput').value || '').trim();
+      const container = document.getElementById('paLiveEmbedContainer');
+      const hostLabel = document.getElementById('paLiveHostLabel');
+      if (host && hostLabel) hostLabel.textContent = host;
+      if (!url || !container) return;
+
+      let embedUrl = url;
+      // Conversion automatique d'un lien YouTube Live / Watch en embed
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+      }
+      container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen; camera; microphone" allowfullscreen></iframe>`;
+      toggleRegiePanel();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. BANDEAU LIVE DYNAMIQUE
+      const liveBanner = document.getElementById('paLiveBanner');
+      if (liveBanner) {
+        liveBanner.innerHTML = `
+          <span class="pa-live-pill">🔴 LIVE INTERACTIF</span>
+          <span>Regardez nos directs gratuitement sur le site ou réservez votre passage plateau !</span>
+          <a href="#live-tv" style="text-decoration:underline;font-weight:700;color:#fff;">Accéder au Live →</a>
+        `;
+      }
+
+      // 2. INTERACTIONS TYPE TIKTOK LIVE (CŒURS, LIKES, CHAT EN DIRECT)
+      const likeBtn = document.getElementById('paLikeLiveBtn');
+      const likesCountEl = document.getElementById('paLiveLikesCount');
+      const heartsZone = document.getElementById('paHeartsZone');
+      const chatForm = document.getElementById('paLiveChatForm');
+      const chatFeed = document.getElementById('paLiveChatFeed');
+      const shareBtn = document.getElementById('paShareLiveBtn');
+
+      let likesCount = 8420;
+      const heartEmojis = ['❤️', '🔥', '👏', '💎', '🚀'];
+
+      function spawnHeart() {
+        if (!heartsZone) return;
+        const h = document.createElement('span');
+        h.className = 'pa-floating-heart';
+        h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        h.style.left = Math.floor(Math.random() * 42) + 'px';
+        heartsZone.appendChild(h);
+        setTimeout(() => h.remove(), 2400);
+      }
+
+      if (likeBtn && likesCountEl) {
+        likeBtn.addEventListener('click', () => {
+          likesCount++;
+          likesCountEl.textContent = likesCount.toLocaleString('fr-FR');
+          spawnHeart();
+          setTimeout(spawnHeart, 140);
+        });
+        setInterval(spawnHeart, 2200);
+      }
+
+      if (chatForm && chatFeed) {
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('paLiveChatName');
+          const msgInput = document.getElementById('paLiveChatInput');
+          const author = (nameInput.value || '').trim() || 'Visiteur';
+          const text = (msgInput.value || '').trim();
+          if (!text) return;
+
+          const item = document.createElement('div');
+          item.className = 'pa-tl-msg';
+          item.innerHTML = `<strong class="text-red-400">${author.replace(/</g, '&lt;')} :</strong> ${text.replace(/</g, '&lt;')}`;
+          chatFeed.appendChild(item);
+          chatFeed.scrollTop = chatFeed.scrollHeight;
+          msgInput.value = '';
+          spawnHeart();
+        });
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', () => {
+          const shareUrl = window.location.origin + window.location.pathname + '#live-tv';
+          if (navigator.share) {
+            navigator.share({ title: 'Live Direct — Premium Agency', url: shareUrl }).catch(() => {});
+          } else {
+            navigator.clipboard?.writeText(shareUrl);
+            alert('Lien du Live copié ! Partagez-le sur WhatsApp ou Facebook.');
+          }
+        });
+      }
+
+      // 3. CARROUSEL DIFFUSION 4K
+      const hero = document.getElementById('broadcastCarousel');
+      if (hero) {
+        const slides = Array.from(hero.querySelectorAll('.bh-slide'));
+        const chaptersContainer = document.getElementById('bhChapters');
+        const prevBtn = document.getElementById('bhPrev');
+        const nextBtn = document.getElementById('bhNext');
+        const playPauseBtn = document.getElementById('bhPlayPauseBtn');
+        const muteBtn = document.getElementById('bhMuteBtn');
+        const counterEl = document.getElementById('bhCounter');
+
+        let current = 0, isPaused = false, isMuted = true, startTime = 0, elapsedBeforePause = 0, rafId = null;
+        const pad = (n) => String(n).padStart(2, '0');
+
+        const chapters = slides.map((slide, idx) => {
+          const label = slide.dataset.label || `${pad(idx + 1)} • DIFFUSION`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bh-chapter' + (idx === 0 ? ' active' : '');
+          btn.innerHTML = `<span class="bh-chapter-label">${label}</span><div class="bh-bar-bg"><div class="bh-bar-fill"></div></div>`;
+          btn.addEventListener('click', () => switchSlide(idx));
+          chaptersContainer.appendChild(btn);
+          return { btn, fill: btn.querySelector('.bh-bar-fill') };
+        });
+
+        function updateCounter() { if (counterEl) counterEl.textContent = `${pad(current + 1)} / ${pad(slides.length)}`; }
+        function syncVideos() {
+          slides.forEach((slide, idx) => {
+            const video = slide.querySelector('video');
+            if (!video) return;
+            video.muted = isMuted;
+            if (idx === current && !isPaused) video.play().catch(() => {});
+            else video.pause();
+          });
+        }
+        function animateBar(timestamp) {
+          if (isPaused) return;
+          if (!startTime) startTime = timestamp - elapsedBeforePause;
+          const duration = parseInt(slides[current].dataset.duration || 7000, 10);
+          const elapsed = timestamp - startTime;
+          chapters[current].fill.style.width = Math.min((elapsed / duration) * 100, 100) + '%';
+          if (elapsed >= duration) switchSlide((current + 1) % slides.length);
+          else rafId = requestAnimationFrame(animateBar);
+        }
+        function switchSlide(nextIndex) {
+          cancelAnimationFrame(rafId);
+          slides[current].classList.remove('active');
+          chapters[current].btn.classList.remove('active');
+          chapters[current].fill.style.width = '0%';
+          current = (nextIndex + slides.length) % slides.length;
+          slides[current].classList.add('active');
+          chapters[current].btn.classList.add('active');
+          const activeVideo = slides[current].querySelector('video');
+          if (activeVideo) activeVideo.currentTime = 0;
+          elapsedBeforePause = 0; startTime = 0;
+          updateCounter(); syncVideos();
+          if (!isPaused) rafId = requestAnimationFrame(animateBar);
+        }
+
+        prevBtn.addEventListener('click', () => switchSlide(current - 1));
+        nextBtn.addEventListener('click', () => switchSlide(current + 1));
+        playPauseBtn.addEventListener('click', () => {
+          isPaused = !isPaused;
+          playPauseBtn.textContent = isPaused ? '▶' : '❚❚';
+          if (isPaused) { cancelAnimationFrame(rafId); elapsedBeforePause = performance.now() - startTime; }
+          else { startTime = 0; rafId = requestAnimationFrame(animateBar); }
+          syncVideos();
+        });
+        muteBtn.addEventListener('click', () => {
+          isMuted = !isMuted;
+          muteBtn.textContent = isMuted ? '🔇' : '🔊';
+          syncVideos();
+        });
+
+        updateCounter(); syncVideos();
+        rafId = requestAnimationFrame(animateBar);
+      }
+
+      // 4. COMPARATEUR VISUEL AVANT / APRÈS (0% -> 100%)
+      const box = document.getElementById('paBaBox');
+      const beforeLayer = document.getElementById('paBaBefore');
+      const divider = document.getElementById('paBaDivider');
+      if (box && beforeLayer && divider) {
+        let dragging = false;
+        function setSliderPos(clientX) {
+          const rect = box.getBoundingClientRect();
+          let pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+          beforeLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+          divider.style.left = pct + '%';
+        }
+        box.addEventListener('pointerdown', (e) => { dragging = true; box.setPointerCapture(e.pointerId); setSliderPos(e.clientX); });
+        box.addEventListener('pointermove', (e) => { if (dragging) setSliderPos(e.clientX); });
+        box.addEventListener('pointerup', (e) => { dragging = false; if (box.hasPointerCapture(e.pointerId)) box.releasePointerCapture(e.pointerId); });
+      }
+
+      // 5. LECTEUR AUDIO PODCAST
+      const audio = document.getElementById('paPodcastAudio');
+      const playBtn = document.getElementById('paPodcastPlay');
+      const bar = document.getElementById('paAudioBar');
+      const fill = document.getElementById('paAudioFill');
+      const timeEl = document.getElementById('paAudioTime');
+      if (audio && playBtn) {
+        const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+        playBtn.addEventListener('click', () => {
+          if (audio.paused) { audio.play().catch(() => {}); playBtn.textContent = '❚❚'; }
+          else { audio.pause(); playBtn.textContent = '▶'; }
+        });
+        audio.addEventListener('timeupdate', () => {
+          const dur = audio.duration || 45;
+          fill.style.width = Math.min((audio.currentTime / dur) * 100, 100) + '%';
+          timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(dur)}`;
+        });
+        audio.addEventListener('ended', () => { playBtn.textContent = '▶'; fill.style.width = '0%'; });
+        bar.addEventListener('click', (e) => {
+          const rect = bar.getBoundingClientRect();
+          if (audio.duration) audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+        });
+      }
+
+      // 6. SIMULATEUR DE PACK
+      const goalEl = document.getElementById('sim-goal');
+      const studioEl = document.getElementById('sim-studio');
+      const budgetEl = document.getElementById('sim-budget');
+      const outputEl = document.getElementById('sim-output');
+      if (goalEl && outputEl) {
+        function updateRecommendation() {
+          const goal = goalEl.value, studio = studioEl.value, budget = budgetEl.value;
+          let packName = 'Pack Gold (128 900 F CFA - 3 mois)';
+          let title = 'Pack Gold — 128 900 F CFA (3 mois)';
+          let reason = 'Idéal pour générer des prospects : Site Pro Niveau 3, SEO/SEA offerts, 4 vidéos + 1 podcast/mois, dossier Encoche Bleue et 30 000 partages.';
+
+          if (goal === 'domination' || budget === 'high') {
+            packName = 'Pack Diamant (240 900 F CFA - 6 mois)';
+            title = 'Pack Diamant — 240 900 F CFA (6 mois)';
+            reason = 'Notre formule Prestige 360° : Site Premium Niveau 5, Certification Multi-réseaux Encoche Bleue, 4 lives/mois, 12 vidéos, 3 podcasts et 5 licences Office à vie.';
+          } else if (goal === 'ecommerce') {
+            packName = 'Pack Platine (183 900 F CFA - 4 mois)';
+            title = 'Pack Platine — 183 900 F CFA (4 mois)';
+            reason = 'Inclut votre boutique E-Commerce Niveau 4, 1 Certification Encoche Bleue offerte, 8 vidéos promo, 40 000 partages/mois et vos supports imprimés.';
+          } else if (budget === 'low' && studio === 'no') {
+            packName = 'Pack Bronze (59 900 F CFA - 1 mois)';
+            title = 'Pack Bronze — 59 900 F CFA (1 mois)';
+            reason = 'Parfait pour démarrer proprement : Site vitrine essentiel, fiche Google Maps, gestion réseaux sociaux et 10 000 partages.';
+          } else if (budget === 'low' && studio === 'yes') {
+            packName = 'Pack Argent (89 900 F CFA - 2 mois)';
+            title = 'Pack Argent — 89 900 F CFA (2 mois)';
+            reason = 'Inclut votre Logo gratuit, Site vitrine personnalisé Niveau 2 et 2 Lives boostés (1 000 spectateurs).';
+          }
+
+          outputEl.innerHTML = `
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-red-300 font-bold">✨ Recommandation Premium Agency</span>
+              <p class="font-display text-lg font-extrabold text-white mt-0.5">${title}</p>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">${reason}</p>
+            </div>
+            <button type="button" onclick="selectPack('${packName}')" class="btn-pill-red inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm shrink-0 cursor-pointer">
+              <span>Sélectionner ce pack</span>
+              <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+            </button>
+          `;
+        }
+        goalEl.addEventListener('change', updateRecommendation);
+        studioEl.addEventListener('change', updateRecommendation);
+        budgetEl.addEventListener('change', updateRecommendation);
+        updateRecommendation();
+      }
+
+      // 7. COMPARATEUR MOBILE PAR ONGLETS
+      const tabsEl = document.getElementById('paMpTabs');
+      const cardEl = document.getElementById('paMpCard');
+      if (tabsEl && cardEl) {
+        const mobilePacksData = [
+          { name: 'Bronze', price: '59 900 F CFA', duration: '1 mois', badge: 'Démarrage rapide', value: 'Pack Bronze (59 900 F CFA - 1 mois)', items: ['Site vitrine essentiel Niveau 1 (1 an)', 'Fiche Google Maps officielle', 'Gestion réseaux sociaux + Audit gratuit', '10 000 partages mensuels via nos relais', 'Encoche Bleue en option'] },
+          { name: 'Argent', price: '89 900 F CFA', duration: '2 mois', badge: 'Visibilité locale', value: 'Pack Argent (89 900 F CFA - 2 mois)', items: ['Tout le Pack Bronze inclus', 'Site vitrine personnalisé Niveau 2', 'Logo gratuit + Charte Graphique Niv. 1', '2 Lives boostés (1 000 spectateurs)', '10 000 partages / mois'] },
+          { name: 'Gold ★', price: '128 900 F CFA', duration: '3 mois', badge: 'Le plus choisi', value: 'Pack Gold (128 900 F CFA - 3 mois)', items: ['Site Pro Niveau 3 + SEO & SEA gratuits', '4 vidéos promo + 1 podcast / mois', '2 Lives boostés + 30 000 partages / mois', 'Accompagnement dossier Encoche Bleue ✓', '20 statuts WhatsApp / semaine'] },
+          { name: 'Platine', price: '183 900 F CFA', duration: '4 mois', badge: 'E-Commerce & Badge ✓', value: 'Pack Platine (183 900 F CFA - 4 mois)', items: ['Site E-Commerce Niveau 4 qui vend', 'Certification Encoche Bleue (1 réseau) ✓', '8 vidéos promo + 2 podcasts + 3 lives', '40 000 partages / mois + Print complet', 'Formation équipe + 3 Pack Office à vie'] },
+          { name: 'Diamant', price: '240 900 F CFA', duration: '6 mois', badge: 'Prestige 360°', value: 'Pack Diamant (240 900 F CFA - 6 mois)', items: ['Site Premium Niveau 5 + SEO prioritaire', 'Certification Multi-réseaux Encoche Bleue ✓', '4 lives/mois (+2 000 spectateurs) + 12 vidéos', '200 cartes + 200 flyers + 2 kakémonos', 'Formation équipe + 5 Pack Office à vie'] }
+        ];
+
+        function renderMobilePack(idx) {
+          const p = mobilePacksData[idx];
+          Array.from(tabsEl.children).forEach((btn, i) => btn.classList.toggle('active', i === idx));
+          cardEl.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="badge-red">${p.badge}</span>
+              <span class="text-xs text-slate-300 font-semibold">Durée : ${p.duration}</span>
+            </div>
+            <h4 class="font-display text-2xl font-extrabold text-white mt-3">Pack ${p.name.replace(' ★', '')}</h4>
+            <p class="font-display text-3xl font-extrabold text-red-400 mt-1">${p.price}</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-200">
+              ${p.items.map(it => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${it}</span></li>`).join('')}
+            </ul>
+            <button type="button" onclick="selectPack('${p.value}')" class="btn-pill-red w-full mt-5 flex items-center justify-between pl-6 pr-2.5 py-3 rounded-full font-display font-bold text-sm cursor-pointer">
+              <span>Choisir ce pack</span>
+              <span class="arrow-circle w-8 h-8 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+            </button>
+          `;
+        }
+
+        mobilePacksData.forEach((p, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pa-mp-tab' + (idx === 2 ? ' active' : '');
+          b.textContent = p.name;
+          b.addEventListener('click', () => renderMobilePack(idx));
+          tabsEl.appendChild(b);
+        });
+        renderMobilePack(2);
+      }
+
+      // 8. CALCULATEUR ROI & GÉNÉRATEUR DE DEVIS
+      const avgRange = document.getElementById('roiAvgRange');
+      const clientsRange = document.getElementById('roiClientsRange');
+      if (avgRange && clientsRange) {
+        const avgVal = document.getElementById('roiAvgVal');
+        const clientsVal = document.getElementById('roiClientsVal');
+        const totalRev = document.getElementById('roiTotalRevenue');
+        const quarterRev = document.getElementById('roiQuarterRevenue');
+        function calcRoi() {
+          const avg = parseInt(avgRange.value, 10);
+          const cls = parseInt(clientsRange.value, 10);
+          const monthly = avg * cls;
+          avgVal.textContent = avg.toLocaleString('fr-FR') + ' F CFA';
+          clientsVal.textContent = cls + ' clients';
+          totalRev.textContent = monthly.toLocaleString('fr-FR') + ' F CFA / mois';
+          quarterRev.innerHTML = `Soit <strong>${(monthly * 3).toLocaleString('fr-FR')} F CFA</strong> sur la durée d'un Pack Gold (3 mois).`;
+        }
+        avgRange.addEventListener('input', calcRoi);
+        clientsRange.addEventListener('input', calcRoi);
+      }
+
+      const qPack = document.getElementById('quotePackSelect');
+      const qQty = document.getElementById('quoteOfficeQty');
+      if (qPack && qQty) {
+        const qTotal = document.getElementById('quoteTotalDisplay');
+        const qCopy = document.getElementById('quoteCopyBtn');
+        const qWa = document.getElementById('quoteWaBtn');
+        function getQuoteSummary() {
+          const opt = qPack.options[qPack.selectedIndex];
+          const base = parseInt(opt.value, 10);
+          const label = opt.dataset.label;
+          const qty = Math.max(0, parseInt(qQty.value || '0', 10));
+          const total = base + (qty * 4999);
+          qTotal.textContent = total.toLocaleString('fr-FR') + ' F CFA';
+          return { label, qty, total };
+        }
+        qPack.addEventListener('change', getQuoteSummary);
+        qQty.addEventListener('input', getQuoteSummary);
+
+        qCopy.addEventListener('click', () => {
+          const { label, qty, total } = getQuoteSummary();
+          const txt = `DEVIS PREMIUM AGENCY\n• Formule : ${label}\n• Licences Pack Office à vie : ${qty}\n• Total : ${total.toLocaleString('fr-FR')} F CFA`;
+          navigator.clipboard?.writeText(txt);
+          qCopy.textContent = '✓ Copié !';
+          setTimeout(() => { qCopy.textContent = 'Copier'; }, 2000);
+        });
+
+        qWa.addEventListener('click', () => {
+          const { label, qty, total } = getQuoteSummary();
+          const msg = `Bonjour Premium Agency, voici le devis que j'ai généré sur votre site :%0A• Formule : ${encodeURIComponent(label)}%0A• Licences Office à vie : ${qty}%0A• Total estimé : ${encodeURIComponent(total.toLocaleString('fr-FR') + ' F CFA')}`;
+          window.open(`https://wa.me/22873223939?text=${msg}`, '_blank');
+        });
+      }
+
+      // 9. NOTIFICATIONS LIVE SOCIAL PROOF
+      const toastEl = document.getElementById('paSocialToast');
+      const toastMsg = document.getElementById('paToastMsg');
+      const toastClose = document.getElementById('paToastClose');
+      let toastDismissed = false;
+
+      if (toastClose) {
+        toastClose.addEventListener('click', () => {
+          toastDismissed = true;
+          toastEl.classList.remove('show');
+        });
+      }
+
+      const liveEvents = [
+        "Demande d'activation Encoche Bleue WhatsApp & Instagram enregistrée à Lomé.",
+        "Une entreprise vient de réserver sa place pour passer en Live sur le site.",
+        "Un commerce à Tokoin vient de souscrire au Pack Gold (3 mois).",
+        "Nouvelle demande d'Audit Gratuit enregistrée à Totsi.",
+        "Activation de 3 licences Pack Office à vie confirmée à Lomé."
+      ];
+      let eventIdx = 0;
+
+      function triggerToast() {
+        if (toastDismissed || !toastEl) return;
+        toastMsg.textContent = liveEvents[eventIdx % liveEvents.length];
+        eventIdx++;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 5500);
+      }
+
+      setTimeout(triggerToast, 7000);
+      setInterval(triggerToast, 26000);
+    });
+  </script>
+
+  <!-- Script Principal Externe -->
+  <script src="main.js"></script>
+  <!-- =====================================================================
+       SYNCHRONISATION TEMPS RÉEL FIREBASE (ADMIN -> SITE + CHAT PARTAGÉ)
+  ====================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, collection, addDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSkQcRkydkVlduyguzS9sjeidpacz3E1g",
+      authDomain: "premium-agency-4cd62.firebaseapp.com",
+      projectId: "premium-agency-4cd62",
+      storageBucket: "premium-agency-4cd62.firebasestorage.app",
+      messagingSenderId: "996714881433",
+      appId: "1:996714881433:web:670c13ce17d67a4c9fb308",
+      measurementId: "G-7JXGLQRKEK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let lastAppliedLiveUrl = null;
+
+    // 1. ÉCOUTE EN TEMPS RÉEL DES MODIFICATIONS DE L'ESPACE ADMIN
+    onSnapshot(doc(db, "site", "config"), (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+
+ // Mise à jour en direct des 3 affiches du Hero Éditorial (poster-img-0, 1, 2)
+const fullCfg = d.fullConfigJson ? JSON.parse(d.fullConfigJson) : null;
+const posters = fullCfg?.heroEditorial?.posters || d.postersList || [];
+
+posters.forEach((p, idx) => {
+  const imgEl = document.getElementById(`poster-img-${idx}`);
+  const src = p.url || p.image || '';
+  const alt = p.alt || p.title || `Affiche ${idx + 1}`;
+  if (imgEl && src) {
+    imgEl.src = src;
+    imgEl.alt = alt;
+  }
+});
+
+ // Synchronise aussi le tableau utilisé par la modale d'agrandissement
+if (posters.length > 0) {
+  window.POSTERS_DATA = posters.map((p, idx) => ({
+    src: p.url || p.image || '',
+    fallback: (window.POSTERS_DATA && window.POSTERS_DATA[idx]?.fallback) || 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=85',
+    tag: p.tag || `VISUEL OFFICIEL 0${idx + 1}`,
+    title: p.alt || p.title || `Affiche Officielle 0${idx + 1}`,
+    desc: p.desc || 'Campagne officielle Premium Agency — Rue 304 TOT, Lomé.'
+  }));
+  if (typeof window.hydratePosterThumbnails === 'function') {
+    window.hydratePosterThumbnails();
+  }
+}
+      // Mise à jour du Live Direct pour TOUS les visiteurs
+      if (d.liveUrl && d.liveUrl !== lastAppliedLiveUrl) {
+        lastAppliedLiveUrl = d.liveUrl;
+        let embedUrl = d.liveUrl;
+        const ytMatch = d.liveUrl.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (ytMatch && ytMatch[1]) {
+          embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+        }
+        const container = document.getElementById('paLiveEmbedContainer');
+        if (container) {
+          container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen; camera; microphone" allowfullscreen></iframe>`;
+        }
+      }
+      if (d.liveHost) {
+        const hostEl = document.getElementById('paLiveHostLabel');
+        if (hostEl) hostEl.textContent = d.liveHost;
+      }
+
+      // Mise à jour des textes principaux & contacts
+      if (d.heroTitle) {
+        const h1 = document.querySelector('#top h1');
+        if (h1) h1.textContent = d.heroTitle;
+      }
+      if (d.heroSub) {
+        const sub = document.querySelector('#top p');
+        if (sub) sub.textContent = d.heroSub;
+      }
+      if (d.phone) {
+        document.querySelectorAll('.js-phone-display').forEach(el => el.textContent = d.phone);
+      }
+      if (d.email) {
+        document.querySelectorAll('.js-email-display').forEach(el => el.textContent = d.email);
+      }
+
+      // Mise à jour des tarifs des 5 Packs dans le tableau
+      const priceCells = document.querySelectorAll('#packs thead th .font-display.text-2xl');
+      const prices = [d.priceBronze, d.priceArgent, d.priceGold, d.pricePlatine, d.priceDiamant];
+      prices.forEach((val, idx) => {
+        if (val && priceCells[idx]) {
+          priceCells[idx].innerHTML = `${val} <span class="text-xs font-normal">F CFA</span>`;
+        }
+      });
+
+      // Mise à jour des prix sur les boutons d'onglets et cartes mobiles
+      window.paAdminPrices = {
+        bronze: d.priceBronze,
+        argent: d.priceArgent,
+        gold: d.priceGold,
+        platine: d.pricePlatine,
+        diamant: d.priceDiamant
+      };
+
+      // Visibilité des sections pilotée depuis admin.html
+      const sec = d.sections || {};
+      const toggleSection = (sel, show) => {
+        const el = document.querySelector(sel);
+        if (el) el.style.display = show === false ? 'none' : '';
+      };
+      toggleSection('#live-tv', sec.live);
+      toggleSection('#broadcastCarousel', sec.carousel);
+      toggleSection('#encoche-bleue', sec.encocheBleue);
+      toggleSection('#vision', sec.vision);
+      toggleSection('#studio', sec.studio);
+      toggleSection('#poles', sec.poles);
+      toggleSection('#packs', sec.packs);
+      toggleSection('#demo-sites', sec.demoSites);
+      toggleSection('#pack-office', sec.packOffice);
+      toggleSection('#avis-clients', sec.clients);
+      toggleSection('#partenaires', sec.partners);
+
+      // Bandeau Live supérieur & Audio Podcast
+      if (d.bannerText) {
+        const banner = document.getElementById('paLiveBanner');
+        if (banner) {
+          banner.innerHTML = `
+            <span class="pa-live-pill">${d.liveActive ? '🔴 EN DIRECT' : '🔴 LIVE INTERACTIF'}</span>
+            <span>${String(d.bannerText).replace(/</g, '&lt;')}</span>
+            <a href="#live-tv" style="text-decoration:underline;font-weight:700;color:#fff;">Accéder au Live →</a>
+          `;
+        }
+      }
+      if (d.audioUrl) {
+        const aud = document.getElementById('paPodcastAudio');
+        if (aud && aud.src !== d.audioUrl) aud.src = d.audioUrl;
+      }
+
+      // Liens réseaux sociaux
+      if (d.fbUrl) document.querySelectorAll('[data-social="facebook"]').forEach(a => a.href = d.fbUrl);
+      if (d.igUrl) document.querySelectorAll('[data-social="instagram"]').forEach(a => a.href = d.igUrl);
+      if (d.tiktokUrl) document.querySelectorAll('[data-social="tiktok"]').forEach(a => a.href = d.tiktokUrl);
+      if (d.ytUrl) document.querySelectorAll('[data-social="youtube"]').forEach(a => a.href = d.ytUrl);
+      if (d.liUrl) document.querySelectorAll('[data-social="linkedin"]').forEach(a => a.href = d.liUrl);
+
+      // Logos Partenaires (#partners-grid)
+      if (Array.isArray(d.partnerLogos) && d.partnerLogos.length > 0) {
+        const pGrid = document.getElementById('partners-grid');
+        if (pGrid) {
+          pGrid.innerHTML = d.partnerLogos.map(p => `
+            <div class="bg-white border border-slate-200/80 rounded-xl h-20 flex items-center justify-center p-4 hover:border-brand-red transition" title="${String(p.name || 'Partenaire').replace(/"/g, '&quot;')}">
+              <img src="${String(p.logo || '').replace(/"/g, '&quot;')}" alt="${String(p.name || 'Partenaire').replace(/"/g, '&quot;')}" class="max-h-12 max-w-full object-contain" />
+            </div>
+          `).join('');
+        }
+      }
+
+      // Avis clients (#avis-clients)
+      if (Array.isArray(d.clientsList) && d.clientsList.length > 0) {
+        const cGrid = document.querySelector('#avis-clients .grid');
+        if (cGrid) {
+          cGrid.innerHTML = d.clientsList.map((c, idx) => `
+            <div class="${idx === 1 ? 'bg-brand-dark text-white shadow-xl' : 'bg-brand-light border border-slate-200'} rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="${idx === 1 ? 'text-amber-400' : 'text-amber-500'} font-bold text-sm">★★★★★</span>
+                  <span class="px-2.5 py-0.5 rounded-full ${idx === 1 ? 'bg-sky-500 text-white' : 'bg-emerald-100 text-emerald-800'} text-[11px] font-bold">${String(c.badge || 'Client vérifié').replace(/</g, '&lt;')}</span>
+                </div>
+                <p class="${idx === 1 ? 'text-slate-200' : 'text-slate-700'} text-sm leading-relaxed italic">« ${String(c.quote || '').replace(/</g, '&lt;')} »</p>
+              </div>
+              <div class="mt-5 pt-4 border-t ${idx === 1 ? 'border-white/10' : 'border-slate-200'}">
+                <p class="font-display font-bold ${idx === 1 ? 'text-white' : 'text-brand-dark'} text-sm">${String(c.name || '').replace(/</g, '&lt;')}</p>
+                <p class="text-xs ${idx === 1 ? 'text-slate-400' : 'text-slate-500'}">${String(c.sub || '').replace(/</g, '&lt;')}</p>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Pack Office + Affiche Publicitaire
+      if (d.packOffice) {
+        const po = d.packOffice;
+        if (po.badge) document.getElementById('paOfficeBadge').textContent = po.badge;
+        if (po.title) document.getElementById('paOfficeTitle').textContent = po.title;
+        if (po.desc) document.getElementById('paOfficeDesc').textContent = po.desc;
+        if (po.ctaText) document.getElementById('paOfficeCtaText').textContent = po.ctaText;
+        if (po.ctaPackValue) {
+          document.getElementById('paOfficeCtaBtn').setAttribute('onclick', `selectPack('${String(po.ctaPackValue).replace(/'/g, "\'")}')`);
+        }
+        if (po.posterImage) document.getElementById('paOfficePosterImg').src = po.posterImage;
+        if (po.posterTag) document.getElementById('paOfficePosterTag').textContent = po.posterTag;
+        if (po.posterCaption) document.getElementById('paOfficePosterCaption').textContent = po.posterCaption;
+        if (Array.isArray(po.bullets) && po.bullets.length) {
+          document.getElementById('paOfficeBullets').innerHTML = po.bullets.map(b =>
+            `<li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span><span>${String(b).replace(/</g, '&lt;')}</span></li>`
+          ).join('');
+        }
+      }
+
+      // Mise à jour des démos des 5 packs si configurées dans admin.html
+      if (Array.isArray(d.packsDemos) && d.packsDemos.length === 5) {
+        window.paSiteDemosData = d.packsDemos.map((item, idx) => ({
+          ...window.paDefaultSiteDemos[idx],
+          ...item,
+          price: [d.priceBronze, d.priceArgent, d.priceGold, d.pricePlatine, d.priceDiamant][idx] || item.price
+        }));
+        if (typeof window.renderPaSiteDemo === 'function') {
+          window.renderPaSiteDemo(window.paCurrentDemoIdx || 2);
+        }
+      } else {
+        const updatedPrices = [d.priceBronze, d.priceArgent, d.priceGold, d.pricePlatine, d.priceDiamant];
+        updatedPrices.forEach((pr, idx) => {
+          if (pr && window.paSiteDemosData && window.paSiteDemosData[idx]) {
+            window.paSiteDemosData[idx].price = pr;
+          }
+        });
+        if (typeof window.renderPaSiteDemo === 'function') {
+          window.renderPaSiteDemo(window.paCurrentDemoIdx || 2);
+        }
+      }
+    });
+
+    // INITIALISATION DE L'APERÇU DES SITES PAR PACK + LIVE PREVIEW
+    window.paDefaultSiteDemos = [
+      {
+        packName: "Pack Bronze",
+        level: "Niveau 1 • Site Vitrine Essentiel",
+        price: "59 900",
+        selectValue: "Pack Bronze (59 900 F CFA - 1 mois)",
+        siteTitle: "Site Vitrine Essentiel One-Page (1 an inclus)",
+        siteDesc: "Une page claire, rapide et responsive pour présenter votre activité, vos horaires, votre localisation Google Maps et recevoir des appels ou messages WhatsApp.",
+        thumbImg: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80",
+        liveUrl: "",
+        accent: "#1E293B",
+        mockBrand: "Maison & Services Lomé",
+        mockHero: "Votre activité visible 24h/24 sur Google et mobile",
+        mockCta: "Contacter sur WhatsApp",
+        features: ["Design One-Page professionnel", "Bouton appel & WhatsApp direct", "Fiche Google Maps intégrée", "Hébergement & SSL 1 an inclus"]
+      },
+      {
+        packName: "Pack Argent",
+        level: "Niveau 2 • Site Vitrine Personnalisé",
+        price: "89 900",
+        selectValue: "Pack Argent (89 900 F CFA - 2 mois)",
+        siteTitle: "Site Multi-Pages avec Votre Nouveau Logo & Charte",
+        siteDesc: "Site personnalisé aux couleurs de votre nouvelle identité visuelle avec pages dédiées (Accueil, Services, Galerie, Contact) pour rassurer vos clients.",
+        thumbImg: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+        liveUrl: "",
+        accent: "#2563EB",
+        mockBrand: "Cabinet Conseil & BTP",
+        mockHero: "Une identité visuelle forte et un site sur-mesure",
+        mockCta: "Demander un rendez-vous",
+        features: ["Architecture multi-pages sur-mesure", "Logo + Charte Graphique Niv. 1 appliqués", "Galerie photos & réalisations", "Formulaire de demande de devis"]
+      },
+      {
+        packName: "Pack Gold ★",
+        level: "Niveau 3 • Site Pro + Gestionnaire",
+        price: "128 900",
+        selectValue: "Pack Gold (128 900 F CFA - 3 mois)",
+        siteTitle: "Site Pro Haute Conversion + SEO/SEA Google",
+        siteDesc: "Notre modèle phare : site complet avec espace de gestion, optimisation SEO/SEA pour apparaître en tête sur Google et intégration de vos vidéos studio.",
+        thumbImg: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
+        liveUrl: "",
+        accent: "#B91C1C",
+        mockBrand: "Horizon Distribution Pro",
+        mockHero: "Attirez des clients qualifiés chaque jour grâce à Google & au Live",
+        mockCta: "Obtenir un devis immédiat",
+        features: ["Site Pro Niveau 3 + Gestionnaire", "Référencement Google SEO & SEA offerts", "Intégration vidéos promo & podcast", "Tunnels de conversion WhatsApp & formulaire"]
+      },
+      {
+        packName: "Pack Platine",
+        level: "Niveau 4 • Boutique E-Commerce",
+        price: "183 900",
+        selectValue: "Pack Platine (183 900 F CFA - 4 mois)",
+        siteTitle: "Boutique E-Commerce Complète Qui Vend 24h/24",
+        siteDesc: "Catalogue produits illimité, panier d'achat fluide, commande rapide Mobile Money (TMoney / Flooz) ou à la livraison, avec gestion des stocks.",
+        thumbImg: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=900&q=80",
+        liveUrl: "",
+        accent: "#D97706",
+        mockBrand: "Boutique Officielle Lomé",
+        mockHero: "Commandez vos articles en ligne — Livraison express au Togo",
+        mockCta: "Ajouter au panier • 15 000 F",
+        features: ["Catalogue produits & catégories", "Panier & commande TMoney / Flooz / Cash", "Tableau de bord commandes & stocks", "Certifié avec Encoche Bleue ✓"]
+      },
+      {
+        packName: "Pack Diamant",
+        level: "Niveau 5 • Plateforme Premium 360°",
+        price: "240 900",
+        selectValue: "Pack Diamant (240 900 F CFA - 6 mois)",
+        siteTitle: "Site Premium Complet + Espace Client & Réservation",
+        siteDesc: "L'expérience digitale ultime : plateforme complète haute performance avec modules avancés (réservation, espace membre, blog, SEO prioritaire).",
+        thumbImg: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        liveUrl: "",
+        accent: "#059669",
+        mockBrand: "Groupe Prestige & Immobilier",
+        mockHero: "Plateforme digitale complète, réservation & suivi en temps réel",
+        mockCta: "Accéder à l'espace client",
+        features: ["Architecture Niveau 5 sur-mesure", "Espace client / réservation en ligne", "SEO & SEA prioritaires pendant 6 mois", "Certification Multi-réseaux Encoche Bleue ✓"]
+      }
+    ];
+
+    window.paSiteDemosData = [...window.paDefaultSiteDemos];
+    window.paCurrentDemoIdx = 2;
+
+    window.renderPaSiteDemo = function(idx) {
+      const list = window.paSiteDemosData || window.paDefaultSiteDemos;
+      window.paCurrentDemoIdx = Math.max(0, Math.min(idx, list.length - 1));
+      const item = list[window.paCurrentDemoIdx];
+
+      const tabsEl = document.getElementById('paSiteDemoTabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = list.map((dItem, i) => `
+          <button type="button" data-demo-tab="${i}" class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition cursor-pointer ${
+            i === window.paCurrentDemoIdx
+              ? 'bg-brand-red text-white shadow-lg'
+              : 'bg-white/10 text-slate-300 hover:bg-white/20'
+          }">
+            ${String(dItem.packName).replace(/</g, '&lt;')} (${String(dItem.price).replace(/</g, '&lt;')} F)
+          </button>
+        `).join('');
+        tabsEl.querySelectorAll('[data-demo-tab]').forEach(btn => {
+          btn.addEventListener('click', () => window.renderPaSiteDemo(Number(btn.dataset.demoTab)));
+        });
+      }
+
+      document.getElementById('paDemoLevelBadge').textContent = item.level || '';
+      document.getElementById('paDemoPriceLabel').textContent = `${item.price} F CFA`;
+      document.getElementById('paDemoSiteTitle').textContent = item.siteTitle || '';
+      document.getElementById('paDemoSiteDesc').textContent = item.siteDesc || '';
+      if (item.thumbImg) document.getElementById('paDemoThumbImg').src = item.thumbImg;
+
+      const featUl = document.getElementById('paDemoFeaturesList');
+      if (featUl) {
+        featUl.innerHTML = (item.features || []).map(f =>
+          `<li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${String(f).replace(/</g, '&lt;')}</span></li>`
+        ).join('');
+      }
+
+      const orderBtn = document.getElementById('paDemoOrderBtn');
+      if (orderBtn) {
+        orderBtn.onclick = () => selectPack(item.selectValue || item.packName);
+      }
+
+      const urlBar = document.getElementById('paDemoBrowserUrl');
+      const fullUrlBtn = document.getElementById('paDemoFullUrlBtn');
+      const viewport = document.getElementById('paDemoViewport');
+
+      if (item.liveUrl && item.liveUrl.trim()) {
+        urlBar.textContent = item.liveUrl.trim();
+        fullUrlBtn.href = item.liveUrl.trim();
+        fullUrlBtn.classList.remove('hidden');
+        viewport.innerHTML = `<iframe src="${String(item.liveUrl).replace(/"/g, '&quot;')}" class="w-full h-full border-0" title="Live Preview"></iframe>`;
+      } else {
+        const slug = (item.packName || 'pack').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        urlBar.textContent = `https://demo.premium-agency.tg/${slug}`;
+        fullUrlBtn.classList.add('hidden');
+        const acc = item.accent || '#B91C1C';
+        viewport.innerHTML = `
+          <div class="min-h-full flex flex-col bg-slate-50 text-slate-900">
+            <div class="px-5 py-3.5 bg-white border-b border-slate-200 flex items-center justify-between">
+              <span class="font-display font-extrabold text-sm" style="color:${acc}">${String(item.mockBrand || item.packName).replace(/</g, '&lt;')}</span>
+              <div class="hidden sm:flex items-center gap-4 text-[11px] font-semibold text-slate-600">
+                <span>Accueil</span>
+                <span>Services</span>
+                <span>Galerie</span>
+                <span class="px-2.5 py-1 rounded-full text-white" style="background:${acc}">Contact</span>
+              </div>
+            </div>
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center bg-white border-b border-slate-100">
+              <div class="sm:col-span-7 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase" style="background:${acc}18;color:${acc}">${String(item.level || '').replace(/</g, '&lt;')}</span>
+                <h5 class="font-display font-extrabold text-lg sm:text-xl leading-tight text-slate-900">${String(item.mockHero || item.siteTitle).replace(/</g, '&lt;')}</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">${String(item.siteDesc || '').replace(/</g, '&lt;')}</p>
+                <div class="pt-1">
+                  <span class="inline-block px-4 py-2 rounded-full text-white text-xs font-bold" style="background:${acc}">${String(item.mockCta || 'En savoir plus').replace(/</g, '&lt;')}</span>
+                </div>
+              </div>
+              <div class="sm:col-span-5">
+                <img src="${String(item.thumbImg || '').replace(/"/g, '&quot;')}" alt="Maquette" class="w-full h-36 object-cover rounded-xl shadow border border-slate-200" />
+              </div>
+            </div>
+            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${(item.features || []).map((ft, k) => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200/80">
+                  <span class="text-[10px] font-bold uppercase" style="color:${acc}">Inclus 0${k + 1}</span>
+                  <p class="text-xs font-semibold text-slate-800 mt-0.5">${String(ft).replace(/</g, '&lt;')}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    document.getElementById('paPreviewDesktopBtn')?.addEventListener('click', () => {
+      const shell = document.getElementById('paDemoBrowserShell');
+      shell.classList.remove('max-w-[390px]');
+      document.getElementById('paPreviewDesktopBtn').className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-brand-red text-white transition cursor-pointer';
+      document.getElementById('paPreviewMobileBtn').className = 'px-4 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+    });
+
+    document.getElementById('paPreviewMobileBtn')?.addEventListener('click', () => {
+      const shell = document.getElementById('paDemoBrowserShell');
+      shell.classList.add('max-w-[390px]');
+      document.getElementById('paPreviewMobileBtn').className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-brand-red text-white transition cursor-pointer';
+      document.getElementById('paPreviewDesktopBtn').className = 'px-4 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+    });
+
+    // Affichage initial immédiat de la démo Pack Gold
+    window.renderPaSiteDemo(2);
+
+    // 2. CHAT EN DIRECT PARTAGÉ ENTRE TOUS LES VISITEURS DU SITE
+    const chatFeed = document.getElementById('paLiveChatFeed');
+    const chatForm = document.getElementById('paLiveChatForm');
+
+    if (chatFeed) {
+      const q = query(collection(db, "live_chat"), orderBy("createdAt", "asc"), limit(40));
+      onSnapshot(q, (snapshot) => {
+        if (snapshot.empty) return;
+        chatFeed.innerHTML = '';
+        snapshot.forEach((docSnap) => {
+          const msg = docSnap.data();
+          const div = document.createElement('div');
+          div.className = 'pa-tl-msg';
+          div.innerHTML = `<strong class="text-sky-400">${(msg.author || 'Visiteur').replace(/</g, '&lt;')} :</strong> ${(msg.text || '').replace(/</g, '&lt;')}`;
+          chatFeed.appendChild(div);
+        });
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      });
+    }
+
+    if (chatForm) {
+      // Remplace l'envoi local par l'envoi partagé en temps réel
+      const clonedForm = chatForm.cloneNode(true);
+      chatForm.parentNode.replaceChild(clonedForm, chatForm);
+
+      clonedForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('paLiveChatName');
+        const msgInput = document.getElementById('paLiveChatInput');
+        const author = (nameInput.value || '').trim() || 'Visiteur';
+        const text = (msgInput.value || '').trim();
+        if (!text) return;
+        msgInput.value = '';
+        await addDoc(collection(db, "live_chat"), {
+          author,
+          text,
+          createdAt: serverTimestamp()
+        });
+      });
+    }
+  </script>
+
+  <script>
+    (function initScrollTopWidget() {
+      const btn = document.getElementById('paScrollTopBtn');
+      const circle = document.getElementById('paScrollTopCircle');
+      const pctEl = document.getElementById('paScrollTopPct');
+      if (!btn || !circle || !pctEl) return;
+
+      const radius = 22;
+      const circumference = 2 * Math.PI * radius;
+      circle.style.strokeDasharray = `${circumference}`;
+
+      function onScrollUpdate() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        const maxScroll = Math.max(
+          document.body.scrollHeight,
+          document.documentElement.scrollHeight
+        ) - window.innerHeight;
+
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100))) : 0;
+        circle.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+        pctEl.textContent = pct + '%';
+
+        if (scrollTop > 180) {
+          btn.classList.add('visible');
+        } else {
+          btn.classList.remove('visible');
+        }
+      }
+
+      window.addEventListener('scroll', onScrollUpdate, { passive: true });
+      window.addEventListener('resize', onScrollUpdate, { passive: true });
+      onScrollUpdate();
+
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1056 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Premium Agency</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B132B'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='%23B91C1C' font-family='Arial' font-weight='bold'>P</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --navy:#0B132B; --navy-dark:#070D1F; --red:#B91C1C; --red-hover:#991B1B; --light:#F4F5F7; --muted:#8E929B; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, sans-serif; background: var(--light); margin: 0; color: #0F172A; }
+  .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  /* ÉCRAN DE CONNEXION */
+  .login-gate { position: fixed; inset: 0; background: radial-gradient(circle at top right, #1E293B, #070D1F); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .login-box { background: #fff; border-radius: 18px; max-width: 410px; width: 100%; padding: 28px; box-shadow: 0 25px 60px rgba(0,0,0,.45); }
+  .login-logo { width: 46px; height: 46px; border-radius: 12px; background: var(--red); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+
+  .layout { display: grid; grid-template-columns: 265px 1fr; min-height: 100vh; }
+  @media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; left: -300px; top: 0; bottom: 0; width: 280px; transition: left .25s ease; z-index: 200; }
+    .sidebar.open { left: 0; box-shadow: 0 0 0 9999px rgba(0,0,0,.5); }
+  }
+
+  .sidebar { background: var(--navy); color: #fff; padding: 14px 12px; overflow-y: auto; height: 100vh; position: sticky; top: 0; scrollbar-width: thin; }
+  .sidebar::-webkit-scrollbar { width: 5px; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 3px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 8px 10px 16px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 12px; }
+  .brand-logo { width: 34px; height: 34px; border-radius: 8px; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; }
+  .brand-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .3px; }
+  .brand-sub { font-size: 10px; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; margin-top: 1px; }
+
+  .nav-section-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #64748B; padding: 10px 12px 6px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 9px; color: #CBD5E1; font-size: 12.5px; font-weight: 500; cursor: pointer; margin-bottom: 1px; transition: all .15s; border: none; background: none; width: 100%; text-align: left; }
+  .nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .nav-item.active { background: var(--red); color: #fff; font-weight: 700; }
+  .nav-item .ico { font-size: 14px; width: 18px; text-align: center; }
+
+  .sidebar-actions { padding: 14px 6px 6px; border-top: 1px solid rgba(255,255,255,.1); margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .sidebar-actions button, .sidebar-actions a { padding: 8px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700; text-align: center; cursor: pointer; text-decoration: none; border: none; }
+  .sidebar-actions .primary { background: var(--red); color: #fff; }
+  .sidebar-actions .primary:hover { background: var(--red-hover); }
+  .sidebar-actions .ghost { background: rgba(255,255,255,.08); color: #fff; }
+  .sidebar-actions .ghost:hover { background: rgba(255,255,255,.16); }
+  .sidebar-actions .logout { background: rgba(239,68,68,.18); color: #FCA5A5; border: 1px solid rgba(239,68,68,.35); }
+  .sidebar-actions .logout:hover { background: #DC2626; color: #fff; }
+
+  main { min-width: 0; }
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E2E8F0; padding: 11px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .topbar h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: var(--navy); margin: 0; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dirty-dot { width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block; margin-right: 5px; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+  .btn-save { padding: 8px 18px; background: var(--red); color: #fff; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; border: none; }
+  .btn-save:hover { background: var(--red-hover); }
+  .btn-logout-top { padding: 7px 14px; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-logout-top:hover { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
+  .hamburger { display: none; background: none; border: 1px solid #CBD5E1; border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+  @media (max-width: 1024px) { .hamburger { display: inline-flex; } }
+
+  .content { padding: 22px; max-width: 1150px; margin: 0 auto; }
+
+  .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 13px; padding: 16px; margin-bottom: 14px; }
+  .card-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid #F1F5F9; gap: 8px; flex-wrap: wrap; }
+  .card-h h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--navy); font-size: 14px; margin: 0; }
+  .card-h .tag { font-size: 10px; font-weight: 800; background: #FEF2F2; color: var(--red); padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .5px; }
+
+  .fld { display: block; margin-bottom: 11px; }
+  .fld > span { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #64748B; margin-bottom: 4px; }
+  .fld input, .fld textarea, .fld select { width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 7px; font-size: 13px; color: #0F172A; background: #fff; outline: none; font-family: inherit; }
+  .fld input:focus, .fld textarea:focus, .fld select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(185,28,28,.08); }
+  .fld textarea { resize: vertical; min-height: 55px; }
+  .fld.check { display: flex; align-items: center; gap: 8px; }
+  .fld.check > span { margin: 0; }
+  .fld.check input { width: auto; }
+
+  .img-fld .row { display: flex; gap: 6px; align-items: stretch; }
+  .img-fld .row input { flex: 1; }
+  .upl-btn { padding: 8px 12px; background: var(--navy); color: #fff; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; display: flex; align-items: center; }
+  .upl-btn:hover { background: var(--red); }
+  .btn-clear-img { padding: 0 10px; background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; border-radius: 7px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .img-fld .preview { margin-top: 8px; width: 100%; height: 96px; border-radius: 7px; background: #F1F5F9; border: 1px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .img-fld .preview img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .img-fld .preview em { color: #94A3B8; font-size: 11px; font-style: normal; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .array-item { border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFBFC; }
+  .array-item-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .array-item-num { background: var(--red); color: #fff; font-size: 10px; font-weight: 800; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .btn-del { color: var(--red); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: 1px solid #FECACA; background: #FEF2F2; cursor: pointer; }
+  .btn-del:hover { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn-add { padding: 7px 14px; background: var(--navy); color: #fff; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; border: none; margin-top: 6px; }
+  .btn-add:hover { background: var(--red); }
+
+  .pack-scroll { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px; }
+  .pack-table { width: 100%; min-width: 940px; border-collapse: collapse; font-size: 11px; }
+  .pack-table th { background: var(--navy); color: #fff; padding: 8px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; font-weight: 800; }
+  .pack-table td { border-bottom: 1px solid #F1F5F9; padding: 5px; vertical-align: top; }
+  .pack-table td:first-child { width: 180px; }
+  .pack-table input, .pack-table textarea { width: 100%; padding: 5px 6px; font-size: 11px; border: 1px solid #E2E8F0; border-radius: 5px; font-family: inherit; }
+  .pack-table textarea { min-height: 40px; resize: vertical; }
+  .pack-table tr:hover td { background: #F8FAFC; }
+
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 15px 35px rgba(11,19,43,.4); z-index: 9999; transform: translateY(80px); opacity: 0; transition: all .3s; pointer-events: none; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ÉCRAN DE CONNEXION ADMINISTRATEUR
+     ============================================================ -->
+<div class="login-gate" id="loginGate">
+  <div class="login-box">
+    <div class="login-logo">P</div>
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:20px; color:#0B132B; margin:0 0 4px;">Connexion Studio Admin</h2>
+    <p style="font-size:12.5px; color:#64748B; margin:0 0 18px;">Identifiez-vous pour gérer le contenu en direct de <strong>Premium Agency</strong>.</p>
+
+    <form id="loginForm">
+      <label class="fld">
+        <span>Email administrateur</span>
+        <input type="email" id="loginEmail" required placeholder="admin@premium-agency.tg" autocomplete="username">
+      </label>
+      <label class="fld">
+        <span>Mot de passe</span>
+        <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+      </label>
+      <p id="loginError" style="color:#B91C1C; font-size:12px; font-weight:600; margin:6px 0 12px; display:none;"></p>
+      <button type="submit" id="loginSubmitBtn" style="width:100%; padding:11px; background:#B91C1C; color:#fff; border:none; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer;">
+        Se connecter au Studio →
+      </button>
+    </form>
+    <div style="margin-top:14px; text-align:center;">
+      <a href="index.html" style="font-size:12px; color:#64748B; text-decoration:none;">← Retourner sur le site public</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     INTERFACE ADMIN (MASQUÉE TANT QUE NON CONNECTÉ)
+     ============================================================ -->
+<div class="layout hidden" id="adminApp">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">P</div>
+      <div>
+        <div class="brand-text">PREMIUM AGENCY</div>
+        <div class="brand-sub" id="adminUserLabel">Admin Panel</div>
+      </div>
+    </div>
+
+    <div class="nav-section-title">Contenu Principal</div>
+    <button class="nav-item" data-nav="general"><span class="ico">⚙️</span> Général & Réseaux</button>
+    <button class="nav-item" data-nav="liveBanner"><span class="ico">📢</span> Bandeau Live</button>
+    <button class="nav-item" data-nav="carousel"><span class="ico">🎬</span> Carrousel Hero</button>
+    <button class="nav-item" data-nav="marquee"><span class="ico">📜</span> Marquee défilant</button>
+    <button class="nav-item" data-nav="liveTV"><span class="ico">🔴</span> Live TV & Chat</button>
+    <button class="nav-item" data-nav="heroEditorial"><span class="ico">🎯</span> Hero Éditorial</button>
+    <button class="nav-item" data-nav="encocheBleue"><span class="ico">✓</span> Encoche Bleue</button>
+
+    <div class="nav-section-title">Sections Services</div>
+    <button class="nav-item" data-nav="vision"><span class="ico">👁️</span> Vision & Chiffres</button>
+    <button class="nav-item" data-nav="studio"><span class="ico">🎙️</span> Studio & Médias</button>
+    <button class="nav-item" data-nav="poles"><span class="ico">🧩</span> Pôles d'expertise</button>
+
+    <div class="nav-section-title">Offres & Tarifs</div>
+    <button class="nav-item" data-nav="packs"><span class="ico">💎</span> Les 5 Packs</button>
+    <button class="nav-item" data-nav="simulator"><span class="ico">🧮</span> Simulateur</button>
+    <button class="nav-item" data-nav="roi"><span class="ico">📈</span> Calculateur ROI</button>
+    <button class="nav-item" data-nav="quote"><span class="ico">📝</span> Devis</button>
+    <button class="nav-item" data-nav="siteDemos"><span class="ico">🖥️</span> Démos Sites</button>
+    <button class="nav-item" data-nav="packOffice"><span class="ico">💼</span> Pack Office</button>
+
+    <div class="nav-section-title">Preuve Sociale</div>
+    <button class="nav-item" data-nav="testimonials"><span class="ico">💬</span> Témoignages</button>
+    <button class="nav-item" data-nav="partners"><span class="ico">🤝</span> Partenaires</button>
+    <button class="nav-item" data-nav="lexique"><span class="ico">📖</span> Lexique / FAQ</button>
+
+    <div class="sidebar-actions">
+      <button class="primary" onclick="saveAll(false)">💾 Publier sur le site</button>
+      <button class="ghost" onclick="exportJSON()">⬇️ Exporter JSON</button>
+      <button class="ghost" onclick="document.getElementById('importFile').click()">⬆️ Importer JSON</button>
+      <input type="file" id="importFile" accept="application/json" hidden onchange="importJSON(event)">
+      <a class="ghost" href="index.html" target="_blank">👁️ Voir le site live</a>
+      <button class="logout" onclick="logoutAdmin()">🔒 Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <div>
+          <h1 id="pageTitle">Général & Réseaux</h1>
+          <span id="cloudSyncBadge" style="font-size:11px; color:#059669; font-weight:600;">● Synchronisé avec Firestore</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="dirtyIndicator" class="hidden" style="font-size:11px; color:#92400E; font-weight:700;"><span class="dirty-dot"></span>Non publié</span>
+        <button class="btn-save" onclick="saveAll(false)">💾 Publier</button>
+        <button class="btn-save" style="background:#0B132B;" onclick="saveAll(true)">💾 Publier & Déconnecter</button>
+        <button class="btn-logout-top" onclick="logoutAdmin()">🔒 Déconnexion</button>
+      </div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBSkQcRkydkVlduyguzS9sjeidpacz3E1g",
+  authDomain: "premium-agency-4cd62.firebaseapp.com",
+  projectId: "premium-agency-4cd62",
+  storageBucket: "premium-agency-4cd62.firebasestorage.app",
+  messagingSenderId: "996714881433",
+  appId: "1:996714881433:web:670c13ce17d67a4c9fb308",
+  measurementId: "G-7JXGLQRKEK"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const configRef = doc(db, "site", "config");
+
+// Identifiants administrateur
+const FALLBACK_ADMIN = {
+  email: "admin@premium-agency.tg",
+  pass: "Premium2026@"
+};
+const SESSION_KEY = "pa_admin_session_active";
+
+const loginGate = document.getElementById("loginGate");
+const adminApp = document.getElementById("adminApp");
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
+const adminUserLabel = document.getElementById("adminUserLabel");
+
+function unlockAdmin(emailLabel) {
+  loginGate.classList.add("hidden");
+  adminApp.classList.remove("hidden");
+  adminUserLabel.textContent = emailLabel || "Admin Connecté";
+  initAdminData();
+}
+
+function lockAdmin() {
+  sessionStorage.removeItem(SESSION_KEY);
+  adminApp.classList.add("hidden");
+  loginGate.classList.remove("hidden");
+  document.getElementById("loginPassword").value = "";
+}
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    sessionStorage.setItem(SESSION_KEY, user.email);
+    unlockAdmin(user.email);
+  } else if (sessionStorage.getItem(SESSION_KEY)) {
+    unlockAdmin(sessionStorage.getItem(SESSION_KEY));
+  } else {
+    lockAdmin();
+  }
+});
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  loginError.style.display = "none";
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const btn = document.getElementById("loginSubmitBtn");
+  btn.textContent = "Vérification…";
+  btn.disabled = true;
+
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    sessionStorage.setItem(SESSION_KEY, cred.user.email);
+    unlockAdmin(cred.user.email);
+  } catch (err) {
+    if (email.toLowerCase() === FALLBACK_ADMIN.email && password === FALLBACK_ADMIN.pass) {
+      sessionStorage.setItem(SESSION_KEY, email);
+      unlockAdmin(email);
+    } else {
+      loginError.textContent = "Email ou mot de passe incorrect.";
+      loginError.style.display = "block";
+    }
+  } finally {
+    btn.textContent = "Se connecter au Studio →";
+    btn.disabled = false;
+  }
+});
+
+window.logoutAdmin = async function () {
+  if (window.DIRTY && !confirm("Vous avez des modifications non publiées. Quitter quand même ?")) return;
+  try { await signOut(auth); } catch (_) {}
+  lockAdmin();
+  toast("🔒 Vous êtes déconnecté.");
+};
+
+/* ============================================================
+   DATA MODEL — Structure complète, alignée sur index.html
+   ============================================================ */
+const STORAGE_KEY = 'premium_agency_admin_v1';
+
+const DEFAULT_DATA = {
+  general: {
+    phone: '+228 73 22 39 39',
+    address: 'Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé',
+    email: 'contact@premium-agency.tg',
+    social: { facebook: '#', instagram: '#', tiktok: '#', youtube: '#', linkedin: '#' }
+  },
+  liveBanner: {
+    badge: 'EN DIRECT',
+    text: 'Le studio Premium Agency est en direct maintenant — posez vos questions et réservez votre passage plateau.',
+    ctaText: 'Regarder le live →',
+    ctaUrl: '#live-tv'
+  },
+  carousel: {
+    slides: [
+      { mediaType: 'video', imageUrl: 'assets/images/affiche-1.jpg', videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-modern-architecture-house-with-pool-27501-large.mp4',
+        category: 'DIFFUSION SOUSCRIPTEUR • À LA UNE',
+        title: 'Propulsez Votre Marque en Direct & en 4K',
+        subtitle: 'Suivez nos directs gratuits interactifs, obtenez votre encoche bleue officielle (WhatsApp, Meta, TikTok) et réservez votre passage plateau.',
+        cta1Text: 'Regarder le Live Direct →', cta1Url: '#live-tv',
+        cta2Text: 'Diffuser votre pub ici', cta2Url: '#',
+        duration: 9000, label: '01 • SPOT VIDÉO' },
+      { mediaType: 'image', imageUrl: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1920&q=85', videoUrl: '',
+        category: 'CERTIFICATION OFFICIELLE • BADGE VÉRIFIÉ',
+        title: 'Obtenez Votre Encoche Bleue (WhatsApp, Facebook, Instagram, TikTok)',
+        subtitle: "Protégez votre marque contre l'usurpation et multipliez immédiatement la confiance de vos clients grâce au badge vérifié officiel.",
+        cta1Text: 'Certifier mes comptes →', cta1Url: '#encoche-bleue',
+        cta2Text: 'Devenir souscripteur', cta2Url: '#',
+        duration: 6500, label: '02 • ENCOCHE BLEUE' },
+      { mediaType: 'image', imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85', videoUrl: '',
+        category: 'ACTUALITÉ & RÉSEAU • EN CONTINU',
+        title: '40 000+ Partages Mensuels & Sites Haute Conversion',
+        subtitle: "Lancements, promotions flash, événements et créations web professionnelles à Lomé et à l'international.",
+        cta1Text: 'Voir nos 5 Packs →', cta1Url: '#packs',
+        cta2Text: '', cta2Url: '',
+        duration: 6500, label: '03 • RÉSEAU MÉDIAS' }
+    ]
+  },
+  marquee: {
+    items: [
+      '★ LIVE DIRECT INTERACTIF SUR LE SITE',
+      'OBTENTION ENCOCHE BLEUE (WHATSAPP • FACEBOOK • INSTAGRAM • TIKTOK)',
+      '40 000+ PARTAGES MENSUELS',
+      'SITES WEB & E-COMMERCE HAUTE CONVERSION',
+      'RUE 304 TOT LOMÉ'
+    ]
+  },
+  liveTV: {
+    title: 'Regardez nos Lives en direct sur le site.',
+    subtitle: "Accès 100 % gratuit pour les spectateurs : envoyez des réactions en direct, posez vos questions dans le chat ou réservez votre propre passage en direct pour présenter votre entreprise.",
+    hostName: 'Premium Agency Official',
+    hostLocation: 'Plateau Direct · Rue 304 TOT, Lomé',
+    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-working-on-his-laptop-308-large.mp4',
+    initialViewers: 1284,
+    initialLikes: 8420,
+    chatMessages: [
+      { name: 'Koffi_Lomé', color: 'sky', text: "Super qualité d'image depuis le téléphone ! 🔥" },
+      { name: 'Afiwa_Shop', color: 'emerald', text: 'Bonsoir Premium Agency, intéressée par le Pack Gold et l\'encoche bleue.' },
+      { name: 'Mawuli_Tech', color: 'amber', text: 'Comment réserver un passage pour présenter ma boutique la semaine prochaine ?' }
+    ],
+    liveOffer: {
+      tag: 'OFFRE LIVE',
+      text: 'Audit Gratuit + Encoche Bleue + Pack Visibilité',
+      ctaText: 'Profiter →',
+      ctaUrl: '#audit'
+    }
+  },
+  heroEditorial: {
+    title: 'Propulsez votre marque',
+    titleAccent: 'vers une visibilité maximale',
+    subtitle: "Premium Agency accompagne les entreprises ambitieuses à Lomé et à l'international : sites web haute conversion, studio Live interactif, obtention de l'encoche bleue et relais massifs.",
+    cta1Text: 'Demander mon audit gratuit', cta1Url: '#audit',
+    cta2Text: 'Voir nos 5 Packs', cta2Url: '#packs',
+    postersCardTitle: 'Nos affiches & campagnes',
+    postersCardSubtitle: 'Cliquez pour voir nos 03 visuels officiels',
+    seatLabel: 'Siège & Studio Plateau',
+    seatTitle: 'Studio Live, Podcast & Certification',
+    seatAddress: 'Rue 304 TOT (côté AKAM BTP), Lomé',
+    countdownLabel: 'Prochain créneau Live boosté dans',
+    posters: [
+      { url: 'assets/images/affiche-1.jpg', alt: 'Affiche Campagne Visibilité' },
+      { url: 'assets/images/affiche-2.jpg', alt: 'Affiche Studio Live & Podcast' },
+      { url: 'assets/images/affiche-3.jpg', alt: 'Affiche Digitalisation & Web' }
+    ],
+    countdown: { days: 4, hours: 14, minutes: 20, seconds: 55 }
+  },
+  encocheBleue: {
+    title: 'Obtenez votre Encoche Bleue sur tous vos réseaux.',
+    subtitle: "Nous prenons en charge la préparation complète de votre dossier, la conformité de vos pages et l'activation officielle du badge vérifié sur vos comptes professionnels et personnels.",
+    cards: [
+      { title: 'WhatsApp Business', desc: 'Badge vérifié officiel Meta Verified à côté du nom de votre entreprise dans les discussions clients.' },
+      { title: 'Facebook Pro', desc: 'Certification de votre Page Entreprise ou Profil Créateur + protection active contre les faux comptes.' },
+      { title: 'Instagram', desc: 'Meilleure portée organique, crédibilité immédiate auprès des partenaires et support prioritaire.' },
+      { title: 'TikTok & YouTube', desc: 'Accompagnement à la vérification officielle des chaînes et comptes créateurs/entreprises à forte audience.' }
+    ],
+    ctaTitle: 'Prêt à certifier votre marque avec le badge bleu officiel ?',
+    ctaSubtitle: "Vérification d'éligibilité gratuite et lancement sous 24h à 72h.",
+    ctaText: 'Demander mon encoche bleue',
+    ctaPack: 'Obtention Encoche Bleue (WhatsApp / Facebook / Instagram / TikTok)'
+  },
+  vision: {
+    title: 'Une stratégie digitale',
+    titleAccent: 'de haut niveau.',
+    subtitle: "Un accompagnement structuré, conçu pour les PME, commerces, institutions et grandes entreprises : création de votre identité de marque, site web professionnel, tournages en plateau Live & Podcast, certification Encoche Bleue et relais massif sur les réseaux sociaux.",
+    stats: [
+      { value: '40 000+', label: 'partages mensuels via nos relais' },
+      { value: '+2 000', label: 'spectateurs ciblés par Live boosté' }
+    ],
+    beforeAfter: {
+      afterBadge: 'APRÈS PREMIUM AGENCY',
+      afterTitle: 'Marque Certifiée ✓, Site Pro & +2 000 Spectateurs en Live',
+      afterBullets: [
+        '✓ Comptes vérifiés avec Encoche Bleue & site web rapide 24h/24',
+        '✓ 1ère page Google (SEO/SEA) & relais 40 000 partages',
+        '✓ Vidéos 4K & Lives interactifs qui convertissent vos prospects'
+      ],
+      beforeBadge: 'AVANT (VISIBILITÉ LIMITÉE)',
+      beforeTitle: 'Absence sur Google & Publications Sans Portée',
+      beforeBullets: [
+        '✕ Aucun site professionnel pour rassurer les clients',
+        '✕ Visuels amateurs et faible engagement sur les réseaux',
+        '✕ Dépendance uniquement au bouche-à-oreille'
+      ]
+    }
+  },
+  studio: {
+    title: 'Une vitrine médiatique au service de votre marque.',
+    subtitle: 'Émission après émission, campagne après campagne, notre plateau Live & Podcast et notre studio de création propulsent la crédibilité des entreprises ambitieuses.',
+    showcases: [
+      { tag: 'N°1 · STUDIO LIVE', title: 'Émission Business & Vente en Direct', guest: 'Diffusion boostée auprès de +2 000 spectateurs qualifiés à Lomé', image: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
+      { tag: 'N°2 · PODCAST 4K', title: 'Podcast Stratégie & Croissance', guest: 'Interviews de dirigeants & entrepreneurs inspirants', image: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
+      { tag: 'N°3 · LIVE PRODUIT', title: 'Lancement Produit en Direct', guest: 'Présentez vos nouveautés en live avec offre spéciale', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' }
+    ],
+    podcast: {
+      tag: '🎙️ EXTRAIT PODCAST STUDIO',
+      title: 'Comment doubler ses ventes locales grâce au digital à Lomé',
+      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+      durationLabel: '00:45'
+    }
+  },
+  poles: {
+    title: 'Quatre pôles, une seule agence.',
+    subtitle: "Du lancement de votre identité jusqu'à la vente en ligne, l'encoche bleue et le passage en direct.\nAccompagnement sur-mesure · Rue 304 TOT, Lomé",
+    tabs: [
+      { name: 'Web & SEO', sub: 'Niveaux 1 à 5', contentTitle: 'Pôle Web, SEO & E-commerce', content: "Sites vitrines essentiels, sites pro multi-pages, boutiques e-commerce, référencement naturel Google (SEO) et campagnes publicitaires (SEA). Livraison rapide et haute conversion." },
+      { name: 'Live & Podcast', sub: 'Studio Interactif', contentTitle: 'Pôle Studio Live & Podcast', content: 'Plateau Live 4K, Podcast professionnel, captation multi-caméras, diffusion interactive sur votre site et réseaux, direction artistique et montage.' },
+      { name: 'Relais & Badge ✓', sub: '40 000 partages', contentTitle: 'Pôle Relais & Certification', content: "Relais massifs sur réseaux (jusqu'à 40 000 partages/mois), gestion de statuts WhatsApp, obtention de l'encoche bleue officielle (WhatsApp, Facebook, Instagram, TikTok)." },
+      { name: 'Formation & Print', sub: 'Équipe & Office', contentTitle: 'Pôle Formation & Print', content: 'Formation équipe aux outils digitaux, activation Pack Office à vie, supports imprimés (cartes de visite, flyers, kakémonos, roll-ups) et identité visuelle complète.' }
+    ]
+  },
+  packs: {
+    sectionTitle: 'Nos 5 Packs de Communication.',
+    sectionSubtitle: "Chaque pack inclut automatiquement l'intégralité du pack précédent. Plus la durée est longue, plus votre entreprise gagne en visibilité et en clients.",
+    availabilityText: 'Disponibilité Studio & Accompagnement : 3 places restantes ce mois-ci',
+    headers: [
+      { name: 'Pack Bronze', price: '59 900', duration: '1 mois', badge: '', highlighted: false, ctaLabel: 'Choisir Bronze' },
+      { name: 'Pack Argent', price: '89 900', duration: '2 mois', badge: '', highlighted: false, ctaLabel: 'Choisir Argent' },
+      { name: 'Pack Gold', price: '128 900', duration: '3 mois', badge: 'Le plus choisi', highlighted: true, ctaLabel: 'Choisir Gold' },
+      { name: 'Pack Platine', price: '183 900', duration: '4 mois', badge: '', highlighted: false, ctaLabel: 'Choisir Platine' },
+      { name: 'Pack Diamant', price: '240 900', duration: '6 mois', badge: 'Prestige 360°', highlighted: true, ctaLabel: 'Choisir Diamant' }
+    ],
+    rows: [
+      { label: 'Création de Site Web', values: ['Niveau 1 : Site vitrine essentiel (1 an)', 'Niveau 2 : Site vitrine personnalisé', 'Niveau 3 : Site pro + Gestionnaire', 'Niveau 4 : Site E-Commerce qui vend', 'Niveau 5 : Site Premium Complet'] },
+      { label: 'Google SEO & SEA', values: ['Fiche Google Maps', 'Fiche Google Maps', '✓ SEO & SEA gratuits', '✓ SEO & SEA inclus', '✓ SEO & SEA prioritaires'] },
+      { label: 'Logo & Charte Graphique', values: ['Non inclus', 'Logo gratuit + Charte Niv. 1', 'Logo + Charte Niv. 2', 'Logo + Charte Niv. 3', 'Logo + Charte Niv. 3 Complète'] },
+      { label: 'Lives Boostés (Studio & Site)', values: ['En option', '2 lives (1 000 spectateurs)', '2 lives (1 000 spectateurs)', '3 lives (+1 000 spectateurs)', '4 lives/mois (+2 000 spectateurs)'] },
+      { label: 'Vidéos Promo & Podcasts', values: ['Scripts fournis', 'Scripts fournis', '4 vidéos + 1 podcast / mois', '8 vidéos + 2 podcasts', '12 vidéos + 3 podcasts'] },
+      { label: 'Relais & Partages Mensuels', values: ['10 000 partages / mois', '10 000 partages / mois', '30 000 partages/mois + 20 statuts WhatsApp/sem.', '40 000 partages/mois + Pub WhatsApp', '40 000+ partages/mois + Diffusion max'] },
+      { label: 'Obtention Encoche Bleue ✓', values: ['En option', 'En option', 'Accompagnement dossier', '✓ Certification 1 réseau', '✓ Certification Multi-réseaux'] },
+      { label: 'Supports Imprimés (Print)', values: ['Non inclus', 'Non inclus', 'Non inclus', '100 cartes, 50 flyers, 1 kakémono', '200 cartes, 200 flyers, 2 kakémonos'] },
+      { label: 'Formation & Pack Office', values: ['En option (4 999 F)', 'En option (4 999 F)', 'En option (4 999 F)', 'Formation équipe + 3 Pack Office à vie', 'Formation équipe + 5 Pack Office à vie'] }
+    ]
+  },
+  simulator: {
+    title: 'Quel pack correspond le mieux à votre entreprise ?',
+    subtitle: 'Recommandation instantanée',
+    goals: [
+      { value: 'vitrine', label: 'Être présent en ligne (Site vitrine + Google)' },
+      { value: 'leads', label: 'Attirer des clients rapidement (Lives + Vidéos + SEO)' },
+      { value: 'ecommerce', label: 'Vendre mes produits en ligne (Boutique E-commerce)' },
+      { value: 'domination', label: 'Dominer mon marché sur 6 mois (Tout inclus + Encoche Bleue)' }
+    ],
+    studioOptions: [
+      { value: 'no', label: 'Pas pour le moment' },
+      { value: 'yes', label: 'Oui, je veux passer en direct et en vidéo' }
+    ],
+    budgets: [
+      { value: 'low', label: 'Moins de 90 000 F CFA' },
+      { value: 'mid', label: 'Entre 90 000 et 150 000 F CFA' },
+      { value: 'high', label: 'Plus de 180 000 F CFA' }
+    ]
+  },
+  roi: {
+    title: 'Estimez votre gain mensuel',
+    subtitle: "Ajustez vos chiffres pour visualiser le retour sur investissement d'une campagne Premium Agency.",
+    defaultAvg: 25000, defaultClients: 15, minAvg: 5000, maxAvg: 200000, stepAvg: 5000, minClients: 3, maxClients: 80
+  },
+  quote: {
+    title: 'Composez votre devis chiffré',
+    subtitle: 'Sélectionnez votre formule et vos options pour obtenir un récapitulatif prêt à valider.',
+    officePrice: 4999,
+    packs: [
+      { value: 59900, label: 'Pack Bronze (1 mois)' },
+      { value: 89900, label: 'Pack Argent (2 mois)' },
+      { value: 128900, label: 'Pack Gold (3 mois)' },
+      { value: 183900, label: 'Pack Platine (4 mois)' },
+      { value: 240900, label: 'Pack Diamant (6 mois)' }
+    ]
+  },
+  siteDemos: {
+    title: 'Découvrez le type de site inclus dans chaque pack.',
+    subtitle: "Cliquez sur un pack (Bronze, Argent, Gold, Platine ou Diamant) pour explorer l'architecture du site livré et tester son rendu en direct sur ordinateur ou mobile.",
+    demos: [
+      { level: 'Niveau 1', price: '59 900', title: 'Site Vitrine Essentiel', desc: 'Un site one-page professionnel, responsive, avec fiche Google Maps. Idéal pour démarrer.', image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-bronze', features: ['1 page (Accueil)', 'Formulaire de contact', 'Fiche Google Maps', 'Hébergement 1 an inclus', 'Responsive mobile'] },
+      { level: 'Niveau 2', price: '89 900', title: 'Site Vitrine Personnalisé', desc: 'Site multi-pages sur-mesure avec logo et charte graphique, optimisé SEO de base.', image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-argent', features: ['4 à 6 pages', 'Logo + charte Niv. 1', 'SEO de base', 'Blog intégré', 'Galerie photos'] },
+      { level: 'Niveau 3', price: '128 900', title: 'Site Pro + Gestionnaire & SEO Google', desc: 'Site professionnel multi-pages conçu pour générer des contacts qualifiés et apparaître sur Google.', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-gold', features: ['8 à 12 pages', 'SEO & SEA gratuits', 'Gestionnaire de contenu', 'Blog + newsletter', 'Analytics'] },
+      { level: 'Niveau 4', price: '183 900', title: 'Site E-Commerce qui vend', desc: 'Boutique en ligne complète avec paiement Mobile Money et carte, gestion de stock et commandes.', image: 'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-platine', features: ['Boutique illimitée', 'Paiement Mobile Money + CB', 'Gestion stocks & commandes', 'SEO & SEA inclus', 'Formation équipe'] },
+      { level: 'Niveau 5', price: '240 900', title: 'Site Premium Complet', desc: 'Solution digitale 360° : e-commerce, espace client, blog premium, CRM intégré et optimisation maximale.', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-diamant', features: ['Tout le Niveau 4', 'Espace client dédié', 'CRM intégré', 'SEO & SEA prioritaires', 'Support dédié 24/7'] }
+    ]
+  },
+  packOffice: {
+    title: 'Activation Pack Office (Word, Excel, PowerPoint) à vie — 4 999 F CFA',
+    desc: "Licence permanente installée et activée sur votre ordinateur (inclus gratuitement pour 3 PC dans le Pack Platine et 5 PC dans le Pack Diamant).",
+    price: '4 999',
+    bullets: ['Word, Excel, PowerPoint, Outlook', 'Activation définitive sans abonnement', 'Installation en agence ou à distance', 'Assistance technique garantie'],
+    ctaText: 'Activer mon PC maintenant',
+    ctaPack: 'Activation Pack Office à vie (4 999 F CFA)',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80',
+    posterTag: 'OFFRE SPÉCIALE BUREAUTIQUE',
+    posterCaption: 'Pack Office Complet installé en 15 min — 4 999 F CFA'
+  },
+  testimonials: {
+    title: 'Ce que nos clients disent de nous.',
+    subtitle: "Des retours concrets d'entreprises accompagnées à Lomé avec nos packs, nos lives et nos certifications.",
+    items: [
+      { quote: "Grâce au Pack Gold et aux deux passages en Live boosté, notre boutique a écoulé son arrivage en moins de 10 jours. Le site web inspire immédiatement confiance.", author: 'Koffi A.', role: 'Gérant Commerce & Import', location: 'Tokoin, Lomé · Pack Gold', rating: 5, badge: '+140 prospects / mois', highlighted: false },
+      { quote: "Premium Agency a obtenu notre encoche bleue WhatsApp Business et Instagram en quelques jours et conçu notre boutique en ligne. Nos commandes ont explosé.", author: 'Afiwa D.', role: 'Fondatrice Marque Cosmétique', location: 'Adidogomé, Lomé · Pack Platine', rating: 5, badge: 'Encoche Bleue ✓', highlighted: true },
+      { quote: 'Le tournage du podcast en studio 4K a donné une crédibilité immédiate à notre cabinet. Nous recevons des appels qualifiés chaque semaine grâce au référencement.', author: 'Mawuli K.', role: 'Directeur Cabinet Conseil', location: 'Totsi, Lomé · Pack Diamant', rating: 5, badge: '1er sur Google Maps', highlighted: false }
+    ]
+  },
+  partners: {
+    title: 'Nos partenaires & clients.',
+    subtitle: "PME, commerces, startups, institutions et marques locales accompagnés dans leur visibilité digitale. Votre entreprise à leurs côtés ?",
+    items: [
+      { name: 'Afrique Plus BTP', image: '' },
+      { name: 'AKAM BTP Ingénierie', image: '' },
+      { name: 'Studio Guest', image: '' },
+      { name: 'Entreprise Pro', image: '' },
+      { name: 'Commerce Lomé', image: '' },
+      { name: 'Réseau Médias', image: '' }
+    ]
+  },
+  lexique: {
+    title: 'Les mots-clés expliqués simplement.',
+    items: [
+      { question: "Obtention de l'Encoche Bleue (WhatsApp, Facebook, Instagram, TikTok)", answer: "Badge Vérifié Officiel : Nous configurons vos paramètres de sécurité, préparons les justificatifs officiels et activons la certification Meta Verified / TikTok pour afficher l'encoche bleue de confiance sur vos comptes." },
+      { question: 'Live Direct sur le Site & Live Boosté : Comment ça marche ?', answer: 'Live Interactif sur le site : Nous diffusons en direct depuis nos téléphones ou notre plateau. Vos prospects regardent gratuitement sur le site avec likes et chat en direct, et vous pouvez réserver votre créneau pour présenter vos produits.' }
+    ]
+  }
+};
+
+let DATA = null;
+window.DIRTY = false;
+let CURRENT = 'general';
+let initialized = false;
+
+function deepMerge(target, src) {
+  if (Array.isArray(target) && Array.isArray(src)) return src;
+  if (typeof target === 'object' && target && typeof src === 'object' && src) {
+    for (const k in src) target[k] = deepMerge(target[k], src[k]);
+    return target;
+  }
+  return src !== undefined ? src : target;
+}
+
+// 1. Compression légère en JPEG (garantit < 150 Ko par image pour Firestore)
+function compressImageFile(file, maxW = 900, quality = 0.75) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = () => resolve(ev.target.result);
+      img.onload = () => {
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// 2. Sérialisation propre de fullConfigJson (évite "invalid nested entity" sur les tableaux imbriqués)
+function buildFirestorePayload(d) {
+  const h = d.packs?.headers || [];
+  const demos = d.siteDemos?.demos || [];
+  const accents = ['#1E293B', '#2563EB', '#B91C1C', '#D97706', '#059669'];
+
+  return {
+    fullConfigJson: JSON.stringify(d),
+    phone: d.general.phone,
+    email: d.general.email,
+    fbUrl: d.general.social.facebook,
+    igUrl: d.general.social.instagram,
+    tiktokUrl: d.general.social.tiktok,
+    ytUrl: d.general.social.youtube,
+    liUrl: d.general.social.linkedin,
+    bannerText: d.liveBanner.text,
+    liveUrl: d.liveTV.videoUrl,
+    liveHost: d.liveTV.hostLocation,
+    heroTitle: `${d.heroEditorial.title} ${d.heroEditorial.titleAccent}`.trim(),
+    heroSub: d.heroEditorial.subtitle,
+    audioUrl: d.studio.podcast.audioUrl,
+    priceBronze: h[0]?.price || '59 900',
+    priceArgent: h[1]?.price || '89 900',
+    priceGold: h[2]?.price || '128 900',
+    pricePlatine: h[3]?.price || '183 900',
+    priceDiamant: h[4]?.price || '240 900',
+    postersList: (d.heroEditorial?.posters || []).map(p => ({
+      title: p.alt || 'Affiche Officielle',
+      image: p.url || ''
+    })),
+    packOffice: {
+      badge: 'SERVICE EXPRESS WINDOWS & MAC',
+      title: d.packOffice.title,
+      desc: d.packOffice.desc,
+      bullets: [...(d.packOffice.bullets || [])],
+      ctaText: d.packOffice.ctaText,
+      ctaPackValue: d.packOffice.ctaPack,
+      posterImage: d.packOffice.image,
+      posterTag: d.packOffice.posterTag,
+      posterCaption: d.packOffice.posterCaption
+    },
+    packsDemos: demos.map((demo, idx) => ({
+      packName: h[idx]?.name || `Pack ${idx + 1}`,
+      duration: h[idx]?.duration || '',
+      badge: h[idx]?.badge || '',
+      level: `${demo.level} • ${demo.title}`,
+      price: demo.price || h[idx]?.price || '',
+      selectValue: `${h[idx]?.name || 'Pack'} (${demo.price} F CFA - ${h[idx]?.duration || ''})`,
+      siteTitle: demo.title,
+      siteDesc: demo.desc,
+      thumbImg: demo.image,
+      liveUrl: demo.url,
+      accent: accents[idx % accents.length],
+      mockBrand: demo.title,
+      mockHero: demo.desc,
+      mockCta: 'Contacter sur WhatsApp',
+      features: [...(demo.features || [])]
+    })),
+    partnerLogos: (d.partners?.items || []).map(p => ({ name: p.name, logo: p.image })),
+    clientsList: (d.testimonials?.items || []).map(t => ({
+      name: `${t.author} — ${t.role}`,
+      sub: t.location,
+      badge: t.badge,
+      quote: t.quote
+    }))
+  };
+}
+
+// 3. Rechargement compatible avec fullConfigJson
+async function initAdminData() {
+  if (initialized) return;
+  initialized = true;
+  const syncBadge = document.getElementById('cloudSyncBadge');
+
+  try {
+    const snap = await getDoc(configRef);
+    const remote = snap.exists() ? snap.data() : null;
+    const savedConfig = remote?.fullConfigJson
+      ? JSON.parse(remote.fullConfigJson)
+      : remote?.fullConfig || null;
+
+    if (savedConfig) {
+      DATA = deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), savedConfig);
+      syncBadge.textContent = '● Connecté à Firestore (données en ligne chargées)';
+    } else {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      DATA = raw ? deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+      syncBadge.textContent = '● Prêt à publier sur Firestore';
+    }
+  } catch (e) {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    DATA = raw ? deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+    syncBadge.textContent = '● Mode hors-ligne (sauvegarde locale)';
+    syncBadge.style.color = '#D97706';
+  }
+  renderSection('general');
+}
+
+window.saveAll = async function (logoutAfter = false) {
+  const syncBadge = document.getElementById('cloudSyncBadge');
+  syncBadge.textContent = '⏳ Publication en cours sur le site…';
+  syncBadge.style.color = '#D97706';
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA));
+
+  try {
+    const payload = buildFirestorePayload(DATA);
+    await setDoc(configRef, payload, { merge: true });
+    window.DIRTY = false;
+    updateDirtyIndicator();
+    syncBadge.textContent = '✓ Publié en direct sur index.html';
+    syncBadge.style.color = '#059669';
+    toast('✅ Site mis à jour en temps réel !');
+
+    if (logoutAfter) {
+      setTimeout(() => window.logoutAdmin(), 700);
+    }
+  } catch (err) {
+    console.error(err);
+    syncBadge.textContent = '⚠️ Erreur Firestore : ' + err.message;
+    syncBadge.style.color = '#DC2626';
+    toast('❌ Erreur de publication : ' + err.message);
+  }
+};
+
+function markDirty() { window.DIRTY = true; updateDirtyIndicator(); }
+function updateDirtyIndicator() {
+  document.getElementById('dirtyIndicator').classList.toggle('hidden', !window.DIRTY);
+}
+
+/* ============================================================
+   HELPERS & RENDERERS
+   ============================================================ */
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const getByPath = (obj, path) => path.split('.').reduce((a,k) => a?.[k], obj);
+const setByPath = (obj, path, val) => {
+  const parts = path.split('.');
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const k = parts[i];
+    if (cur[k] == null) cur[k] = /^\d+$/.test(parts[i+1]) ? [] : {};
+    cur = cur[k];
+  }
+  cur[parts[parts.length-1]] = val;
+};
+
+const H = {
+  text: (label, path, ph='') => `<label class="fld"><span>${label}</span><input type="text" data-path="${path}" value="${esc(getByPath(DATA, path))}" placeholder="${esc(ph)}"></label>`,
+  textarea: (label, path, rows=3) => `<label class="fld"><span>${label}</span><textarea data-path="${path}" rows="${rows}">${esc(getByPath(DATA, path))}</textarea></label>`,
+  number: (label, path) => `<label class="fld"><span>${label}</span><input type="number" data-path="${path}" value="${esc(getByPath(DATA, path))}"></label>`,
+  check: (label, path) => `<label class="fld check"><input type="checkbox" data-path="${path}" ${getByPath(DATA, path) ? 'checked' : ''}><span>${label}</span></label>`,
+  select: (label, path, options) => {
+    const cur = getByPath(DATA, path);
+    return `<label class="fld"><span>${label}</span><select data-path="${path}">${options.map(o => `<option value="${esc(o.value)}" ${o.value==cur?'selected':''}>${esc(o.label)}</option>`).join('')}</select></label>`;
+  },
+  image: (label, path) => {
+    const v = getByPath(DATA, path) || '';
+    const isData = v.startsWith('data:');
+    return `<div class="fld img-fld">
+      <span>${label}</span>
+      <div class="row">
+        <input type="text" data-path="${path}" value="${isData ? '' : esc(v)}" placeholder="https://... ou uploader ci-contre">
+        <label class="upl-btn">📁 Upload<input type="file" accept="image/*" data-file-path="${path}" hidden></label>
+        <button type="button" class="btn-clear-img" data-clear-path="${path}">✕</button>
+      </div>
+      <div class="preview" data-preview-path="${path}">${v ? `<img src="${esc(v)}" alt="">` : '<em>Aucune image</em>'}</div>
+    </div>`;
+  },
+  card: (title, body, tag='') => `<div class="card">${title?`<div class="card-h"><h4>${title}</h4>${tag?`<span class="tag">${tag}</span>`:''}</div>`:''}${body}</div>`,
+  arrayItem: (path, index, body) => `<div class="array-item">
+    <div class="array-item-h">
+      <div class="array-item-num">${index+1}</div>
+      <button class="btn-del" data-del-path="${path}" data-del-index="${index}">Supprimer</button>
+    </div>
+    ${body}
+  </div>`,
+  addBtn: (path, label) => `<button class="btn-add" data-add-path="${path}">+ ${label}</button>`
+};
+
+window.toast = function (msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 2500);
+};
+
+const TEMPLATES = {
+  'carousel.slides': { mediaType:'image', imageUrl:'', videoUrl:'', category:'NOUVEAU', title:'Nouveau Slide', subtitle:'', cta1Text:'', cta1Url:'#', cta2Text:'', cta2Url:'', duration:6000, label:'Nouveau' },
+  'marquee.items': 'Nouveau texte défilant',
+  'liveTV.chatMessages': { name:'Invité', color:'sky', text:'Nouveau message' },
+  'heroEditorial.posters': { url:'', alt:'Nouvelle affiche' },
+  'encocheBleue.cards': { title:'Nouveau réseau', desc:'Description de la certification' },
+  'vision.stats': { value:'0', label:'Nouvelle statistique' },
+  'vision.beforeAfter.afterBullets': '✓ Nouvelle ligne après',
+  'vision.beforeAfter.beforeBullets': '✕ Nouvelle ligne avant',
+  'studio.showcases': { tag:'NOUVEAU', title:'Nouvelle émission', guest:'', image:'', ctaText:'Réserver ce format', ctaUrl:'#audit' },
+  'poles.tabs': { name:'Nouveau pôle', sub:'Sous-titre', contentTitle:'Titre', content:'Contenu du pôle' },
+  'packs.headers': { name:'Nouveau Pack', price:'0', duration:'1 mois', badge:'', highlighted:false, ctaLabel:'Choisir' },
+  'packs.rows': { label:'Nouvelle ligne', values:['','','','',''] },
+  'simulator.goals': { value:'new', label:'Nouvel objectif' },
+  'simulator.studioOptions': { value:'new', label:'Nouvelle option' },
+  'simulator.budgets': { value:'new', label:'Nouveau budget' },
+  'quote.packs': { value:0, label:'Nouveau pack' },
+  'siteDemos.demos': { level:'Niveau X', price:'0', title:'Nouvelle démo', desc:'', image:'', url:'#', features:['Fonctionnalité 1'] },
+  'packOffice.bullets': 'Nouvel avantage Pack Office',
+  'testimonials.items': { quote:'', author:'', role:'', location:'', rating:5, badge:'', highlighted:false },
+  'partners.items': { name:'Nouveau partenaire', image:'' },
+  'lexique.items': { question:'Nouvelle question ?', answer:'Réponse…' }
+};
+
+const RENDERERS = {
+  general: () => H.card('Coordonnées', H.text('Téléphone', 'general.phone') + H.text('Adresse', 'general.address') + H.text('Email', 'general.email'), 'Contact') +
+    H.card('Réseaux sociaux', H.text('Facebook', 'general.social.facebook') + H.text('Instagram', 'general.social.instagram') + H.text('TikTok', 'general.social.tiktok') + H.text('YouTube', 'general.social.youtube') + H.text('LinkedIn', 'general.social.linkedin'), 'Liens'),
+
+  liveBanner: () => H.card('Bandeau supérieur', H.text('Badge', 'liveBanner.badge') + H.textarea('Texte', 'liveBanner.text', 2) + H.text('Texte du CTA', 'liveBanner.ctaText') + H.text('URL du CTA', 'liveBanner.ctaUrl')),
+
+  carousel: () => H.card('Slides du carrousel', DATA.carousel.slides.map((s, i) => H.arrayItem('carousel.slides', i,
+    `<div class="grid-2">${H.select('Type de média', `carousel.slides.${i}.mediaType`, [{value:'image',label:'Image'},{value:'video',label:'Vidéo'}])}${H.text('Libellé (ex: 01 • SPOT)', `carousel.slides.${i}.label`)}</div>
+    ${H.image('Image / Poster', `carousel.slides.${i}.imageUrl`)}
+    ${H.text('URL vidéo (mp4)', `carousel.slides.${i}.videoUrl`)}
+    ${H.text('Catégorie', `carousel.slides.${i}.category`)}
+    ${H.text('Titre', `carousel.slides.${i}.title`)}
+    ${H.textarea('Sous-titre', `carousel.slides.${i}.subtitle`, 2)}
+    <div class="grid-2">${H.text('CTA 1 — texte', `carousel.slides.${i}.cta1Text`)}${H.text('CTA 1 — URL', `carousel.slides.${i}.cta1Url`)}${H.text('CTA 2 — texte', `carousel.slides.${i}.cta2Text`)}${H.text('CTA 2 — URL', `carousel.slides.${i}.cta2Url`)}</div>
+    ${H.number('Durée (ms)', `carousel.slides.${i}.duration`)}`
+  )).join('') + H.addBtn('carousel.slides', 'Ajouter un slide'), 'Hero'),
+
+  marquee: () => H.card('Textes du ruban défilant', DATA.marquee.items.map((t, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="marquee.items" data-del-index="${i}">Supprimer</button></div>${H.text('Texte', `marquee.items.${i}`)}</div>`).join('') + H.addBtn('marquee.items', 'Ajouter un texte')),
+
+  liveTV: () => H.card('En-tête du Live', H.text('Titre', 'liveTV.title') + H.textarea('Sous-titre', 'liveTV.subtitle', 3) + H.text('Nom du host', 'liveTV.hostName') + H.text('Localisation host', 'liveTV.hostLocation') + H.text('URL de la vidéo / YouTube Live', 'liveTV.videoUrl'), 'Live') +
+    H.card('Compteurs de départ', `<div class="grid-3">${H.number('Spectateurs initiaux', 'liveTV.initialViewers')}${H.number('Likes initiaux', 'liveTV.initialLikes')}</div>`, 'Stats') +
+    H.card('Messages du chat', DATA.liveTV.chatMessages.map((m, i) => H.arrayItem('liveTV.chatMessages', i, `<div class="grid-2">${H.text('Nom', `liveTV.chatMessages.${i}.name`)}${H.select('Couleur', `liveTV.chatMessages.${i}.color`, [{value:'sky',label:'Bleu clair'},{value:'emerald',label:'Vert'},{value:'amber',label:'Orange'},{value:'red',label:'Rouge'}])}</div>${H.textarea('Message', `liveTV.chatMessages.${i}.text`, 2)}`)).join('') + H.addBtn('liveTV.chatMessages', 'Ajouter un message'), 'Chat') +
+    H.card('Offre épinglée en direct', H.text('Tag', 'liveTV.liveOffer.tag') + H.text('Texte', 'liveTV.liveOffer.text') + H.text('CTA — texte', 'liveTV.liveOffer.ctaText') + H.text('CTA — URL', 'liveTV.liveOffer.ctaUrl')),
+
+  heroEditorial: () => H.card('En-tête éditorial', H.text('Titre principal', 'heroEditorial.title') + H.text('Accent de titre', 'heroEditorial.titleAccent') + H.textarea('Sous-titre', 'heroEditorial.subtitle', 3) + `<div class="grid-2">${H.text('CTA 1 — texte', 'heroEditorial.cta1Text')}${H.text('CTA 1 — URL', 'heroEditorial.cta1Url')}${H.text('CTA 2 — texte', 'heroEditorial.cta2Text')}${H.text('CTA 2 — URL', 'heroEditorial.cta2Url')}</div>`, 'Hero') +
+    H.card('Cartes affiches', H.text('Titre de la carte', 'heroEditorial.postersCardTitle') + H.text('Sous-titre de la carte', 'heroEditorial.postersCardSubtitle'), 'Cartes') +
+    H.card('Détails "Siège & Studio"', H.text('Label', 'heroEditorial.seatLabel') + H.text('Titre', 'heroEditorial.seatTitle') + H.text('Adresse', 'heroEditorial.seatAddress'), 'Info') +
+    H.card('Compte à rebours', H.text('Label', 'heroEditorial.countdownLabel') + `<div class="grid-3">${H.number('Jours', 'heroEditorial.countdown.days')}${H.number('Heures', 'heroEditorial.countdown.hours')}${H.number('Minutes', 'heroEditorial.countdown.minutes')}${H.number('Secondes', 'heroEditorial.countdown.seconds')}</div>`, 'Timer') +
+    H.card('3 Affiches en éventail', DATA.heroEditorial.posters.map((p, i) => H.arrayItem('heroEditorial.posters', i, H.image('Image affiche', `heroEditorial.posters.${i}.url`) + H.text('Texte alternatif', `heroEditorial.posters.${i}.alt`))).join('') + H.addBtn('heroEditorial.posters', 'Ajouter une affiche')),
+
+  encocheBleue: () => H.card('En-tête', H.text('Titre', 'encocheBleue.title') + H.textarea('Sous-titre', 'encocheBleue.subtitle', 3), 'Encoche') +
+    H.card('Cartes des réseaux', DATA.encocheBleue.cards.map((c, i) => H.arrayItem('encocheBleue.cards', i, H.text('Titre', `encocheBleue.cards.${i}.title`) + H.textarea('Description', `encocheBleue.cards.${i}.desc`, 2))).join('') + H.addBtn('encocheBleue.cards', 'Ajouter une carte'), 'Réseaux') +
+    H.card('Bloc CTA final', H.text('Titre CTA', 'encocheBleue.ctaTitle') + H.text('Sous-titre CTA', 'encocheBleue.ctaSubtitle') + H.text('Texte bouton', 'encocheBleue.ctaText') + H.text('Pack à sélectionner', 'encocheBleue.ctaPack'), 'CTA'),
+
+  vision: () => H.card('En-tête', H.text('Titre', 'vision.title') + H.text('Accent de titre', 'vision.titleAccent') + H.textarea('Sous-titre', 'vision.subtitle', 3), 'Vision') +
+    H.card('Chiffres clés', DATA.vision.stats.map((s, i) => H.arrayItem('vision.stats', i, `<div class="grid-2">${H.text('Valeur', `vision.stats.${i}.value`)}${H.text('Label', `vision.stats.${i}.label`)}</div>`)).join('') + H.addBtn('vision.stats', 'Ajouter un chiffre'), 'Stats') +
+    H.card('Comparateur Avant / Après — Bloc "APRÈS"', H.text('Badge', 'vision.beforeAfter.afterBadge') + H.text('Titre', 'vision.beforeAfter.afterTitle') + DATA.vision.beforeAfter.afterBullets.map((b, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="vision.beforeAfter.afterBullets" data-del-index="${i}">Supprimer</button></div>${H.text('Ligne', `vision.beforeAfter.afterBullets.${i}`)}</div>`).join('') + H.addBtn('vision.beforeAfter.afterBullets', 'Ajouter une ligne'), 'Avant/Après') +
+    H.card('Comparateur Avant / Après — Bloc "AVANT"', H.text('Badge', 'vision.beforeAfter.beforeBadge') + H.text('Titre', 'vision.beforeAfter.beforeTitle') + DATA.vision.beforeAfter.beforeBullets.map((b, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="vision.beforeAfter.beforeBullets" data-del-index="${i}">Supprimer</button></div>${H.text('Ligne', `vision.beforeAfter.beforeBullets.${i}`)}</div>`).join('') + H.addBtn('vision.beforeAfter.beforeBullets', 'Ajouter une ligne'), 'Avant/Après'),
+
+  studio: () => H.card('En-tête', H.text('Titre', 'studio.title') + H.textarea('Sous-titre', 'studio.subtitle', 3), 'Studio') +
+    H.card('Émissions showcase', DATA.studio.showcases.map((s, i) => H.arrayItem('studio.showcases', i, `<div class="grid-2">${H.text('Tag', `studio.showcases.${i}.tag`)}${H.text('Titre', `studio.showcases.${i}.title`)}</div>${H.text('Invité / Description', `studio.showcases.${i}.guest`)}${H.image('Image', `studio.showcases.${i}.image`)}<div class="grid-2">${H.text('CTA texte', `studio.showcases.${i}.ctaText`)}${H.text('CTA URL', `studio.showcases.${i}.ctaUrl`)}</div>`)).join('') + H.addBtn('studio.showcases', 'Ajouter une émission'), 'Showcase') +
+    H.card('Podcast', H.text('Tag', 'studio.podcast.tag') + H.text('Titre', 'studio.podcast.title') + H.text('URL audio (mp3)', 'studio.podcast.audioUrl') + H.text('Durée affichée (ex: 00:45)', 'studio.podcast.durationLabel'), 'Podcast'),
+
+  poles: () => H.card('En-tête', H.text('Titre', 'poles.title') + H.textarea('Sous-titre', 'poles.subtitle', 3), 'Pôles') +
+    H.card('Onglets des pôles', DATA.poles.tabs.map((t, i) => H.arrayItem('poles.tabs', i, `<div class="grid-2">${H.text('Nom', `poles.tabs.${i}.name`)}${H.text('Sous-titre', `poles.tabs.${i}.sub`)}</div>${H.text('Titre du contenu', `poles.tabs.${i}.contentTitle`)}${H.textarea('Contenu', `poles.tabs.${i}.content`, 4)}`)).join('') + H.addBtn('poles.tabs', 'Ajouter un pôle'), 'Pôles'),
+
+  packs: () => {
+    const headersHtml = DATA.packs.headers.map((h, i) => `
+      <div class="array-item">
+        <div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="packs.headers" data-del-index="${i}">Supprimer</button></div>
+        <div class="grid-3">
+          ${H.text('Nom du pack', `packs.headers.${i}.name`)}
+          ${H.text('Prix (ex: 128 900)', `packs.headers.${i}.price`)}
+          ${H.text('Durée', `packs.headers.${i}.duration`)}
+          ${H.text('Badge', `packs.headers.${i}.badge`)}
+          ${H.text('Texte bouton CTA', `packs.headers.${i}.ctaLabel`)}
+        </div>
+        ${H.check('Pack mis en avant (highlight)', `packs.headers.${i}.highlighted`)}
+      </div>`).join('');
+
+    const rowsHtml = DATA.packs.rows.map((r, i) => `
+      <tr>
+        <td><input type="text" data-path="packs.rows.${i}.label" value="${esc(r.label)}"></td>
+        ${r.values.map((v, j) => `<td><textarea data-path="packs.rows.${i}.values.${j}" rows="2">${esc(v)}</textarea></td>`).join('')}
+        <td style="text-align:center;"><button class="btn-del" data-del-path="packs.rows" data-del-index="${i}">🗑</button></td>
+      </tr>`).join('');
+
+    const headersCell = DATA.packs.headers.map(h => `<th>${esc(h.name)}<br><span style="font-weight:400;text-transform:none;font-size:10px;">${esc(h.price)} F · ${esc(h.duration)}</span></th>`).join('') + '<th>Actions</th>';
+
+    return H.card('En-tête de section', H.text('Titre de section', 'packs.sectionTitle') + H.textarea('Sous-titre de section', 'packs.sectionSubtitle', 3) + H.text('Texte de disponibilité', 'packs.availabilityText'), 'Section') +
+      H.card('Les 5 en-têtes de packs (nom, prix, durée, badge, CTA)', headersHtml + H.addBtn('packs.headers', 'Ajouter un pack'), 'Packs') +
+      H.card('Tableau comparatif — Lignes de prestations', `<div class="pack-scroll"><table class="pack-table"><thead><tr><th>Prestation</th>${headersCell}</tr></thead><tbody>${rowsHtml}</tbody></table></div>` + H.addBtn('packs.rows', 'Ajouter une ligne'), 'Tableau');
+  },
+
+  simulator: () => H.card('En-tête simulateur', H.text('Titre', 'simulator.title') + H.text('Sous-titre', 'simulator.subtitle'), 'Simulateur') +
+    H.card('Objectifs', DATA.simulator.goals.map((g, i) => H.arrayItem('simulator.goals', i, `<div class="grid-2">${H.text('Valeur interne', `simulator.goals.${i}.value`)}${H.text('Libellé affiché', `simulator.goals.${i}.label`)}</div>`)).join('') + H.addBtn('simulator.goals', 'Ajouter un objectif'), 'Objectifs') +
+    H.card('Options studio', DATA.simulator.studioOptions.map((g, i) => H.arrayItem('simulator.studioOptions', i, `<div class="grid-2">${H.text('Valeur interne', `simulator.studioOptions.${i}.value`)}${H.text('Libellé', `simulator.studioOptions.${i}.label`)}</div>`)).join('') + H.addBtn('simulator.studioOptions', 'Ajouter une option'), 'Studio') +
+    H.card('Budgets', DATA.simulator.budgets.map((g, i) => H.arrayItem('simulator.budgets', i, `<div class="grid-2">${H.text('Valeur interne', `simulator.budgets.${i}.value`)}${H.text('Libellé', `simulator.budgets.${i}.label`)}</div>`)).join('') + H.addBtn('simulator.budgets', 'Ajouter un budget'), 'Budgets'),
+
+  roi: () => H.card('Calculateur ROI', H.text('Titre', 'roi.title') + H.textarea('Sous-titre', 'roi.subtitle', 2) + `<div class="grid-3">${H.number('Panier moyen par défaut (F CFA)', 'roi.defaultAvg')}${H.number('Clients/mois par défaut', 'roi.defaultClients')}${H.number('Minimum panier', 'roi.minAvg')}${H.number('Maximum panier', 'roi.maxAvg')}${H.number('Pas du slider panier', 'roi.stepAvg')}${H.number('Minimum clients', 'roi.minClients')}${H.number('Maximum clients', 'roi.maxClients')}</div>`, 'ROI'),
+
+  quote: () => H.card('Générateur de devis', H.text('Titre', 'quote.title') + H.textarea('Sous-titre', 'quote.subtitle', 2) + H.number('Prix Pack Office (F CFA)', 'quote.officePrice'), 'Devis') +
+    H.card('Packs proposés dans le devis', DATA.quote.packs.map((p, i) => H.arrayItem('quote.packs', i, `<div class="grid-2">${H.number('Valeur (F CFA)', `quote.packs.${i}.value`)}${H.text('Libellé', `quote.packs.${i}.label`)}</div>`)).join('') + H.addBtn('quote.packs', 'Ajouter un pack'), 'Devis'),
+
+  siteDemos: () => H.card('En-tête', H.text('Titre', 'siteDemos.title') + H.textarea('Sous-titre', 'siteDemos.subtitle', 3), 'Démos') +
+    H.card('Démos des 5 packs', DATA.siteDemos.demos.map((d, i) => H.arrayItem('siteDemos.demos', i, `<div class="grid-2">${H.text('Niveau', `siteDemos.demos.${i}.level`)}${H.text('Prix (F CFA)', `siteDemos.demos.${i}.price`)}</div>${H.text('Titre', `siteDemos.demos.${i}.title`)}${H.textarea('Description', `siteDemos.demos.${i}.desc`, 2)}${H.image('Image miniature', `siteDemos.demos.${i}.image`)}${H.text('URL démo', `siteDemos.demos.${i}.url`)}<label class="fld"><span>Fonctionnalités (une par ligne)</span><textarea data-path="siteDemos.demos.${i}.features.__join__" rows="4">${esc((d.features||[]).join('\n'))}</textarea></label>`)).join('') + H.addBtn('siteDemos.demos', 'Ajouter une démo'), 'Démos'),
+
+  packOffice: () => H.card('Section Pack Office (contrôle total)', H.text('Titre', 'packOffice.title') + H.textarea('Description', 'packOffice.desc', 3) + H.text('Prix affiché (ex: 4 999)', 'packOffice.price') + H.text('Texte du bouton CTA', 'packOffice.ctaText') + H.text('Pack à sélectionner au clic', 'packOffice.ctaPack'), 'Pack Office') +
+    H.card('Bullet points', DATA.packOffice.bullets.map((b, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="packOffice.bullets" data-del-index="${i}">Supprimer</button></div>${H.text('Ligne', `packOffice.bullets.${i}`)}</div>`).join('') + H.addBtn('packOffice.bullets', 'Ajouter un bullet'), 'Bullets') +
+    H.card('Affiche publicitaire (image de droite)', H.image('Image de l\'affiche', 'packOffice.image') + H.text('Tag affiche', 'packOffice.posterTag') + H.text('Légende affiche', 'packOffice.posterCaption'), 'Affiche'),
+
+  testimonials: () => H.card('En-tête', H.text('Titre', 'testimonials.title') + H.textarea('Sous-titre', 'testimonials.subtitle', 2), 'Témoignages') +
+    H.card('Liste des témoignages', DATA.testimonials.items.map((t, i) => H.arrayItem('testimonials.items', i, H.textarea('Citation', `testimonials.items.${i}.quote`, 3) + `<div class="grid-2">${H.text('Auteur', `testimonials.items.${i}.author`)}${H.text('Rôle / Entreprise', `testimonials.items.${i}.role`)}${H.text('Localisation / Pack', `testimonials.items.${i}.location`)}${H.text('Badge', `testimonials.items.${i}.badge`)}${H.number('Note (1-5)', `testimonials.items.${i}.rating`)}</div>${H.check('Mettre en avant (fond sombre)', `testimonials.items.${i}.highlighted`)}`)).join('') + H.addBtn('testimonials.items', 'Ajouter un témoignage'), 'Avis'),
+
+  partners: () => H.card('En-tête', H.text('Titre', 'partners.title') + H.textarea('Sous-titre', 'partners.subtitle', 2), 'Partenaires') +
+    H.card('Logos partenaires (upload ou URL)', DATA.partners.items.map((p, i) => H.arrayItem('partners.items', i, H.text('Nom du partenaire', `partners.items.${i}.name`) + H.image('Logo / Image du partenaire', `partners.items.${i}.image`))).join('') + H.addBtn('partners.items', 'Ajouter un partenaire'), 'Logos'),
+
+  lexique: () => H.card('En-tête', H.text('Titre', 'lexique.title'), 'FAQ') +
+    H.card('Questions / Réponses', DATA.lexique.items.map((q, i) => H.arrayItem('lexique.items', i, H.text('Question', `lexique.items.${i}.question`) + H.textarea('Réponse', `lexique.items.${i}.answer`, 4))).join('') + H.addBtn('lexique.items', 'Ajouter une question'), 'FAQ')
+};
+
+const TITLES = {
+  general: '⚙️ Général & Réseaux', liveBanner: '📢 Bandeau Live', carousel: '🎬 Carrousel Hero',
+  marquee: '📜 Marquee défilant', liveTV: '🔴 Live TV & Chat', heroEditorial: '🎯 Hero Éditorial',
+  encocheBleue: '✓ Encoche Bleue', vision: '👁️ Vision & Chiffres', studio: '🎙️ Studio & Médias',
+  poles: "🧩 Pôles d'expertise", packs: '💎 Les 5 Packs', simulator: '🧮 Simulateur',
+  roi: '📈 Calculateur ROI', quote: '📝 Devis', siteDemos: '🖥️ Démos Sites',
+  packOffice: '💼 Pack Office', testimonials: '💬 Témoignages', partners: '🤝 Partenaires',
+  lexique: '📖 Lexique / FAQ'
+};
+
+function renderSection(id) {
+  CURRENT = id;
+  document.getElementById('pageTitle').textContent = TITLES[id] || id;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.nav === id));
+  const content = document.getElementById('content');
+  content.innerHTML = RENDERERS[id] ? RENDERERS[id]() : '<p>Section introuvable.</p>';
+  if (window.innerWidth < 1024) document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', (e) => {
+  const nav = e.target.closest('.nav-item');
+  if (nav) { renderSection(nav.dataset.nav); return; }
+
+  const add = e.target.closest('[data-add-path]');
+  if (add) {
+    const path = add.dataset.addPath;
+    const tpl = TEMPLATES[path];
+    if (!tpl) return;
+    const arr = getByPath(DATA, path);
+    if (Array.isArray(arr)) {
+      arr.push(JSON.parse(JSON.stringify(tpl)));
+      markDirty();
+      renderSection(CURRENT);
+    }
+    return;
+  }
+
+  const del = e.target.closest('[data-del-path]');
+  if (del) {
+    const path = del.dataset.delPath;
+    const idx = parseInt(del.dataset.delIndex, 10);
+    const arr = getByPath(DATA, path);
+    if (Array.isArray(arr) && !isNaN(idx)) {
+      if (!confirm('Supprimer cet élément ?')) return;
+      arr.splice(idx, 1);
+      markDirty();
+      renderSection(CURRENT);
+    }
+    return;
+  }
+
+  const clear = e.target.closest('[data-clear-path]');
+  if (clear) {
+    const path = clear.dataset.clearPath;
+    setByPath(DATA, path, '');
+    markDirty();
+    renderSection(CURRENT);
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  const path = el.dataset.path;
+  if (!path) return;
+  if (path.endsWith('.features.__join__')) {
+    setByPath(DATA, path.replace('.__join__', ''), el.value.split('\n'));
+  } else {
+    let val = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.type === 'number') val = parseFloat(val) || 0;
+    setByPath(DATA, path, val);
+  }
+  markDirty();
+});
+
+document.addEventListener('change', async (e) => {
+  const el = e.target;
+  if (el.matches('input[type="file"][data-file-path]')) {
+    const path = el.dataset.filePath;
+    const file = el.files[0];
+    if (!file) return;
+    const dataUrl = await compressImageFile(file, 900, 0.75);
+    setByPath(DATA, path, dataUrl);
+    markDirty();
+    const preview = document.querySelector(`[data-preview-path="${path}"]`);
+    if (preview) preview.innerHTML = `<img src="${dataUrl}" alt="">`;
+    toast('🖼️ Image optimisée et chargée');
+  }
+});
+
+window.exportJSON = function () {
+  const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'data.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('⬇️ data.json exporté');
+};
+
+window.importJSON = function (e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      DATA = deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
+      markDirty();
+      renderSection(CURRENT);
+      toast('⬆️ Données importées — cliquez sur Publier');
+    } catch (err) {
+      alert('Fichier JSON invalide : ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+
+window.addEventListener('beforeunload', (e) => {
+  if (window.DIRTY) { e.preventDefault(); e.returnValue = ''; }
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); window.saveAll(false); }
+});
+</script>
+</body>
+</html>
