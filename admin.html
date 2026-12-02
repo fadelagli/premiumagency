@@ -451,12 +451,43 @@ const DEFAULT_DATA = {
       { tag: 'N°2 · PODCAST 4K', title: 'Podcast Stratégie & Croissance', guest: 'Interviews de dirigeants & entrepreneurs inspirants', image: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
       { tag: 'N°3 · LIVE PRODUIT', title: 'Lancement Produit en Direct', guest: 'Présentez vos nouveautés en live avec offre spéciale', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' }
     ],
-    podcast: {
-      tag: '🎙️ EXTRAIT PODCAST STUDIO',
-      title: 'Comment doubler ses ventes locales grâce au digital à Lomé',
-      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-      durationLabel: '00:45'
-    }
+       studio: {
+    title: 'Une vitrine médiatique au service de votre marque.',
+    subtitle: 'Émission après émission, campagne après campagne, notre plateau Live & Podcast et notre studio de création propulsent la crédibilité des entreprises ambitieuses.',
+    showcases: [
+      { tag: 'N°1 · STUDIO LIVE', title: 'Émission Business & Vente en Direct', guest: 'Diffusion boostée auprès de +2 000 spectateurs qualifiés à Lomé', image: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
+      { tag: 'N°2 · PODCAST 4K', title: 'Podcast Stratégie & Croissance', guest: 'Interviews de dirigeants & entrepreneurs inspirants', image: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
+      { tag: 'N°3 · LIVE PRODUIT', title: 'Lancement Produit en Direct', guest: 'Présentez vos nouveautés en live avec offre spéciale', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' }
+    ],
+    podcasts: [
+      {
+        id: 1,
+        title: "Comment doubler ses ventes locales grâce au digital à Lomé",
+        desc: "Avec l'équipe Premium Agency · Épisode 01",
+        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        coverUrl: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
+        lyrics: "Bienvenue dans le studio de Premium Agency...\n\nPour doubler ses ventes locales, il faut comprendre une chose : vos clients sont sur leur téléphone.\n\nLe digital, ce n'est pas juste un site web. C'est un écosystème. C'est le site, c'est le Live, c'est l'encoche bleue.\n\n[Refrain]\nQuand vous avez un site pro, un badge vérifié sur WhatsApp, et que vous passez en direct... vous devenez une autorité.",
+        duration: "03:45"
+      },
+      {
+        id: 2,
+        title: "L'importance de l'Encoche Bleue pour une PME",
+        desc: "Avec l'équipe Premium Agency · Épisode 02",
+        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+        coverUrl: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
+        lyrics: "Pourquoi le badge bleu change tout ?\n\n1. La confiance instantanée.\n2. La protection contre l'usurpation.\n3. L'augmentation de la portée organique.\n\nDans cet épisode, nous décryptons le processus complet d'obtention.",
+        duration: "04:12"
+      },
+      {
+        id: 3,
+        title: "Réussir son premier Live commercial",
+        desc: "Avec l'équipe Premium Agency · Épisode 03",
+        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+        coverUrl: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
+        lyrics: "Le trac avant un Live ? C'est normal.\n\nVoici les 3 étapes clés :\n- La préparation du script.\n- L'échauffement de l'audience.\n- L'offre irrésistible à la fin.\n\nRéservez votre passage plateau avec Premium Agency.",
+        duration: "05:30"
+      }
+    ]
   },
   poles: {
     title: 'Quatre pôles, une seule agence.',
@@ -527,15 +558,15 @@ const DEFAULT_DATA = {
       { value: 240900, label: 'Pack Diamant (6 mois)' }
     ]
   },
-  siteDemos: {
+    siteDemos: {
     title: 'Découvrez le type de site inclus dans chaque pack.',
     subtitle: "Cliquez sur un pack (Bronze, Argent, Gold, Platine ou Diamant) pour explorer l'architecture du site livré et tester son rendu en direct sur ordinateur ou mobile.",
     demos: [
-      { level: 'Niveau 1', price: '59 900', title: 'Site Vitrine Essentiel', desc: 'Un site one-page professionnel, responsive, avec fiche Google Maps. Idéal pour démarrer.', image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-bronze', features: ['1 page (Accueil)', 'Formulaire de contact', 'Fiche Google Maps', 'Hébergement 1 an inclus', 'Responsive mobile'] },
-      { level: 'Niveau 2', price: '89 900', title: 'Site Vitrine Personnalisé', desc: 'Site multi-pages sur-mesure avec logo et charte graphique, optimisé SEO de base.', image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-argent', features: ['4 à 6 pages', 'Logo + charte Niv. 1', 'SEO de base', 'Blog intégré', 'Galerie photos'] },
-      { level: 'Niveau 3', price: '128 900', title: 'Site Pro + Gestionnaire & SEO Google', desc: 'Site professionnel multi-pages conçu pour générer des contacts qualifiés et apparaître sur Google.', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-gold', features: ['8 à 12 pages', 'SEO & SEA gratuits', 'Gestionnaire de contenu', 'Blog + newsletter', 'Analytics'] },
-      { level: 'Niveau 4', price: '183 900', title: 'Site E-Commerce qui vend', desc: 'Boutique en ligne complète avec paiement Mobile Money et carte, gestion de stock et commandes.', image: 'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-platine', features: ['Boutique illimitée', 'Paiement Mobile Money + CB', 'Gestion stocks & commandes', 'SEO & SEA inclus', 'Formation équipe'] },
-      { level: 'Niveau 5', price: '240 900', title: 'Site Premium Complet', desc: 'Solution digitale 360° : e-commerce, espace client, blog premium, CRM intégré et optimisation maximale.', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80', url: 'https://demo.premium-agency.tg/pack-diamant', features: ['Tout le Niveau 4', 'Espace client dédié', 'CRM intégré', 'SEO & SEA prioritaires', 'Support dédié 24/7'] }
+      { level: 'Niveau 1', price: '59 900', title: 'Site Vitrine Essentiel', desc: 'Un site one-page professionnel, responsive, avec fiche Google Maps. Idéal pour démarrer.', image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-bronze.html', features: ['1 page (Accueil)', 'Formulaire de contact', 'Fiche Google Maps', 'Hébergement 1 an inclus', 'Responsive mobile'] },
+      { level: 'Niveau 2', price: '89 900', title: 'Site Vitrine Personnalisé', desc: 'Site multi-pages sur-mesure avec logo et charte graphique, optimisé SEO de base.', image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-argent.html', features: ['4 à 6 pages', 'Logo + charte Niv. 1', 'SEO de base', 'Blog intégré', 'Galerie photos'] },
+      { level: 'Niveau 3', price: '128 900', title: 'Site Pro + Gestionnaire & SEO Google', desc: 'Site professionnel multi-pages conçu pour générer des contacts qualifiés et apparaître sur Google.', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-gold.html', features: ['8 à 12 pages', 'SEO & SEA gratuits', 'Gestionnaire de contenu', 'Blog + newsletter', 'Analytics'] },
+      { level: 'Niveau 4', price: '183 900', title: 'Site E-Commerce qui vend', desc: 'Boutique en ligne complète avec paiement Mobile Money et carte, gestion de stock et commandes.', image: 'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-platine.html', features: ['Boutique illimitée', 'Paiement Mobile Money + CB', 'Gestion stocks & commandes', 'SEO & SEA inclus', 'Formation équipe'] },
+      { level: 'Niveau 5', price: '240 900', title: 'Site Premium Complet', desc: 'Solution digitale 360° : e-commerce, espace client, blog premium, CRM intégré et optimisation maximale.', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-diamant.html', features: ['Tout le Niveau 4', 'Espace client dédié', 'CRM intégré', 'SEO & SEA prioritaires', 'Support dédié 24/7'] }
     ]
   },
   packOffice: {
@@ -634,7 +665,7 @@ function buildFirestorePayload(d) {
     liveHost: d.liveTV.hostLocation,
     heroTitle: `${d.heroEditorial.title} ${d.heroEditorial.titleAccent}`.trim(),
     heroSub: d.heroEditorial.subtitle,
-    audioUrl: d.studio.podcast.audioUrl,
+    audioUrl: d.studio.podcasts?.[0]?.audioUrl || '', // On garde le 1er audio pour la rétrocompatibilité
     priceBronze: h[0]?.price || '59 900',
     priceArgent: h[1]?.price || '89 900',
     priceGold: h[2]?.price || '128 900',
@@ -822,7 +853,8 @@ const TEMPLATES = {
   'packOffice.bullets': 'Nouvel avantage Pack Office',
   'testimonials.items': { quote:'', author:'', role:'', location:'', rating:5, badge:'', highlighted:false },
   'partners.items': { name:'Nouveau partenaire', image:'' },
-  'lexique.items': { question:'Nouvelle question ?', answer:'Réponse…' }
+  'lexique.items': { question:'Nouvelle question ?', answer:'Réponse…' },
+    'studio.podcasts': { title:'Nouvel épisode', desc:'Description', audioUrl:'', coverUrl:'', lyrics:'', duration:'00:00' },
 };
 
 const RENDERERS = {
@@ -864,9 +896,16 @@ const RENDERERS = {
     H.card('Comparateur Avant / Après — Bloc "APRÈS"', H.text('Badge', 'vision.beforeAfter.afterBadge') + H.text('Titre', 'vision.beforeAfter.afterTitle') + DATA.vision.beforeAfter.afterBullets.map((b, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="vision.beforeAfter.afterBullets" data-del-index="${i}">Supprimer</button></div>${H.text('Ligne', `vision.beforeAfter.afterBullets.${i}`)}</div>`).join('') + H.addBtn('vision.beforeAfter.afterBullets', 'Ajouter une ligne'), 'Avant/Après') +
     H.card('Comparateur Avant / Après — Bloc "AVANT"', H.text('Badge', 'vision.beforeAfter.beforeBadge') + H.text('Titre', 'vision.beforeAfter.beforeTitle') + DATA.vision.beforeAfter.beforeBullets.map((b, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="vision.beforeAfter.beforeBullets" data-del-index="${i}">Supprimer</button></div>${H.text('Ligne', `vision.beforeAfter.beforeBullets.${i}`)}</div>`).join('') + H.addBtn('vision.beforeAfter.beforeBullets', 'Ajouter une ligne'), 'Avant/Après'),
 
-  studio: () => H.card('En-tête', H.text('Titre', 'studio.title') + H.textarea('Sous-titre', 'studio.subtitle', 3), 'Studio') +
+    studio: () => H.card('En-tête', H.text('Titre', 'studio.title') + H.textarea('Sous-titre', 'studio.subtitle', 3), 'Studio') +
     H.card('Émissions showcase', DATA.studio.showcases.map((s, i) => H.arrayItem('studio.showcases', i, `<div class="grid-2">${H.text('Tag', `studio.showcases.${i}.tag`)}${H.text('Titre', `studio.showcases.${i}.title`)}</div>${H.text('Invité / Description', `studio.showcases.${i}.guest`)}${H.image('Image', `studio.showcases.${i}.image`)}<div class="grid-2">${H.text('CTA texte', `studio.showcases.${i}.ctaText`)}${H.text('CTA URL', `studio.showcases.${i}.ctaUrl`)}</div>`)).join('') + H.addBtn('studio.showcases', 'Ajouter une émission'), 'Showcase') +
-    H.card('Podcast', H.text('Tag', 'studio.podcast.tag') + H.text('Titre', 'studio.podcast.title') + H.text('URL audio (mp3)', 'studio.podcast.audioUrl') + H.text('Durée affichée (ex: 00:45)', 'studio.podcast.durationLabel'), 'Podcast'),
+    H.card('Playlist Podcasts (Hub d\'écoute)', DATA.studio.podcasts.map((p, i) => H.arrayItem('studio.podcasts', i, 
+      H.text('Titre de l\'épisode', `studio.podcasts.${i}.title`) + 
+      H.text('Description courte', `studio.podcasts.${i}.desc`) + 
+      H.text('URL Audio (mp3)', `studio.podcasts.${i}.audioUrl`) + 
+      H.text('Durée affichée (ex: 03:45)', `studio.podcasts.${i}.duration`) + 
+      H.image('Photo de couverture', `studio.podcasts.${i}.coverUrl`) + 
+      H.textarea('Paroles / Transcription', `studio.podcasts.${i}.lyrics`, 5)
+    )).join('') + H.addBtn('studio.podcasts', 'Ajouter un épisode'), 'Podcasts'),
 
   poles: () => H.card('En-tête', H.text('Titre', 'poles.title') + H.textarea('Sous-titre', 'poles.subtitle', 3), 'Pôles') +
     H.card('Onglets des pôles', DATA.poles.tabs.map((t, i) => H.arrayItem('poles.tabs', i, `<div class="grid-2">${H.text('Nom', `poles.tabs.${i}.name`)}${H.text('Sous-titre', `poles.tabs.${i}.sub`)}</div>${H.text('Titre du contenu', `poles.tabs.${i}.contentTitle`)}${H.textarea('Contenu', `poles.tabs.${i}.content`, 4)}`)).join('') + H.addBtn('poles.tabs', 'Ajouter un pôle'), 'Pôles'),

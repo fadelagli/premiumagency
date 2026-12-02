@@ -1370,20 +1370,108 @@
         </div>
 
         <!-- LECTEUR PODCAST AUDIO INTÉGRÉ -->
-        <div class="pa-audio-card">
-          <div style="display:flex;align-items:center;gap:14px;">
-            <button type="button" class="pa-audio-btn" id="paPodcastPlay" aria-label="Écouter l'extrait podcast">▶</button>
-            <div>
-              <span style="font-size:0.7rem;font-weight:800;letter-spacing:1.5px;color:#F87171;text-transform:uppercase;">🎙️ EXTRAIT PODCAST STUDIO</span>
-              <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;margin:2px 0 0 0;">Comment doubler ses ventes locales grâce au digital à Lomé</p>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
-            <div class="pa-audio-bar" id="paAudioBar"><div class="pa-audio-fill" id="paAudioFill"></div></div>
-            <span id="paAudioTime" style="font-size:0.78rem;font-family:monospace;color:#CBD5E1;">00:00 / 00:45</span>
-          </div>
-          <audio id="paPodcastAudio" preload="none" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+     <!-- ===============================================================
+     NOUVEAU : HUB PODCAST MULTI-ÉPISODES (RESPONSIVE & PREMIUM)
+================================================================ -->
+<div id="paPodcastSection" class="mt-12 bg-[#0B132B] rounded-3xl p-4 sm:p-6 lg:p-8 text-white shadow-2xl border border-white/10 relative overflow-hidden">
+  
+  <!-- Halo d'arrière-plan -->
+  <div class="absolute top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-brand-red/10 blur-[80px] sm:blur-[100px] rounded-full pointer-events-none"></div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 relative z-10">
+    
+    <!-- COLONNE GAUCHE : LECTEUR PRINCIPAL -->
+    <div class="xl:col-span-7 flex flex-col gap-4">
+      
+      <!-- Image Cover -->
+      <div class="relative w-full aspect-square sm:aspect-video xl:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-white/15">
+        <img id="paPodcastCover" src="" alt="Cover Podcast" class="w-full h-full object-cover transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 bg-black/60 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-bold flex items-center gap-1.5 sm:gap-2 border border-white/20">
+          <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-brand-red animate-pulse"></span> EN ÉCOUTE
         </div>
+      </div>
+      
+      <!-- Infos & Contrôles -->
+      <div>
+        <h3 id="paPodcastTitle" class="font-display text-xl sm:text-2xl xl:text-3xl font-extrabold leading-tight text-white mb-1">Chargement...</h3>
+        <p id="paPodcastDesc" class="text-slate-400 text-xs sm:text-sm">Premium Agency Studio</p>
+        
+        <!-- BARRE DE PROGRESSION -->
+        <div class="mt-4 sm:mt-6">
+          <input type="range" id="paPodcastProgress" min="0" max="100" value="0" class="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-brand-red focus:outline-none custom-slider" />
+          <div class="flex justify-between text-[10px] sm:text-xs font-mono text-slate-400 mt-1.5 sm:mt-2">
+            <span id="paPodcastCurrentTime">00:00</span>
+            <span id="paPodcastDuration">00:00</span>
+          </div>
+        </div>
+
+        <!-- CONTRÔLES & TÉLÉCHARGEMENTS -->
+        <div class="mt-5 flex flex-col xl:flex-row items-center justify-between gap-5 w-full">
+          
+          <!-- Boutons Play / Précédent / Suivant -->
+          <div class="flex items-center justify-center gap-6 w-full xl:w-auto">
+            <button id="paPrevBtn" class="text-slate-400 hover:text-white transition text-2xl" title="Précédent">⏮</button>
+            <button id="paPodcastPlayNew" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-red hover:bg-brand-redHover hover:scale-105 active:scale-95 flex items-center justify-center shadow-lg shadow-red-900/40 transition shrink-0">
+              <span id="paPodcastIcon" class="text-xl sm:text-2xl ml-1">▶</span>
+            </button>
+            <button id="paNextBtn" class="text-slate-400 hover:text-white transition text-2xl" title="Suivant">⏭</button>
+          </div>
+
+          <!-- Boutons de téléchargement (Grille sur mobile) -->
+          <div class="grid grid-cols-3 gap-2 w-full xl:w-auto">
+            <button id="paDlAudio" class="py-2.5 px-1 sm:px-3 rounded-xl bg-brand-red hover:bg-brand-redHover shadow-lg shadow-red-900/30 text-white text-[11px] sm:text-xs font-extrabold transition flex flex-col sm:flex-row items-center justify-center gap-1 group">
+              <span class="group-hover:-translate-y-0.5 transition text-sm sm:text-base">⬇️</span> Audio
+            </button>
+            <button id="paDlCover" class="py-2.5 px-1 sm:px-3 rounded-xl bg-brand-red hover:bg-brand-redHover shadow-lg shadow-red-900/30 text-white text-[11px] sm:text-xs font-extrabold transition flex flex-col sm:flex-row items-center justify-center gap-1 group">
+              <span class="group-hover:-translate-y-0.5 transition text-sm sm:text-base">📸</span> Média
+            </button>
+            <button id="paBtnLyrics" class="py-2.5 px-1 sm:px-3 rounded-xl bg-brand-red hover:bg-brand-redHover shadow-lg shadow-red-900/30 text-white text-[11px] sm:text-xs font-extrabold transition flex flex-col sm:flex-row items-center justify-center gap-1 group">
+              <span class="group-hover:-translate-y-0.5 transition text-sm sm:text-base">📄</span> Paroles
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COLONNE DROITE : PLAYLIST -->
+    <div class="xl:col-span-5 flex flex-col h-full bg-black/20 rounded-2xl border border-white/5 p-3 sm:p-4 mt-4 xl:mt-0">
+      <div class="flex items-center justify-between mb-3 sm:mb-4 pb-2 sm:pb-3 border-b border-white/10">
+        <h4 class="font-display font-bold text-xs sm:text-sm text-white uppercase tracking-wider">Tous les épisodes</h4>
+        <span class="text-[10px] sm:text-xs text-slate-400 bg-white/10 px-2 py-0.5 rounded-full" id="paPlaylistCount">0</span>
+      </div>
+      
+      <!-- La liste des épisodes -->
+      <div id="paPodcastPlaylist" class="flex flex-col gap-2 overflow-y-auto custom-scrollbar pr-1 h-[280px] sm:h-[350px] xl:h-[420px]">
+        <!-- Injecté par JS -->
+      </div>
+    </div>
+
+  </div>
+  
+  <!-- Balise Audio Cachée -->
+  <audio id="paPodcastAudio" preload="metadata"></audio>
+</div>
+
+<!-- MODAL PAROLES -->
+<div id="paLyricsModal" class="fixed inset-0 z-[100] hidden px-4">
+  <div onclick="document.getElementById('paLyricsModal').classList.add('hidden')" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+  
+  <!-- max-h-[85vh] et w-[90%] pour s'adapter aux mobiles -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95%] sm:w-full max-w-lg bg-[#0B132B] border border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+    <div class="flex justify-between items-center mb-4 shrink-0">
+      <h3 class="font-display font-extrabold text-lg sm:text-xl text-white truncate pr-4" id="paLyricsTitle">📄 Paroles</h3>
+      <button onclick="document.getElementById('paLyricsModal').classList.add('hidden')" class="w-8 h-8 shrink-0 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">✕</button>
+    </div>
+    
+    <div id="paLyricsContent" class="overflow-y-auto pr-2 custom-scrollbar text-slate-300 text-xs sm:text-sm leading-relaxed space-y-4 whitespace-pre-line flex-1">
+      <!-- Contenu injecté par JS -->
+    </div>
+    
+    <a id="paDlLyrics" href="#" download class="mt-5 shrink-0 w-full py-3 rounded-xl bg-brand-red hover:bg-brand-redHover text-white text-center font-bold text-xs sm:text-sm transition shadow-lg shadow-red-900/30">⬇️ Télécharger la transcription (.txt)</a>
+  </div>
+</div>
 
       </div>
     </section>
@@ -1777,7 +1865,7 @@
                   </div>
                   <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Live Preview</span>
                 </div>
-                <div id="paDemoViewport" class="w-full h-[430px] overflow-y-auto bg-white"></div>
+                 <div id="paDemoViewport" class="w-full h-[430px] overflow-y-auto bg-white"></div>
               </div>
             </div>
           </div>
@@ -2502,28 +2590,241 @@
         box.addEventListener('pointerup', (e) => { dragging = false; if (box.hasPointerCapture(e.pointerId)) box.releasePointerCapture(e.pointerId); });
       }
 
-      // 5. LECTEUR AUDIO PODCAST
+             // 5. LECTEUR AUDIO PODCAST MULTI-ÉPISODES (HUB)
       const audio = document.getElementById('paPodcastAudio');
-      const playBtn = document.getElementById('paPodcastPlay');
-      const bar = document.getElementById('paAudioBar');
-      const fill = document.getElementById('paAudioFill');
-      const timeEl = document.getElementById('paAudioTime');
-      if (audio && playBtn) {
-        const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      if (audio) {
+        // ==========================================
+        // DONNÉES DES PODCASTS
+        // ==========================================
+        const PODCASTS_DATA = [
+          {
+            id: 1,
+            title: "Comment doubler ses ventes locales grâce au digital à Lomé",
+            desc: "Avec l'équipe Premium Agency · Épisode 01",
+            audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+            coverUrl: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
+            lyrics: "Bienvenue dans le studio de Premium Agency...\n\nPour doubler ses ventes locales, il faut comprendre une chose : vos clients sont sur leur téléphone.\n\nLe digital, ce n'est pas juste un site web. C'est un écosystème. C'est le site, c'est le Live, c'est l'encoche bleue.\n\n[Refrain]\nQuand vous avez un site pro, un badge vérifié sur WhatsApp, et que vous passez en direct... vous devenez une autorité.",
+            duration: "03:45"
+          },
+          {
+            id: 2,
+            title: "L'importance de l'Encoche Bleue pour une PME",
+            desc: "Avec l'équipe Premium Agency · Épisode 02",
+            audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+            coverUrl: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
+            lyrics: "Pourquoi le badge bleu change tout ?\n\n1. La confiance instantanée.\n2. La protection contre l'usurpation.\n3. L'augmentation de la portée organique.\n\nDans cet épisode, nous décryptons le processus complet d'obtention.",
+            duration: "04:12"
+          },
+          {
+            id: 3,
+            title: "Réussir son premier Live commercial",
+            desc: "Avec l'équipe Premium Agency · Épisode 03",
+            audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+            coverUrl: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
+            lyrics: "Le trac avant un Live ? C'est normal.\n\nVoici les 3 étapes clés :\n- La préparation du script.\n- L'échauffement de l'audience.\n- L'offre irrésistible à la fin.\n\nRéservez votre passage plateau avec Premium Agency.",
+            duration: "05:30"
+          }
+        ];
+
+        let currentEpisodeIndex = 0;
+
+        const playBtn = document.getElementById('paPodcastPlayNew');
+        const prevBtn = document.getElementById('paPrevBtn');
+        const nextBtn = document.getElementById('paNextBtn');
+        const icon = document.getElementById('paPodcastIcon');
+        const progress = document.getElementById('paPodcastProgress');
+        const currentTimeEl = document.getElementById('paPodcastCurrentTime');
+        const durationEl = document.getElementById('paPodcastDuration');
+        const playlistContainer = document.getElementById('paPodcastPlaylist');
+        const playlistCount = document.getElementById('paPlaylistCount');
+        
+        const titleEl = document.getElementById('paPodcastTitle');
+        const descEl = document.getElementById('paPodcastDesc');
+        const coverImg = document.getElementById('paPodcastCover');
+        
+        const dlAudio = document.getElementById('paDlAudio');
+        const dlCover = document.getElementById('paDlCover');
+        const dlLyrics = document.getElementById('paDlLyrics');
+        const lyricsTitle = document.getElementById('paLyricsTitle');
+        const lyricsContent = document.getElementById('paLyricsContent');
+
+        const formatTime = (time) => {
+          if (isNaN(time)) return '00:00';
+          const m = Math.floor(time / 60);
+          const s = Math.floor(time % 60);
+          return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        };
+
+        const loadEpisode = (index, autoPlay = false) => {
+          currentEpisodeIndex = index;
+          const ep = PODCASTS_DATA[index];
+          
+          titleEl.textContent = ep.title;
+          descEl.textContent = ep.desc;
+          coverImg.src = ep.coverUrl;
+          lyricsTitle.textContent = "📄 Paroles : " + ep.title;
+          lyricsContent.textContent = ep.lyrics;
+          
+          audio.src = ep.audioUrl;
+          durationEl.textContent = ep.duration || '00:00';
+          progress.value = 0;
+          progress.style.background = `linear-gradient(to right, #B91C1C 0%, rgba(255,255,255,0.2) 0%)`;
+          currentTimeEl.textContent = '00:00';
+
+          // On vide les anciens liens pour éviter les conflits
+          dlAudio.removeAttribute('href');
+          dlCover.removeAttribute('href');
+          dlLyrics.removeAttribute('href');
+
+          document.querySelectorAll('.pa-playlist-item').forEach((item, i) => {
+            if (i === index) {
+              item.classList.add('bg-white/10', 'border-brand-red');
+              item.classList.remove('border-transparent');
+            } else {
+              item.classList.remove('bg-white/10', 'border-brand-red');
+              item.classList.add('border-transparent');
+            }
+          });
+
+          if (autoPlay) audio.play();
+        };
+
+        const renderPlaylist = () => {
+          playlistCount.textContent = PODCASTS_DATA.length;
+          playlistContainer.innerHTML = PODCASTS_DATA.map((ep, i) => `
+            <button class="pa-playlist-item w-full text-left flex items-center gap-3 p-2.5 rounded-xl border border-transparent hover:bg-white/5 transition group" onclick="window.playEpisode(${i})">
+              <div class="relative w-12 h-12 rounded-lg overflow-hidden shrink-0">
+                <img src="${ep.coverUrl}" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition flex items-center justify-center">
+                  <span class="text-white text-xs opacity-0 group-hover:opacity-100 transition">▶</span>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold text-white truncate">${ep.title}</p>
+                <p class="text-[11px] text-slate-400 truncate mt-0.5">${ep.desc}</p>
+              </div>
+              <div class="text-[11px] font-mono text-slate-500 shrink-0">${ep.duration}</div>
+            </button>
+          `).join('');
+        };
+         
+                // Fonction robuste pour télécharger n'importe quel fichier (contourne le CORS)
+        const downloadMedia = async (url, filename) => {
+          if (!url) return;
+          try {
+            const response = await fetch(url, { mode: 'cors' });
+            const blob = await response.blob();
+            
+            // Détecter l'extension
+            let ext = 'jpg';
+            if (blob.type.includes('video')) ext = 'mp4';
+            else if (blob.type.includes('audio')) ext = 'mp3';
+            else if (blob.type.includes('png')) ext = 'png';
+            else if (blob.type.includes('webp')) ext = 'webp';
+
+            const blobUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = `${filename}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(blobUrl);
+          } catch (error) {
+            // Si le site bloque le téléchargement, on ouvre dans un nouvel onglet
+            console.warn("CORS bloqué, ouverture dans un nouvel onglet", error);
+            window.open(url, '_blank');
+          }
+        };
+
+        // Événements de clic sur les boutons de téléchargement
+        dlAudio.addEventListener('click', () => {
+          const ep = PODCASTS_DATA[currentEpisodeIndex];
+          downloadMedia(ep.audioUrl, `Podcast - ${ep.title}`);
+        });
+
+        dlCover.addEventListener('click', () => {
+          const ep = PODCASTS_DATA[currentEpisodeIndex];
+          downloadMedia(ep.coverUrl, `Media - ${ep.title}`);
+        });
+
+        window.playEpisode = (index) => loadEpisode(index, true);
+
         playBtn.addEventListener('click', () => {
-          if (audio.paused) { audio.play().catch(() => {}); playBtn.textContent = '❚❚'; }
-          else { audio.pause(); playBtn.textContent = '▶'; }
+          if (audio.paused) audio.play();
+          else audio.pause();
         });
+
+        prevBtn.addEventListener('click', () => {
+          let newIndex = currentEpisodeIndex - 1;
+          if (newIndex < 0) newIndex = PODCASTS_DATA.length - 1;
+          loadEpisode(newIndex, true);
+        });
+
+        nextBtn.addEventListener('click', () => {
+          let newIndex = currentEpisodeIndex + 1;
+          if (newIndex >= PODCASTS_DATA.length) newIndex = 0;
+          loadEpisode(newIndex, true);
+        });
+
+        audio.addEventListener('play', () => icon.textContent = '⏸');
+        audio.addEventListener('pause', () => icon.textContent = '▶');
+        audio.addEventListener('ended', () => {
+          let newIndex = currentEpisodeIndex + 1;
+          if (newIndex >= PODCASTS_DATA.length) newIndex = 0;
+          loadEpisode(newIndex, true);
+        });
+
         audio.addEventListener('timeupdate', () => {
-          const dur = audio.duration || 45;
-          fill.style.width = Math.min((audio.currentTime / dur) * 100, 100) + '%';
-          timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(dur)}`;
+          if (audio.duration) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progress.value = percent;
+            progress.style.background = `linear-gradient(to right, #B91C1C ${percent}%, rgba(255,255,255,0.2) ${percent}%)`;
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+          }
         });
-        audio.addEventListener('ended', () => { playBtn.textContent = '▶'; fill.style.width = '0%'; });
-        bar.addEventListener('click', (e) => {
-          const rect = bar.getBoundingClientRect();
-          if (audio.duration) audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+
+        audio.addEventListener('loadedmetadata', () => {
+          durationEl.textContent = formatTime(audio.duration);
         });
+
+        progress.addEventListener('input', () => {
+          const seekTime = (progress.value / 100) * audio.duration;
+          audio.currentTime = seekTime;
+        });
+
+        document.getElementById('paBtnLyrics').addEventListener('click', () => {
+          document.getElementById('paLyricsModal').classList.remove('hidden');
+        });
+
+                // Téléchargement des paroles (fichier texte généré)
+        dlLyrics.addEventListener('click', (e) => {
+          e.preventDefault();
+          const ep = PODCASTS_DATA[currentEpisodeIndex];
+          const lyricsBlob = new Blob([ep.lyrics], { type: 'text/plain;charset=utf-8' });
+          const lyricsUrl = URL.createObjectURL(lyricsBlob);
+          const a = document.createElement('a');
+          a.href = lyricsUrl;
+          a.download = `Paroles - ${ep.title}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(lyricsUrl);
+        });
+
+        // Initialisation
+        renderPlaylist();
+        loadEpisode(0, false);
+
+        // Fonction globale pour Firebase
+        window.updatePodcastHub = (newData) => {
+          if (Array.isArray(newData) && newData.length > 0) {
+            PODCASTS_DATA.length = 0;
+            newData.forEach(ep => PODCASTS_DATA.push(ep));
+            renderPlaylist();
+            loadEpisode(0, false);
+          }
+        };
       }
 
       // 6. SIMULATEUR DE PACK
@@ -3014,95 +3315,82 @@ if (posters.length > 0) {
     window.paSiteDemosData = [...window.paDefaultSiteDemos];
     window.paCurrentDemoIdx = 2;
 
-    window.renderPaSiteDemo = function(idx) {
-      const list = window.paSiteDemosData || window.paDefaultSiteDemos;
-      window.paCurrentDemoIdx = Math.max(0, Math.min(idx, list.length - 1));
-      const item = list[window.paCurrentDemoIdx];
+ window.renderPaSiteDemo = function(idx) {
+  const list = window.paSiteDemosData || window.paDefaultSiteDemos;
+  window.paCurrentDemoIdx = Math.max(0, Math.min(idx, list.length - 1));
+  const item = list[window.paCurrentDemoIdx];
 
-      const tabsEl = document.getElementById('paSiteDemoTabs');
-      if (tabsEl) {
-        tabsEl.innerHTML = list.map((dItem, i) => `
-          <button type="button" data-demo-tab="${i}" class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition cursor-pointer ${
-            i === window.paCurrentDemoIdx
-              ? 'bg-brand-red text-white shadow-lg'
-              : 'bg-white/10 text-slate-300 hover:bg-white/20'
-          }">
-            ${String(dItem.packName).replace(/</g, '&lt;')} (${String(dItem.price).replace(/</g, '&lt;')} F)
-          </button>
-        `).join('');
-        tabsEl.querySelectorAll('[data-demo-tab]').forEach(btn => {
-          btn.addEventListener('click', () => window.renderPaSiteDemo(Number(btn.dataset.demoTab)));
-        });
-      }
+  const tabsEl = document.getElementById('paSiteDemoTabs');
+  if (tabsEl) {
+    tabsEl.innerHTML = list.map((dItem, i) => `
+      <button type="button" data-demo-tab="${i}" class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition cursor-pointer ${
+        i === window.paCurrentDemoIdx
+          ? 'bg-brand-red text-white shadow-lg'
+          : 'bg-white/10 text-slate-300 hover:bg-white/20'
+      }">
+        ${String(dItem.packName).replace(/</g, '&lt;')} (${String(dItem.price).replace(/</g, '&lt;')} F)
+      </button>
+    `).join('');
+    tabsEl.querySelectorAll('[data-demo-tab]').forEach(btn => {
+      btn.addEventListener('click', () => window.renderPaSiteDemo(Number(btn.dataset.demoTab)));
+    });
+  }
 
-      document.getElementById('paDemoLevelBadge').textContent = item.level || '';
-      document.getElementById('paDemoPriceLabel').textContent = `${item.price} F CFA`;
-      document.getElementById('paDemoSiteTitle').textContent = item.siteTitle || '';
-      document.getElementById('paDemoSiteDesc').textContent = item.siteDesc || '';
-      if (item.thumbImg) document.getElementById('paDemoThumbImg').src = item.thumbImg;
+  document.getElementById('paDemoLevelBadge').textContent = item.level || '';
+  document.getElementById('paDemoPriceLabel').textContent = `${item.price} F CFA`;
+  document.getElementById('paDemoSiteTitle').textContent = item.siteTitle || '';
+  document.getElementById('paDemoSiteDesc').textContent = item.siteDesc || '';
+  if (item.thumbImg) document.getElementById('paDemoThumbImg').src = item.thumbImg;
 
-      const featUl = document.getElementById('paDemoFeaturesList');
-      if (featUl) {
-        featUl.innerHTML = (item.features || []).map(f =>
-          `<li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${String(f).replace(/</g, '&lt;')}</span></li>`
-        ).join('');
-      }
+  const featUl = document.getElementById('paDemoFeaturesList');
+  if (featUl) {
+    featUl.innerHTML = (item.features || []).map(f =>
+      `<li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${String(f).replace(/</g, '&lt;')}</span></li>`
+    ).join('');
+  }
 
-      const orderBtn = document.getElementById('paDemoOrderBtn');
-      if (orderBtn) {
-        orderBtn.onclick = () => selectPack(item.selectValue || item.packName);
-      }
+  const orderBtn = document.getElementById('paDemoOrderBtn');
+  if (orderBtn) {
+    orderBtn.onclick = () => selectPack(item.selectValue || item.packName);
+  }
 
-      const urlBar = document.getElementById('paDemoBrowserUrl');
-      const fullUrlBtn = document.getElementById('paDemoFullUrlBtn');
-      const viewport = document.getElementById('paDemoViewport');
+  const urlBar = document.getElementById('paDemoBrowserUrl');
+  const fullUrlBtn = document.getElementById('paDemoFullUrlBtn');
+  const viewport = document.getElementById('paDemoViewport');
 
-      if (item.liveUrl && item.liveUrl.trim()) {
-        urlBar.textContent = item.liveUrl.trim();
-        fullUrlBtn.href = item.liveUrl.trim();
-        fullUrlBtn.classList.remove('hidden');
-        viewport.innerHTML = `<iframe src="${String(item.liveUrl).replace(/"/g, '&quot;')}" class="w-full h-full border-0" title="Live Preview"></iframe>`;
-      } else {
-        const slug = (item.packName || 'pack').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        urlBar.textContent = `https://demo.premium-agency.tg/${slug}`;
-        fullUrlBtn.classList.add('hidden');
-        const acc = item.accent || '#B91C1C';
-        viewport.innerHTML = `
-          <div class="min-h-full flex flex-col bg-slate-50 text-slate-900">
-            <div class="px-5 py-3.5 bg-white border-b border-slate-200 flex items-center justify-between">
-              <span class="font-display font-extrabold text-sm" style="color:${acc}">${String(item.mockBrand || item.packName).replace(/</g, '&lt;')}</span>
-              <div class="hidden sm:flex items-center gap-4 text-[11px] font-semibold text-slate-600">
-                <span>Accueil</span>
-                <span>Services</span>
-                <span>Galerie</span>
-                <span class="px-2.5 py-1 rounded-full text-white" style="background:${acc}">Contact</span>
-              </div>
-            </div>
-            <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center bg-white border-b border-slate-100">
-              <div class="sm:col-span-7 space-y-2.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase" style="background:${acc}18;color:${acc}">${String(item.level || '').replace(/</g, '&lt;')}</span>
-                <h5 class="font-display font-extrabold text-lg sm:text-xl leading-tight text-slate-900">${String(item.mockHero || item.siteTitle).replace(/</g, '&lt;')}</h5>
-                <p class="text-xs text-slate-600 leading-relaxed">${String(item.siteDesc || '').replace(/</g, '&lt;')}</p>
-                <div class="pt-1">
-                  <span class="inline-block px-4 py-2 rounded-full text-white text-xs font-bold" style="background:${acc}">${String(item.mockCta || 'En savoir plus').replace(/</g, '&lt;')}</span>
-                </div>
-              </div>
-              <div class="sm:col-span-5">
-                <img src="${String(item.thumbImg || '').replace(/"/g, '&quot;')}" alt="Maquette" class="w-full h-36 object-cover rounded-xl shadow border border-slate-200" />
-              </div>
-            </div>
-            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${(item.features || []).map((ft, k) => `
-                <div class="bg-white p-3 rounded-xl border border-slate-200/80">
-                  <span class="text-[10px] font-bold uppercase" style="color:${acc}">Inclus 0${k + 1}</span>
-                  <p class="text-xs font-semibold text-slate-800 mt-0.5">${String(ft).replace(/</g, '&lt;')}</p>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }
-    };
+  // Pages démo locales (même origine — aucun blocage iframe possible)
+  const localDemoPaths = [
+    'demos/pack-bronze.html',
+    'demos/pack-argent.html',
+    'demos/pack-gold.html',
+    'demos/pack-platine.html',
+    'demos/pack-diamant.html'
+  ];
+
+  let liveSrc = (item.liveUrl || '').trim();
+  // Si l'URL admin est vide OU pointe vers l'ancien domaine cassé, on utilise la démo locale
+  if (!liveSrc || liveSrc.includes('demo.premium-agency.tg')) {
+    liveSrc = localDemoPaths[window.paCurrentDemoIdx] || '';
+  }
+
+  if (liveSrc) {
+    urlBar.textContent = liveSrc;
+    fullUrlBtn.href = liveSrc;
+    fullUrlBtn.classList.remove('hidden');
+    viewport.innerHTML = `<iframe src="${liveSrc.replace(/"/g, '&quot;')}" class="w-full h-full border-0" loading="lazy" title="Aperçu live ${String(item.packName || '')}"></iframe>`;
+  } else {
+    // Fallback de secours (ne devrait jamais s'afficher)
+    const acc = item.accent || '#B91C1C';
+    urlBar.textContent = 'https://premium-agency.tg/demos/';
+    fullUrlBtn.classList.add('hidden');
+    viewport.innerHTML = `
+      <div class="min-h-full flex flex-col items-center justify-center p-8 text-center bg-slate-50">
+        <p class="font-display font-extrabold text-slate-900">Aperçu en cours de chargement…</p>
+        <p class="text-xs text-slate-500 mt-1">Vérifiez que le dossier <code class="bg-slate-200 px-1 rounded">demos/</code> est bien présent à côté de <code class="bg-slate-200 px-1 rounded">index.html</code>.</p>
+      </div>
+    `;
+  }
+};
 
     document.getElementById('paPreviewDesktopBtn')?.addEventListener('click', () => {
       const shell = document.getElementById('paDemoBrowserShell');

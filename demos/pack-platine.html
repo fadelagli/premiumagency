@@ -1,0 +1,236 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boutique Officielle Lomé — Mode, Accessoires & Lifestyle</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:Inter,system-ui,sans-serif}.font-display{font-family:'Plus Jakarta Sans',sans-serif}
+  .reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1)}.reveal.on{opacity:1;transform:none}
+  @keyframes kb{0%{transform:scale(1)}100%{transform:scale(1.08)}}.kenburns{animation:kb 14s ease-out forwards}
+  .demo-badge{position:fixed;bottom:12px;right:12px;background:rgba(120,53,15,.95);color:#fff;font-size:10px;font-weight:700;letter-spacing:.5px;padding:5px 10px;border-radius:999px;z-index:80;border:1px solid rgba(255,255,255,.2);font-family:'Plus Jakarta Sans',sans-serif}
+  .prod-card:hover .prod-img{transform:scale(1.1)}
+  .prod-img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .cart-bounce{animation:cb .4s ease}@keyframes cb{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+</style>
+</head>
+<body class="bg-white text-slate-800">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-100">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center font-display font-extrabold">B</div>
+      <div><p class="font-display font-extrabold text-sm leading-tight">BOUTIQUE</p><p class="text-[10px] text-amber-600 uppercase tracking-widest font-bold">Officielle Lomé</p></div>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+      <a href="#produits" class="hover:text-amber-600 transition">Boutique</a>
+      <a href="#nouveautes" class="hover:text-amber-600 transition">Nouveautés</a>
+      <a href="#avis" class="hover:text-amber-600 transition">Avis</a>
+      <a href="#contact" class="hover:text-amber-600 transition">Contact</a>
+    </nav>
+    <button onclick="openCart()" class="relative px-4 py-2 rounded-full bg-slate-900 hover:bg-amber-600 text-white text-xs font-bold transition flex items-center gap-2">
+      🛒 Panier <span id="cartCount" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="relative h-[520px] sm:h-[600px] overflow-hidden">
+  <!-- 🔄 IMG: HERO — boutique mode/lifestyle -->
+  <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=85" alt="Boutique premium" class="absolute inset-0 w-full h-full object-cover kenburns" />
+  <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
+  <div class="relative max-w-7xl mx-auto px-4 h-full flex flex-col justify-center text-white">
+    <span class="inline-flex items-center w-fit px-3 py-1.5 rounded-full bg-amber-500/90 text-white text-[11px] font-extrabold uppercase tracking-wider">🔥 Nouvelle collection 2026 · Jusqu'à -40%</span>
+    <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.05] mt-4 max-w-2xl">Le luxe accessible, <span class="text-amber-400">livré chez vous en 24h</span></h1>
+    <p class="mt-4 text-slate-100 sm:text-lg max-w-xl">Mode, accessoires et lifestyle premium. Paiement Mobile Money, retour gratuit 30 jours.</p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="#produits" class="px-7 py-3.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition shadow-xl">Découvrir la collection →</a>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-full bg-white/10 border border-white/30 backdrop-blur text-xs">
+        <span>💳 TMoney · Flooz · Cash</span>
+        <span class="text-white/40">|</span>
+        <span>✓ Livraison 24h</span>
+      </div>
+    </div>
+    <div class="mt-8 flex items-center gap-4 text-xs text-slate-100">
+      <span class="text-amber-400 text-base">★★★★★</span>
+      <span><strong>4,9/5</strong> · 2 340 clients satisfaits</span>
+    </div>
+  </div>
+</section>
+
+<section class="py-3 bg-amber-50 border-b border-amber-100">
+  <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[11px] font-bold text-amber-900">
+    <span>✓ LIVRAISON 24H À LOMÉ</span>
+    <span>✓ PAIEMENT À LA LIVRAISON</span>
+    <span>✓ RETOUR GRATUIT 30 JOURS</span>
+    <span>✓ BADGE BLEU VÉRIFIÉ ✓</span>
+  </div>
+</section>
+
+<section id="produits" class="py-16 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-end justify-between flex-wrap gap-3 reveal">
+      <div><span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-600">Best-sellers</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Les plus vendus cette semaine</h2></div>
+      <div class="flex gap-2" id="filters">
+        <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-white" data-f="all">Tout</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-f="sacs">Sacs</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-f="montres">Montres</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200" data-f="chaussures">Chaussures</button>
+      </div>
+    </div>
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 mt-8"></div>
+  </div>
+</section>
+
+<section class="py-16 bg-slate-50 px-4">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div class="reveal rounded-2xl overflow-hidden aspect-square relative group cursor-pointer">
+      <!-- 🎬 VIDEO — produit phare / ambiance boutique -->
+      <video autoplay muted loop playsinline class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-architecture-house-with-pool-27501-large.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+        <div class="text-white"><span class="text-[10px] font-bold uppercase tracking-wider bg-amber-500 px-2 py-0.5 rounded">▶ Nouveauté</span><p class="font-display font-extrabold text-xl mt-2">Collection Été 2026</p><p class="text-xs text-slate-200 mt-1">Découvrez nos pièces exclusives en vidéo</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-600">Notre promesse</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">Le shopping premium, <span class="text-amber-600">sans stress</span></h2>
+      <p class="text-slate-600 mt-3">Chaque commande est préparée avec soin, emballée élégamment et livrée à votre porte. Payez à la livraison si vous préférez.</p>
+      <div class="mt-6 space-y-3">
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">🚚</div><div><p class="font-bold text-sm">Livraison express 24h</p><p class="text-xs text-slate-500">Partout à Lomé et environs</p></div></div>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">💳</div><div><p class="font-bold text-sm">Paiement flexible</p><p class="text-xs text-slate-500">TMoney, Flooz, carte bancaire ou cash à la livraison</p></div></div>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">🔄</div><div><p class="font-bold text-sm">Retour gratuit 30 jours</p><p class="text-xs text-slate-500">Pas satisfait ? On vous rembourse sans question</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avis" class="py-16 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center reveal"><span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-600">Avis vérifiés</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">2 340 clients, 4,9/5 ⭐</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-6"><div class="text-amber-500 text-sm">★★★★★</div><p class="text-sm text-slate-700 mt-3 italic">« Sac de super qualité, conforme à la photo. Livré en 20h. Je recommande vivement ! »</p><div class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-100"><div class="w-8 h-8 rounded-full bg-amber-200 flex items-center justify-center font-bold text-amber-800 text-xs">AA</div><p class="text-xs font-bold">Amivi A. <span class="text-emerald-600 ml-1">✓ Achat vérifié</span></p></div></div>
+      <div class="reveal bg-amber-500 text-white rounded-2xl p-6"><div class="text-white text-sm">★★★★★</div><p class="text-sm mt-3 italic">« Le meilleur shop en ligne de Lomé. Emballage soigné, service client réactif. Bravo ! »</p><div class="flex items-center gap-2 mt-4 pt-4 border-t border-white/20"><div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center font-bold text-xs">KD</div><p class="text-xs font-bold">Kodjo D. <span class="text-amber-200 ml-1">✓ Achat vérifié</span></p></div></div>
+      <div class="reveal bg-white border border-slate-200 rounded-2xl p-6"><div class="text-amber-500 text-sm">★★★★★</div><p class="text-sm text-slate-700 mt-3 italic">« Montre magnifique, mon mari était ravi. Livraison parfaite, merci ! »</p><div class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-100"><div class="w-8 h-8 rounded-full bg-amber-200 flex items-center justify-center font-bold text-amber-800 text-xs">MJ</div><p class="text-xs font-bold">Mariam J. <span class="text-emerald-600 ml-1">✓ Achat vérifié</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 bg-slate-900 text-white">
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <h2 class="font-display text-3xl sm:text-4xl font-extrabold">-15% sur votre 1ère commande 🎉</h2>
+    <p class="text-slate-300 mt-2">Inscrivez-vous à la newsletter et recevez votre code promo immédiatement.</p>
+    <form class="mt-6 flex flex-col sm:flex-row gap-2 max-w-md mx-auto" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓ Code envoyé !';setTimeout(()=>this.querySelector('button').textContent='Recevoir -15% →',2500)">
+      <input type="email" required placeholder="votre@email.com" class="flex-1 px-4 py-3 rounded-xl bg-white text-slate-900 text-sm outline-none" />
+      <button type="submit" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">Recevoir -15% →</button>
+    </form>
+    <p class="text-[11px] text-slate-500 mt-2">Pas de spam. Désinscription en 1 clic.</p>
+  </div>
+</section>
+
+<footer class="bg-black text-slate-500 text-xs py-8 px-4">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+    <span>© 2026 Boutique Officielle Lomé</span>
+    <div class="flex items-center gap-3 text-xl"><span>💳</span><span>📱</span><span>💰</span></div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div id="cartDrawer" class="fixed inset-0 z-[70] hidden">
+  <div onclick="closeCart()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+  <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+    <div class="p-5 border-b flex items-center justify-between"><h3 class="font-display font-extrabold text-lg">Mon panier</h3><button onclick="closeCart()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">✕</button></div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"><p class="text-sm text-slate-500 text-center py-10">Votre panier est vide</p></div>
+    <div class="p-5 border-t space-y-3">
+      <div class="flex justify-between text-sm font-bold"><span>Total</span><span id="cartTotal">0 F CFA</span></div>
+      <button class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">Commander · Paiement TMoney / Flooz / Cash</button>
+      <p class="text-[11px] text-center text-slate-500">Livraison 24h · Retour gratuit</p>
+    </div>
+  </div>
+</div>
+
+<div class="demo-badge">DÉMO · Pack Platine · Premium Agency</div>
+
+<script>
+  const io = new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // PRODUCTS
+  const products = [
+    { id:1, cat:'sacs', name:'Sac Cuir Premium', price:25000, tag:'NOUVEAU', img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80' },
+    { id:2, cat:'montres', name:'Montre Classique Or', price:42000, tag:'-20%', img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80' },
+    { id:3, cat:'sacs', name:'Sac à Main Élégance', price:18500, tag:'', img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80' },
+    { id:4, cat:'chaussures', name:'Sneakers Premium', price:32000, tag:'TOP', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80' },
+    { id:5, cat:'montres', name:'Montre Sport Acier', price:28000, tag:'', img:'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=500&q=80' },
+    { id:6, cat:'sacs', name:'Mini Sac Tendance', price:15000, tag:'-10%', img:'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=500&q=80' },
+    { id:7, cat:'chaussures', name:'Bottines Cuir', price:38000, tag:'TOP', img:'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=500&q=80' },
+    { id:8, cat:'montres', name:'Montre Luxe Diamant', price:65000, tag:'VIP', img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=500&q=80' }
+  ];
+
+  let cart = [], currentFilter = 'all';
+
+  function renderProducts() {
+    const filtered = currentFilter === 'all' ? products : products.filter(p => p.cat === currentFilter);
+    document.getElementById('productGrid').innerHTML = filtered.map(p => `
+      <div class="prod-card reveal on group cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-amber-400 hover:shadow-xl transition">
+        <div class="aspect-square overflow-hidden relative">
+          <img src="${p.img}" alt="${p.name}" class="prod-img w-full h-full object-cover" />
+          ${p.tag ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-extrabold">${p.tag}</span>` : ''}
+        </div>
+        <div class="p-3 sm:p-4">
+          <h3 class="font-display font-bold text-slate-900 text-sm leading-tight">${p.name}</h3>
+          <div class="flex items-center gap-1 mt-1"><span class="text-amber-500 text-[10px]">★★★★★</span><span class="text-[10px] text-slate-400">(48)</span></div>
+          <p class="font-display font-extrabold text-amber-600 text-base mt-1.5">${p.price.toLocaleString('fr-FR')} F</p>
+          <button onclick="addToCart(${p.id})" class="w-full mt-2 py-2 rounded-lg bg-slate-900 hover:bg-amber-600 text-white text-xs font-bold transition">Ajouter au panier</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const item = cart.find(x => x.id === id);
+    if (item) item.qty++;
+    else cart.push({ ...p, qty:1 });
+    updateCart();
+    const el = document.getElementById('cartCount');
+    el.classList.remove('cart-bounce'); void el.offsetWidth; el.classList.add('cart-bounce');
+  }
+
+  function updateCart() {
+    const count = cart.reduce((a,b) => a+b.qty, 0);
+    const total = cart.reduce((a,b) => a+b.price*b.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = total.toLocaleString('fr-FR') + ' F CFA';
+    const box = document.getElementById('cartItems');
+    if (cart.length === 0) { box.innerHTML = '<p class="text-sm text-slate-500 text-center py-10">Votre panier est vide</p>'; return; }
+    box.innerHTML = cart.map(c => `
+      <div class="flex gap-3 bg-slate-50 p-3 rounded-xl">
+        <img src="${c.img}" class="w-16 h-16 rounded-lg object-cover" />
+        <div class="flex-1">
+          <p class="font-bold text-sm text-slate-900">${c.name}</p>
+          <p class="text-xs text-amber-600 font-bold mt-0.5">${c.price.toLocaleString('fr-FR')} F × ${c.qty}</p>
+        </div>
+        <button onclick="removeItem(${c.id})" class="text-slate-400 hover:text-red-500 text-sm">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function removeItem(id) { cart = cart.filter(c => c.id !== id); updateCart(); }
+  function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+  function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200');
+      btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-white';
+      currentFilter = btn.dataset.f;
+      renderProducts();
+    };
+  });
+
+  renderProducts();
+</script>
+</body>
+</html>

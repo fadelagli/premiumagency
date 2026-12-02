@@ -1,0 +1,190 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maison & Services Lomé — Plomberie, Électricité, Climatisation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:Inter,system-ui,sans-serif}.font-display{font-family:'Plus Jakarta Sans',sans-serif}
+  .reveal{opacity:0;transform:translateY(24px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+  .reveal.on{opacity:1;transform:none}
+  @keyframes kb{0%{transform:scale(1)}100%{transform:scale(1.12)}}
+  .kenburns{animation:kb 12s ease-out forwards}
+  .grad-hero{background:linear-gradient(90deg,rgba(15,23,42,.85) 0%,rgba(15,23,42,.55) 55%,rgba(15,23,42,.15) 100%)}
+  .demo-badge{position:fixed;bottom:12px;right:12px;background:rgba(15,23,42,.9);color:#fff;font-size:10px;font-weight:700;letter-spacing:.5px;padding:5px 10px;border-radius:999px;z-index:80;border:1px solid rgba(255,255,255,.2);font-family:'Plus Jakarta Sans',sans-serif}
+</style>
+</head>
+<body class="bg-white text-slate-800">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-display font-extrabold">M</div>
+      <div>
+        <p class="font-display font-extrabold text-slate-900 text-sm leading-tight">Maison & Services</p>
+        <p class="text-[10px] text-emerald-600 uppercase tracking-wider font-bold">Lomé · Togo</p>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+      <a href="#services" class="hover:text-emerald-600 transition">Services</a>
+      <a href="#avis" class="hover:text-emerald-600 transition">Avis clients</a>
+      <a href="#contact" class="hover:text-emerald-600 transition">Contact</a>
+      <a href="tel:+22890000000" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">📞 Devis gratuit</a>
+    </nav>
+    <a href="tel:+22890000000" class="md:hidden px-3 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">📞 Appeler</a>
+  </div>
+</header>
+
+<section class="relative h-[520px] sm:h-[620px] overflow-hidden">
+  <!-- 🔄 IMG: HERO — plombier/électricien en intervention -->
+  <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1920&q=85" alt="Électricien professionnel à Lomé" class="absolute inset-0 w-full h-full object-cover kenburns" />
+  <div class="absolute inset-0 grad-hero"></div>
+  <div class="relative max-w-6xl mx-auto px-4 h-full flex flex-col justify-center text-white">
+    <span class="inline-flex items-center gap-2 w-fit px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">✓ Intervention 7j/7 · Devis gratuit</span>
+    <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.05] mt-4 max-w-3xl">Votre artisan de confiance à Lomé, <span class="text-emerald-400">disponible en 30 minutes</span></h1>
+    <p class="mt-5 text-slate-200 sm:text-lg max-w-xl leading-relaxed">Plomberie, électricité, climatisation et rénovation. Des professionnels qualifiés, un travail garanti, des prix transparents.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#contact" class="px-7 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm transition shadow-xl shadow-emerald-900/40">Demander un devis gratuit →</a>
+      <a href="https://wa.me/22890000000" class="px-7 py-3.5 rounded-full bg-white/10 border border-white/40 hover:bg-white/20 text-white font-bold text-sm transition backdrop-blur">💬 WhatsApp direct</a>
+    </div>
+    <div class="mt-10 flex flex-wrap items-center gap-6 text-xs text-slate-300">
+      <div class="flex items-center gap-2"><span class="text-amber-400 text-base">★★★★★</span><span><strong class="text-white">4,9/5</strong> · 240 avis clients</span></div>
+      <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span><span><strong class="text-white">+1 200</strong> interventions réussies</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-4 bg-slate-900 text-white">
+  <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-semibold">
+    <span class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Devis gratuit sous 2h</span>
+    <span class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Intervention rapide 7j/7</span>
+    <span class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Garantie 1 an sur les travaux</span>
+    <span class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Paiement Mobile Money</span>
+  </div>
+</section>
+
+<section id="services" class="py-16 sm:py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600">Nos prestations</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Un seul numéro pour tous vos travaux</h2>
+      <p class="text-slate-600 mt-3">Nos artisans sont diplômés, assurés et équipés pour intervenir chez vous dans les meilleurs délais.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+      <div class="reveal group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-400 hover:shadow-xl transition-all">
+        <!-- 🔄 IMG: service plomberie -->
+        <div class="h-40 overflow-hidden"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80" alt="Plomberie" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" /></div>
+        <div class="p-5">
+          <div class="text-2xl">🔧</div>
+          <h3 class="font-display font-extrabold text-slate-900 mt-2">Plomberie</h3>
+          <p class="text-sm text-slate-600 mt-1">Fuites, robinetterie, WC, installation sanitaire complète.</p>
+          <p class="text-xs text-emerald-600 font-bold mt-3">À partir de 8 000 F →</p>
+        </div>
+      </div>
+      <div class="reveal group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-400 hover:shadow-xl transition-all">
+        <!-- 🔄 IMG: service électricité -->
+        <div class="h-40 overflow-hidden"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=600&q=80" alt="Électricité" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" /></div>
+        <div class="p-5">
+          <div class="text-2xl">⚡</div>
+          <h3 class="font-display font-extrabold text-slate-900 mt-2">Électricité</h3>
+          <p class="text-sm text-slate-600 mt-1">Dépannage, mise aux normes, tableaux électriques, éclairage.</p>
+          <p class="text-xs text-emerald-600 font-bold mt-3">À partir de 10 000 F →</p>
+        </div>
+      </div>
+      <div class="reveal group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-400 hover:shadow-xl transition-all">
+        <!-- 🔄 IMG: service climatisation -->
+        <div class="h-40 overflow-hidden"><img src="https://images.unsplash.com/photo-1631545806609-24a7a83e2c6b?auto=format&fit=crop&w=600&q=80" alt="Climatisation" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" /></div>
+        <div class="p-5">
+          <div class="text-2xl">❄️</div>
+          <h3 class="font-display font-extrabold text-slate-900 mt-2">Climatisation</h3>
+          <p class="text-sm text-slate-600 mt-1">Pose, entretien, recharge de gaz de tous types de climatiseurs.</p>
+          <p class="text-xs text-emerald-600 font-bold mt-3">À partir de 15 000 F →</p>
+        </div>
+      </div>
+      <div class="reveal group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-400 hover:shadow-xl transition-all">
+        <!-- 🔄 IMG: service rénovation -->
+        <div class="h-40 overflow-hidden"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Rénovation" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" /></div>
+        <div class="p-5">
+          <div class="text-2xl">🏠</div>
+          <h3 class="font-display font-extrabold text-slate-900 mt-2">Rénovation</h3>
+          <p class="text-sm text-slate-600 mt-1">Peinture, carrelage, plâtrerie et finitions haut de gamme.</p>
+          <p class="text-xs text-emerald-600 font-bold mt-3">Sur devis →</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 bg-slate-50 px-4">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600">Pourquoi nous choisir</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">L'artisanat de qualité, <span class="text-emerald-600">sans surprise</span></h2>
+      <p class="text-slate-600 mt-3">Nous sommes une équipe de 8 professionnels basée à Lomé, avec plus de 10 ans d'expérience dans le bâtiment et les services à domicile.</p>
+      <ul class="mt-6 space-y-4">
+        <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">✓</span><div><p class="font-bold text-slate-900">Devis clair et détaillé</p><p class="text-sm text-slate-600">Prix ferme, aucun frais caché. Vous savez exactement ce que vous payez.</p></div></li>
+        <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">✓</span><div><p class="font-bold text-slate-900">Intervention en 30 minutes</p><p class="text-sm text-slate-600">Pour les urgences, nous sommes chez vous en moins de 30 minutes dans Lomé.</p></div></li>
+        <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">✓</span><div><p class="font-bold text-slate-900">Garantie 1 an</p><p class="text-sm text-slate-600">Toutes nos interventions sont garanties pièces et main-d'œuvre pendant 1 an.</p></div></li>
+      </ul>
+      <a href="#contact" class="inline-block mt-8 px-6 py-3 rounded-full bg-slate-900 hover:bg-emerald-600 text-white font-bold text-sm transition">Obtenir mon devis gratuit →</a>
+    </div>
+    <div class="reveal grid grid-cols-2 gap-4">
+      <!-- 🔄 IMG: équipe / atelier -->
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80" alt="Équipe" class="col-span-2 w-full h-56 object-cover rounded-2xl shadow-lg" />
+      <div class="p-5 rounded-2xl bg-emerald-600 text-white"><p class="font-display text-3xl font-extrabold">+1 200</p><p class="text-xs text-emerald-100 mt-1">Interventions réussies</p></div>
+      <div class="p-5 rounded-2xl bg-slate-900 text-white"><p class="font-display text-3xl font-extrabold">4,9/5</p><p class="text-xs text-slate-300 mt-1">Note moyenne</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="avis" class="py-16 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center reveal"><span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600">Avis clients</span><h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Ce que nos clients disent</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
+      <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-amber-500 text-sm">★★★★★</div><p class="text-sm text-slate-700 mt-3 leading-relaxed italic">« Une fuite importante détectée à 22h, ils sont arrivés en 25 minutes. Travail propre, prix honnête. Je recommande à 100%. »</p><div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-200"><div class="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700 text-xs">KA</div><div><p class="text-sm font-bold text-slate-900">Kodjo A.</p><p class="text-xs text-slate-500">Tokoin · Plomberie</p></div></div></div>
+      <div class="reveal p-6 rounded-2xl bg-slate-900 text-white"><div class="text-amber-400 text-sm">★★★★★</div><p class="text-sm text-slate-200 mt-3 leading-relaxed italic">« Équipe très professionnelle pour l'installation complète de la climatisation dans notre bureau. Devis clair, délais respectés. Parfait. »</p><div class="flex items-center gap-3 mt-5 pt-4 border-t border-white/10"><div class="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-white text-xs">AD</div><div><p class="text-sm font-bold text-white">Afiwa D.</p><p class="text-xs text-slate-400">Adidogomé · Climatisation</p></div></div></div>
+      <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-amber-500 text-sm">★★★★★</div><p class="text-sm text-slate-700 mt-3 leading-relaxed italic">« Rénovation complète de notre maison. Résultat impeccable, dans les délais et au prix annoncé. Merci à toute l'équipe ! »</p><div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-200"><div class="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700 text-xs">MK</div><div><p class="text-sm font-bold text-slate-900">Mawuli K.</p><p class="text-xs text-slate-500">Totsi · Rénovation</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-16 px-4 bg-slate-900 text-white">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div class="reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-400">Contact</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2 leading-tight">Un projet ? Un besoin urgent ? <span class="text-emerald-400">Parlons-en.</span></h2>
+      <p class="text-slate-300 mt-3">Devis gratuit et sans engagement sous 2h. Intervention partout à Lomé et environs.</p>
+      <div class="mt-7 space-y-4 text-sm">
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">📞</div><div><p class="text-slate-400 text-xs">Téléphone / WhatsApp</p><p class="font-bold">+228 90 00 00 00</p></div></div>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">📍</div><div><p class="text-slate-400 text-xs">Adresse</p><p class="font-bold">Rue 304 TOT, Lomé · Lun-Sam 8h-19h</p></div></div>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">🚨</div><div><p class="text-slate-400 text-xs">Urgences 24/7</p><p class="font-bold">Intervention nocturne disponible</p></div></div>
+      </div>
+    </div>
+    <form class="reveal bg-white text-slate-800 rounded-2xl p-6 space-y-3 shadow-2xl" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓ Demande envoyée !';setTimeout(()=>this.querySelector('button').textContent='Envoyer ma demande →',2500)">
+      <h3 class="font-display font-extrabold text-lg text-slate-900">Demander un devis gratuit</h3>
+      <input required type="text" placeholder="Votre nom complet" class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:border-emerald-500 text-sm" />
+      <input required type="tel" placeholder="Téléphone WhatsApp" class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:border-emerald-500 text-sm" />
+      <select class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:border-emerald-500 text-sm"><option>Plomberie</option><option>Électricité</option><option>Climatisation</option><option>Rénovation</option></select>
+      <textarea rows="3" placeholder="Décrivez votre besoin…" class="w-full px-4 py-3 rounded-xl border border-slate-300 outline-none focus:border-emerald-500 text-sm"></textarea>
+      <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">Envoyer ma demande →</button>
+      <p class="text-[11px] text-slate-500 text-center">Réponse sous 2h · Sans engagement</p>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-black text-slate-500 text-xs py-8 px-4">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-2"><div class="w-7 h-7 rounded bg-slate-800 text-white flex items-center justify-center font-extrabold text-xs">M</div><span>© 2026 Maison & Services Lomé</span></div>
+    <div class="flex items-center gap-4"><a href="#" class="hover:text-white">Mentions légales</a><span>·</span><a href="#" class="hover:text-white">Confidentialité</a></div>
+  </div>
+</footer>
+
+<div class="demo-badge">DÉMO · Pack Bronze · Premium Agency</div>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
