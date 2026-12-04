@@ -82,610 +82,13 @@
   </script>
 
   <!-- Feuille de style externe -->
-  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style2.css" />
 
   <!-- =====================================================================
        STYLES UNIFIÉS : CARROUSEL 4K + LIVE TIKTOK + ENCOCHE BLEUE + OUTILS
   ====================================================================== -->
-  <style>
-    /* --- BANDEAU LIVE DYNAMIQUE --- */
-    .pa-live-banner {
-      background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 50%, #7F1D1D 100%);
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
-      padding: 8px 16px;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .pa-live-pill {
-      background: #ffffff;
-      color: #B91C1C;
-      font-weight: 800;
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* --- CARROUSEL DIFFUSION 4K --- */
-    .broadcast-hero {
-      position: relative;
-      width: 100%;
-      height: calc(100vh - 116px);
-      min-height: 520px;
-      max-height: 880px;
-      overflow: hidden;
-      background-color: #070D1F;
-      color: #ffffff;
-      font-family: 'Inter', sans-serif;
-    }
-    .bh-track { position: relative; width: 100%; height: 100%; }
-    .bh-slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      visibility: hidden;
-      z-index: 1;
-      transition: opacity 0.8s ease-in-out, visibility 0.8s;
-    }
-    .bh-slide.active { opacity: 1; visibility: visible; z-index: 2; }
-    .bh-media {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-    .bh-slide.active .bh-zoom { animation: bhSmoothScale 9s ease-out forwards; }
-    @keyframes bhSmoothScale { 0% { transform: scale(1); } 100% { transform: scale(1.06); } }
-    .bh-vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(7, 13, 31, 0.92) 0%, rgba(11, 19, 43, 0.58) 50%, rgba(11, 19, 43, 0.18) 100%),
-        linear-gradient(0deg, rgba(7, 13, 31, 0.96) 0%, rgba(7, 13, 31, 0.15) 35%, rgba(7, 13, 31, 0.3) 100%);
-      z-index: 2;
-      pointer-events: none;
-    }
-    .bh-content {
-      position: relative;
-      z-index: 3;
-      height: 100%;
-      max-width: 1152px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 24px 75px 24px;
-    }
-    .bh-meta { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; opacity: 0; transform: translateY(18px); }
-    .bh-live-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #EF4444;
-      box-shadow: 0 0 12px #EF4444;
-      animation: bhPulse 1.5s infinite;
-    }
-    @keyframes bhPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
-    .bh-category {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #F87171;
-    }
-    .bh-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2rem, 4.3vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      max-width: 760px;
-      margin: 0 0 16px 0;
-      color: #ffffff;
-      opacity: 0;
-      transform: translateY(22px);
-    }
-    .bh-subtitle {
-      font-size: clamp(0.98rem, 1.3vw, 1.15rem);
-      line-height: 1.6;
-      color: #CBD5E1;
-      max-width: 600px;
-      margin: 0 0 30px 0;
-      opacity: 0;
-      transform: translateY(22px);
-    }
-    .bh-cta-group { display: flex; flex-wrap: wrap; gap: 14px; opacity: 0; transform: translateY(22px); }
-    .bh-slide.active .bh-meta      { animation: bhReveal 0.6s 0.1s forwards; }
-    .bh-slide.active .bh-title     { animation: bhReveal 0.6s 0.25s forwards; }
-    .bh-slide.active .bh-subtitle  { animation: bhReveal 0.6s 0.4s forwards; }
-    .bh-slide.active .bh-cta-group { animation: bhReveal 0.6s 0.55s forwards; }
-    @keyframes bhReveal { to { opacity: 1; transform: translateY(0); } }
-    .bh-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 28px;
-      border-radius: 9999px;
-      background: #B91C1C;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(185, 28, 28, 0.35);
-      transition: all 0.25s ease;
-    }
-    .bh-btn-primary:hover { background: #991B1B; transform: translateY(-2px); }
-    .bh-btn-glass {
-      display: inline-flex;
-      align-items: center;
-      padding: 13px 26px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      transition: all 0.25s ease;
-    }
-    .bh-btn-glass:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
-    .bh-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 4;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(11, 19, 43, 0.55);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.25s ease;
-    }
-    .bh-arrow:hover { background: #B91C1C; border-color: #B91C1C; transform: translateY(-50%) scale(1.08); }
-    .bh-prev { left: 20px; }
-    .bh-next { right: 20px; }
-    .bh-console {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 4;
-      background: linear-gradient(0deg, rgba(7, 13, 31, 0.98) 0%, rgba(11, 19, 43, 0.72) 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-    }
-    .bh-console-inner {
-      max-width: 1152px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .bh-chapters { display: flex; flex: 1; gap: 16px; }
-    .bh-chapter {
-      flex: 1;
-      background: none;
-      border: none;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-      color: rgba(255, 255, 255, 0.55);
-      transition: color 0.3s;
-    }
-    .bh-chapter.active, .bh-chapter:hover { color: #ffffff; }
-    .bh-chapter-label {
-      display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      margin-bottom: 7px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .bh-bar-bg { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.18); border-radius: 3px; overflow: hidden; }
-    .bh-bar-fill { width: 0%; height: 100%; background: #B91C1C; }
-    .bh-deck-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .bh-counter { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; color: #CBD5E1; margin-right: 4px; }
-    .bh-icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-    .bh-icon-btn:hover { background: #B91C1C; border-color: #B91C1C; }
-
-    /* --- RUBAN DÉFILANT INFINI (MARQUEE 4K) --- */
-    .pa-marquee-wrap {
-      background: #B91C1C;
-      color: #ffffff;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 12px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-    .pa-marquee-track { display: inline-block; animation: paMarqueeScroll 26s linear infinite; }
-    .pa-marquee-wrap:hover .pa-marquee-track { animation-play-state: paused; }
-    @keyframes paMarqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-    /* --- PLATEAU LIVE INTERACTIF TYPE TIKTOK SUR LE SITE --- */
-    .pa-tiktok-live-shell {
-      background: #070D1F;
-      border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-      box-shadow: 0 25px 55px rgba(7, 13, 31, 0.35);
-      color: #ffffff;
-    }
-    .pa-tl-stage {
-      position: relative;
-      background: #000000;
-      min-height: 490px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-    .pa-tl-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .pa-tl-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7,13,31,0.75) 0%, rgba(0,0,0,0.1) 38%, rgba(7,13,31,0.92) 100%);
-      pointer-events: none;
-      z-index: 2;
-    }
-    .pa-tl-top {
-      position: relative;
-      z-index: 3;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .pa-tl-bottom {
-      position: relative;
-      z-index: 3;
-      padding: 16px 20px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .pa-tl-chat-feed {
-      max-height: 185px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 100%;
-      max-width: 440px;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
-    }
-    .pa-tl-msg {
-      background: rgba(11, 19, 43, 0.72);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 6px 12px;
-      border-radius: 14px;
-      font-size: 0.8rem;
-      line-height: 1.35;
-      width: fit-content;
-      max-width: 100%;
-    }
-    .pa-tl-hearts-zone {
-      position: absolute;
-      right: 22px;
-      bottom: 85px;
-      width: 70px;
-      height: 260px;
-      pointer-events: none;
-      z-index: 4;
-      overflow: hidden;
-    }
-    .pa-floating-heart {
-      position: absolute;
-      bottom: 0;
-      font-size: 1.5rem;
-      animation: paHeartFloat 2.4s ease-out forwards;
-    }
-    @keyframes paHeartFloat {
-      0%   { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 1; }
-      50%  { transform: translateY(-120px) translateX(-14px) scale(1.15) rotate(-12deg); opacity: 0.9; }
-      100% { transform: translateY(-240px) translateX(12px) scale(1.3) rotate(10deg); opacity: 0; }
-    }
-
-    /* --- COMPARATEUR VISUEL AVANT / APRÈS --- */
-    .pa-ba-container {
-      position: relative;
-      width: 100%;
-      max-width: 860px;
-      height: 360px;
-      margin: 28px auto 0 auto;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(11, 19, 43, 0.22);
-      border: 2px solid rgba(11, 19, 43, 0.14);
-      user-select: none;
-      touch-action: none;
-      cursor: ew-resize;
-    }
-    .pa-ba-side {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 28px 36px;
-      pointer-events: none;
-    }
-    .pa-ba-after { z-index: 1; background: linear-gradient(135deg, #070D1F 0%, #0B132B 60%, #7F1D1D 100%); color: #ffffff; }
-    .pa-ba-before { z-index: 2; background: #E2E8F0; color: #334155; clip-path: inset(0 50% 0 0); will-change: clip-path; }
-    .pa-ba-divider {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 3px;
-      background: #ffffff;
-      z-index: 10;
-      transform: translateX(-50%);
-      box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
-      pointer-events: none;
-    }
-    .pa-ba-handle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: #B91C1C;
-      border: 3px solid #ffffff;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    /* --- LECTEUR PODCAST AUDIO --- */
-    .pa-audio-card {
-      margin-top: 28px;
-      background: #0B132B;
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 20px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: 0 15px 35px rgba(11, 19, 43, 0.12);
-    }
-    .pa-audio-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #B91C1C;
-      color: #ffffff;
-      border: none;
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .pa-audio-btn:hover { background: #991B1B; transform: scale(1.06); }
-    .pa-audio-bar { flex: 1; min-width: 180px; height: 6px; background: rgba(255, 255, 255, 0.16); border-radius: 999px; overflow: hidden; cursor: pointer; }
-    .pa-audio-fill { width: 0%; height: 100%; background: #EF4444; transition: width 0.15s linear; }
-
-    /* --- SIMULATEUR DE PACK, ROI & DEVIS --- */
-    .pa-sim-box {
-      background: linear-gradient(135deg, #0B132B 0%, #070D1F 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-      padding: 26px;
-      color: #ffffff;
-      margin-bottom: 36px;
-      box-shadow: 0 20px 40px rgba(11, 19, 43, 0.14);
-    }
-    .pa-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
-    .pa-sim-select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      font-size: 0.88rem;
-      outline: none;
-    }
-    .pa-sim-select option { background: #0B132B; color: #ffffff; }
-    .pa-sim-result {
-      margin-top: 18px;
-      padding: 16px 20px;
-      border-radius: 14px;
-      background: rgba(185, 28, 28, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .pa-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 32px; }
-    .pa-tool-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 20px; padding: 26px; box-shadow: 0 10px 30px rgba(11, 19, 43, 0.05); }
-    .pa-range { width: 100%; accent-color: #B91C1C; cursor: pointer; }
-
-    /* --- BOUTON WHATSAPP FLOTTANT & TOAST LIVE --- */
-    .pa-wa-float {
-      position: fixed;
-      right: 20px;
-      bottom: 24px;
-      z-index: 45;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #16A34A;
-      color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 9999px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-decoration: none;
-      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.38);
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-    .pa-wa-float:hover { background: #15803D; transform: translateY(-3px); }
-    .pa-wa-badge { position: absolute; top: -3px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: #EF4444; border: 2px solid #ffffff; }
-    .pa-toast {
-      position: fixed;
-      left: 20px;
-      bottom: 24px;
-      z-index: 43;
-      max-width: 310px;
-      background: #0B132B;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-left: 4px solid #B91C1C;
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: 0 15px 35px rgba(7, 13, 31, 0.35);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      transform: translateY(130%);
-      opacity: 0;
-      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .pa-toast.show { transform: translateY(0); opacity: 1; }
-
-    /* --- RESPONSIVE MOBILE --- */
-     .pa-mobile-dock, .pa-mobile-packs { display: none; }
-.pa-desktop-table { display: block; }
-    @media (max-width: 768px) {
-      #carouselTrack, .carousel-container, section:has(#carouselTrack) { max-width: 100vw; overflow-x: hidden; }
-      [id*="carousel"] button, [id*="carousel"] [role="tab"] { font-size: 10px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
-      .broadcast-hero { height: 78vh; min-height: 480px; }
-      .bh-arrow, .bh-counter, .pa-wa-text { display: none; }
-      .bh-chapter-label { font-size: 0.65rem; }
-      .pa-ba-container { height: 280px; }
-      .pa-wa-float { bottom: 76px; right: 14px; padding: 11px 14px; }
-      .pa-toast { left: 12px; right: 72px; bottom: 76px; max-width: none; }
-      .pa-desktop-table { display: none !important; }
-      .pa-mobile-dock {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 44;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        background: #070D1F;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
-        padding: 8px 10px;
-        gap: 8px;
-      }
-      .pa-dock-btn {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 7px 4px;
-        border-radius: 10px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: #E2E8F0;
-        text-decoration: none;
-        background: rgba(255, 255, 255, 0.06);
-      }
-      .pa-dock-btn.primary { background: #B91C1C; color: #ffffff; }
-      .pa-mobile-packs { display: block; margin-bottom: 24px; }
-      .pa-mp-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
-      .pa-mp-tab {
-        padding: 8px 14px;
-        border-radius: 9999px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 0.78rem;
-        font-weight: 700;
-        border: 1px solid #CBD5E1;
-        background: #F8FAFC;
-        color: #0B132B;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .pa-mp-tab.active { background: #B91C1C; border-color: #B91C1C; color: #ffffff; }
-      .pa-mp-card {
-        margin-top: 12px;
-        background: #0B132B;
-        color: #ffffff;
-        border-radius: 18px;
-        padding: 22px;
-        box-shadow: 0 12px 28px rgba(11, 19, 43, 0.16);
-      }
-      body { padding-bottom: 64px; }
-    }
-  </style>
+ 
 </head>
 <body class="bg-brand-light text-slate-900 antialiased selection:bg-brand-red selection:text-white">
 
@@ -738,14 +141,17 @@
         </svg>
       </a>
 
-      <!-- Navigation Desktop -->
-      <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-700" aria-label="Navigation principale">
+       <!-- Navigation Desktop -->
+      <nav class="hidden lg:flex items-center space-x-5 text-sm font-semibold text-slate-700" aria-label="Navigation principale">
         <a href="#live-tv" class="text-brand-red font-bold flex items-center gap-1.5 hover:opacity-80 transition">
           <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span> Live Direct
         </a>
         <a href="#vision" class="hover:text-brand-red transition">L'Agence</a>
         <a href="#studio" class="hover:text-brand-red transition">Studio & Médias</a>
         <a href="#encoche-bleue" class="hover:text-brand-red transition">Encoche Bleue ✓</a>
+        <a href="#marketplace-preview" class="text-brand-dark font-bold hover:text-brand-red transition flex items-center gap-1">
+          <span>🛍️ Marketplace</span>
+        </a>
         <a href="#packs" class="hover:text-brand-red transition">Les 5 Packs</a>
       </nav>
 
@@ -893,6 +299,13 @@
           <div class="flex items-baseline gap-4">
             <span class="text-xs font-mono text-blue-400">02</span>
             <span class="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-blue-400 transition">✓ Obtention Encoche Bleue</span>
+          </div>
+          <span class="text-slate-400 group-hover:translate-x-2 transition">→</span>
+        </a>
+        <a href="#marketplace-preview" onclick="toggleDrawer(false)" class="py-3.5 flex items-center justify-between group">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-amber-400">03</span>
+            <span class="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-amber-400 transition">🛍️ Marketplace & Objets Personnalisés</span>
           </div>
           <span class="text-slate-400 group-hover:translate-x-2 transition">→</span>
         </a>
@@ -1919,6 +1332,82 @@
     </section>
 
     <!-- =====================================================================
+         SECTION APERÇU CAPTIVANT : MARKETPLACE & SUPPORTS PERSONNALISÉS
+    ====================================================================== -->
+    <section id="marketplace-preview" class="reveal-on-scroll py-16 sm:py-24 bg-brand-dark text-white border-t border-white/10 px-4 sm:px-6 relative overflow-hidden">
+      <!-- Halo lumineux décoratif -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-red/20 blur-[110px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-5xl mx-auto relative z-10">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-red">🛍️ BOUTIQUE & IMPRIMERIE PRO</span>
+          <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-display font-bold text-xs uppercase tracking-wider">
+            NOUVEAU • PERSONNALISATION 360°
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center mt-4">
+          <div class="lg:col-span-7 space-y-5">
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.1]">
+              Tout l'arsenal physique <span class="text-slate-400">à l'image de votre marque.</span>
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+              Kakémonos grand format, flyers, cartes de visite luxe, t-shirts, casquettes, gourdes isothermes, stylos métal, montres d'affaires et sacoches : habillez vos équipes et marquez durablement vos clients.
+            </p>
+
+            <!-- Mini grille aperçu 4 catégories -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center hover:border-brand-red transition">
+                <span class="text-2xl block mb-1">🚩</span>
+                <p class="font-display font-bold text-xs text-white">Kakémonos & PLV</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center hover:border-brand-red transition">
+                <span class="text-2xl block mb-1">💳</span>
+                <p class="font-display font-bold text-xs text-white">Flyers & Cartes</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center hover:border-brand-red transition">
+                <span class="text-2xl block mb-1">👕</span>
+                <p class="font-display font-bold text-xs text-white">Textiles & Chapeaux</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center hover:border-brand-red transition">
+                <span class="text-2xl block mb-1">⌚</span>
+                <p class="font-display font-bold text-xs text-white">Gourdes, Montres & Sacs</p>
+              </div>
+            </div>
+
+            <!-- BOUTON D'APPEL À L'ACTION ANIMÉ -->
+            <div class="pt-3 flex flex-wrap items-center gap-4">
+              <a href="marketplace.html" class="pa-cta-pulse btn-pill-red inline-flex items-center gap-4 pl-7 pr-2.5 py-3.5 rounded-full font-display font-extrabold text-sm sm:text-base shadow-2xl shadow-red-900/40">
+                <span>Explorer la Marketplace & Nos Réalisations</span>
+                <span class="arrow-circle w-9 h-9 rounded-full bg-white text-brand-red flex items-center justify-center font-bold text-lg">→</span>
+              </a>
+              <a href="marketplace.html#portfolio" class="text-xs sm:text-sm font-bold text-slate-300 hover:text-white underline underline-offset-4 transition">
+                Voir le Blog Portfolio →
+              </a>
+            </div>
+          </div>
+
+          <!-- Visuel vitrine droite -->
+          <div class="lg:col-span-5">
+            <a href="marketplace.html" class="block group relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-brand-darker aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=85" alt="Marketplace Supports Personnalisés Premium Agency" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+              <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-red text-white font-display font-bold text-[11px] shadow-lg">
+                3 Packs + Simulateur
+              </div>
+              <div class="absolute bottom-5 left-5 right-5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300">IMPRESSION & GOODIES SUR-MESURE</p>
+                <p class="font-display font-extrabold text-lg text-white mt-0.5 leading-snug">
+                  Conception graphique incluse & livraison express à Lomé
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
          SECTION TÉMOIGNAGES CLIENTS & RÉSULTATS CHIFFRÉS
     ====================================================================== -->
     <section id="avis-clients" class="reveal-on-scroll py-16 sm:py-24 bg-white border-t border-slate-200 px-4 sm:px-6">
@@ -2359,660 +1848,12 @@
     </div>
     <button type="button" id="paToastClose" aria-label="Fermer" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:0.85rem;">✕</button>
   </div>
-
-  <!-- =====================================================================
-       SCRIPT UNIFIÉ DE TOUTES LES FONCTIONNALITÉS
-  ====================================================================== -->
-  <script>
-    // Modale Annonceur 4K
-    function openAdModal() {
-      const m = document.getElementById('ad-spot-modal');
-      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
-    }
-    function closeAdModal() {
-      const m = document.getElementById('ad-spot-modal');
-      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-    }
-    function sendAdRequestWhatsApp() {
-      const company = (document.getElementById('ad-company-input').value || '').trim() || 'Mon Entreprise';
-      const formula = document.getElementById('ad-formula-select').value;
-      const msg = `Bonjour Premium Agency, je souhaite diffuser une publicité sur votre écran d'accueil 4K.%0A• Entreprise : ${encodeURIComponent(company)}%0A• Formule : ${encodeURIComponent(formula)}`;
-      window.open(`https://wa.me/22873223939?text=${msg}`, '_blank');
-      closeAdModal();
-    }
-
-    // Modale Réservation Live Direct
-    function openLiveBookingModal() {
-      const m = document.getElementById('live-booking-modal');
-      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
-    }
-    function closeLiveBookingModal() {
-      const m = document.getElementById('live-booking-modal');
-      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-    }
-    function sendLiveBookingWhatsApp() {
-      const company = (document.getElementById('lb-company').value || '').trim() || 'Mon Entreprise';
-      const formula = document.getElementById('lb-formula').value;
-      const datePref = (document.getElementById('lb-date').value || '').trim() || 'À définir ensemble';
-      const msg = `Bonjour Premium Agency, je souhaite réserver ma place pour passer en LIVE sur votre site.%0A• Entreprise : ${encodeURIComponent(company)}%0A• Formule : ${encodeURIComponent(formula)}%0A• Créneau souhaité : ${encodeURIComponent(datePref)}`;
-      window.open(`https://wa.me/22873223939?text=${msg}`, '_blank');
-      closeLiveBookingModal();
-    }
-
-    // Régie Live Téléphone
-    function toggleRegiePanel() {
-      const p = document.getElementById('paRegiePanel');
-      if (p) p.classList.toggle('hidden');
-    }
-    function applyPhoneLiveStream() {
-      const url = (document.getElementById('paStreamUrlInput').value || '').trim();
-      const host = (document.getElementById('paStreamHostInput').value || '').trim();
-      const container = document.getElementById('paLiveEmbedContainer');
-      const hostLabel = document.getElementById('paLiveHostLabel');
-      if (host && hostLabel) hostLabel.textContent = host;
-      if (!url || !container) return;
-
-      let embedUrl = url;
-      // Conversion automatique d'un lien YouTube Live / Watch en embed
-      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      if (ytMatch && ytMatch[1]) {
-        embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
-      }
-      container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen; camera; microphone" allowfullscreen></iframe>`;
-      toggleRegiePanel();
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. BANDEAU LIVE DYNAMIQUE
-      const liveBanner = document.getElementById('paLiveBanner');
-      if (liveBanner) {
-        liveBanner.innerHTML = `
-          <span class="pa-live-pill">🔴 LIVE INTERACTIF</span>
-          <span>Regardez nos directs gratuitement sur le site ou réservez votre passage plateau !</span>
-          <a href="#live-tv" style="text-decoration:underline;font-weight:700;color:#fff;">Accéder au Live →</a>
-        `;
-      }
-
-      // 2. INTERACTIONS TYPE TIKTOK LIVE (CŒURS, LIKES, CHAT EN DIRECT)
-      const likeBtn = document.getElementById('paLikeLiveBtn');
-      const likesCountEl = document.getElementById('paLiveLikesCount');
-      const heartsZone = document.getElementById('paHeartsZone');
-      const chatForm = document.getElementById('paLiveChatForm');
-      const chatFeed = document.getElementById('paLiveChatFeed');
-      const shareBtn = document.getElementById('paShareLiveBtn');
-
-      let likesCount = 8420;
-      const heartEmojis = ['❤️', '🔥', '👏', '💎', '🚀'];
-
-      function spawnHeart() {
-        if (!heartsZone) return;
-        const h = document.createElement('span');
-        h.className = 'pa-floating-heart';
-        h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-        h.style.left = Math.floor(Math.random() * 42) + 'px';
-        heartsZone.appendChild(h);
-        setTimeout(() => h.remove(), 2400);
-      }
-
-      if (likeBtn && likesCountEl) {
-        likeBtn.addEventListener('click', () => {
-          likesCount++;
-          likesCountEl.textContent = likesCount.toLocaleString('fr-FR');
-          spawnHeart();
-          setTimeout(spawnHeart, 140);
-        });
-        setInterval(spawnHeart, 2200);
-      }
-
-      if (chatForm && chatFeed) {
-        chatForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const nameInput = document.getElementById('paLiveChatName');
-          const msgInput = document.getElementById('paLiveChatInput');
-          const author = (nameInput.value || '').trim() || 'Visiteur';
-          const text = (msgInput.value || '').trim();
-          if (!text) return;
-
-          const item = document.createElement('div');
-          item.className = 'pa-tl-msg';
-          item.innerHTML = `<strong class="text-red-400">${author.replace(/</g, '&lt;')} :</strong> ${text.replace(/</g, '&lt;')}`;
-          chatFeed.appendChild(item);
-          chatFeed.scrollTop = chatFeed.scrollHeight;
-          msgInput.value = '';
-          spawnHeart();
-        });
-      }
-
-      if (shareBtn) {
-        shareBtn.addEventListener('click', () => {
-          const shareUrl = window.location.origin + window.location.pathname + '#live-tv';
-          if (navigator.share) {
-            navigator.share({ title: 'Live Direct — Premium Agency', url: shareUrl }).catch(() => {});
-          } else {
-            navigator.clipboard?.writeText(shareUrl);
-            alert('Lien du Live copié ! Partagez-le sur WhatsApp ou Facebook.');
-          }
-        });
-      }
-
-      // 3. CARROUSEL DIFFUSION 4K
-      const hero = document.getElementById('broadcastCarousel');
-      if (hero) {
-        const slides = Array.from(hero.querySelectorAll('.bh-slide'));
-        const chaptersContainer = document.getElementById('bhChapters');
-        const prevBtn = document.getElementById('bhPrev');
-        const nextBtn = document.getElementById('bhNext');
-        const playPauseBtn = document.getElementById('bhPlayPauseBtn');
-        const muteBtn = document.getElementById('bhMuteBtn');
-        const counterEl = document.getElementById('bhCounter');
-
-        let current = 0, isPaused = false, isMuted = true, startTime = 0, elapsedBeforePause = 0, rafId = null;
-        const pad = (n) => String(n).padStart(2, '0');
-
-        const chapters = slides.map((slide, idx) => {
-          const label = slide.dataset.label || `${pad(idx + 1)} • DIFFUSION`;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'bh-chapter' + (idx === 0 ? ' active' : '');
-          btn.innerHTML = `<span class="bh-chapter-label">${label}</span><div class="bh-bar-bg"><div class="bh-bar-fill"></div></div>`;
-          btn.addEventListener('click', () => switchSlide(idx));
-          chaptersContainer.appendChild(btn);
-          return { btn, fill: btn.querySelector('.bh-bar-fill') };
-        });
-
-        function updateCounter() { if (counterEl) counterEl.textContent = `${pad(current + 1)} / ${pad(slides.length)}`; }
-        function syncVideos() {
-          slides.forEach((slide, idx) => {
-            const video = slide.querySelector('video');
-            if (!video) return;
-            video.muted = isMuted;
-            if (idx === current && !isPaused) video.play().catch(() => {});
-            else video.pause();
-          });
-        }
-        function animateBar(timestamp) {
-          if (isPaused) return;
-          if (!startTime) startTime = timestamp - elapsedBeforePause;
-          const duration = parseInt(slides[current].dataset.duration || 7000, 10);
-          const elapsed = timestamp - startTime;
-          chapters[current].fill.style.width = Math.min((elapsed / duration) * 100, 100) + '%';
-          if (elapsed >= duration) switchSlide((current + 1) % slides.length);
-          else rafId = requestAnimationFrame(animateBar);
-        }
-        function switchSlide(nextIndex) {
-          cancelAnimationFrame(rafId);
-          slides[current].classList.remove('active');
-          chapters[current].btn.classList.remove('active');
-          chapters[current].fill.style.width = '0%';
-          current = (nextIndex + slides.length) % slides.length;
-          slides[current].classList.add('active');
-          chapters[current].btn.classList.add('active');
-          const activeVideo = slides[current].querySelector('video');
-          if (activeVideo) activeVideo.currentTime = 0;
-          elapsedBeforePause = 0; startTime = 0;
-          updateCounter(); syncVideos();
-          if (!isPaused) rafId = requestAnimationFrame(animateBar);
-        }
-
-        prevBtn.addEventListener('click', () => switchSlide(current - 1));
-        nextBtn.addEventListener('click', () => switchSlide(current + 1));
-        playPauseBtn.addEventListener('click', () => {
-          isPaused = !isPaused;
-          playPauseBtn.textContent = isPaused ? '▶' : '❚❚';
-          if (isPaused) { cancelAnimationFrame(rafId); elapsedBeforePause = performance.now() - startTime; }
-          else { startTime = 0; rafId = requestAnimationFrame(animateBar); }
-          syncVideos();
-        });
-        muteBtn.addEventListener('click', () => {
-          isMuted = !isMuted;
-          muteBtn.textContent = isMuted ? '🔇' : '🔊';
-          syncVideos();
-        });
-
-        updateCounter(); syncVideos();
-        rafId = requestAnimationFrame(animateBar);
-      }
-
-      // 4. COMPARATEUR VISUEL AVANT / APRÈS (0% -> 100%)
-      const box = document.getElementById('paBaBox');
-      const beforeLayer = document.getElementById('paBaBefore');
-      const divider = document.getElementById('paBaDivider');
-      if (box && beforeLayer && divider) {
-        let dragging = false;
-        function setSliderPos(clientX) {
-          const rect = box.getBoundingClientRect();
-          let pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-          beforeLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-          divider.style.left = pct + '%';
-        }
-        box.addEventListener('pointerdown', (e) => { dragging = true; box.setPointerCapture(e.pointerId); setSliderPos(e.clientX); });
-        box.addEventListener('pointermove', (e) => { if (dragging) setSliderPos(e.clientX); });
-        box.addEventListener('pointerup', (e) => { dragging = false; if (box.hasPointerCapture(e.pointerId)) box.releasePointerCapture(e.pointerId); });
-      }
-
-             // 5. LECTEUR AUDIO PODCAST MULTI-ÉPISODES (HUB)
-      const audio = document.getElementById('paPodcastAudio');
-      if (audio) {
-        // ==========================================
-        // DONNÉES DES PODCASTS
-        // ==========================================
-        const PODCASTS_DATA = [
-          {
-            id: 1,
-            title: "Comment doubler ses ventes locales grâce au digital à Lomé",
-            desc: "Avec l'équipe Premium Agency · Épisode 01",
-            audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-            coverUrl: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
-            lyrics: "Bienvenue dans le studio de Premium Agency...\n\nPour doubler ses ventes locales, il faut comprendre une chose : vos clients sont sur leur téléphone.\n\nLe digital, ce n'est pas juste un site web. C'est un écosystème. C'est le site, c'est le Live, c'est l'encoche bleue.\n\n[Refrain]\nQuand vous avez un site pro, un badge vérifié sur WhatsApp, et que vous passez en direct... vous devenez une autorité.",
-            duration: "03:45"
-          },
-          {
-            id: 2,
-            title: "L'importance de l'Encoche Bleue pour une PME",
-            desc: "Avec l'équipe Premium Agency · Épisode 02",
-            audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-            coverUrl: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
-            lyrics: "Pourquoi le badge bleu change tout ?\n\n1. La confiance instantanée.\n2. La protection contre l'usurpation.\n3. L'augmentation de la portée organique.\n\nDans cet épisode, nous décryptons le processus complet d'obtention.",
-            duration: "04:12"
-          },
-          {
-            id: 3,
-            title: "Réussir son premier Live commercial",
-            desc: "Avec l'équipe Premium Agency · Épisode 03",
-            audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-            coverUrl: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
-            lyrics: "Le trac avant un Live ? C'est normal.\n\nVoici les 3 étapes clés :\n- La préparation du script.\n- L'échauffement de l'audience.\n- L'offre irrésistible à la fin.\n\nRéservez votre passage plateau avec Premium Agency.",
-            duration: "05:30"
-          }
-        ];
-
-        let currentEpisodeIndex = 0;
-
-        const playBtn = document.getElementById('paPodcastPlayNew');
-        const prevBtn = document.getElementById('paPrevBtn');
-        const nextBtn = document.getElementById('paNextBtn');
-        const icon = document.getElementById('paPodcastIcon');
-        const progress = document.getElementById('paPodcastProgress');
-        const currentTimeEl = document.getElementById('paPodcastCurrentTime');
-        const durationEl = document.getElementById('paPodcastDuration');
-        const playlistContainer = document.getElementById('paPodcastPlaylist');
-        const playlistCount = document.getElementById('paPlaylistCount');
-        
-        const titleEl = document.getElementById('paPodcastTitle');
-        const descEl = document.getElementById('paPodcastDesc');
-        const coverImg = document.getElementById('paPodcastCover');
-        
-        const dlAudio = document.getElementById('paDlAudio');
-        const dlCover = document.getElementById('paDlCover');
-        const dlLyrics = document.getElementById('paDlLyrics');
-        const lyricsTitle = document.getElementById('paLyricsTitle');
-        const lyricsContent = document.getElementById('paLyricsContent');
-
-        const formatTime = (time) => {
-          if (isNaN(time)) return '00:00';
-          const m = Math.floor(time / 60);
-          const s = Math.floor(time % 60);
-          return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
-        };
-
-        const loadEpisode = (index, autoPlay = false) => {
-          currentEpisodeIndex = index;
-          const ep = PODCASTS_DATA[index];
-          
-          titleEl.textContent = ep.title;
-          descEl.textContent = ep.desc;
-          coverImg.src = ep.coverUrl;
-          lyricsTitle.textContent = "📄 Paroles : " + ep.title;
-          lyricsContent.textContent = ep.lyrics;
-          
-          audio.src = ep.audioUrl;
-          durationEl.textContent = ep.duration || '00:00';
-          progress.value = 0;
-          progress.style.background = `linear-gradient(to right, #B91C1C 0%, rgba(255,255,255,0.2) 0%)`;
-          currentTimeEl.textContent = '00:00';
-
-          // On vide les anciens liens pour éviter les conflits
-          dlAudio.removeAttribute('href');
-          dlCover.removeAttribute('href');
-          dlLyrics.removeAttribute('href');
-
-          document.querySelectorAll('.pa-playlist-item').forEach((item, i) => {
-            if (i === index) {
-              item.classList.add('bg-white/10', 'border-brand-red');
-              item.classList.remove('border-transparent');
-            } else {
-              item.classList.remove('bg-white/10', 'border-brand-red');
-              item.classList.add('border-transparent');
-            }
-          });
-
-          if (autoPlay) audio.play();
-        };
-
-        const renderPlaylist = () => {
-          playlistCount.textContent = PODCASTS_DATA.length;
-          playlistContainer.innerHTML = PODCASTS_DATA.map((ep, i) => `
-            <button class="pa-playlist-item w-full text-left flex items-center gap-3 p-2.5 rounded-xl border border-transparent hover:bg-white/5 transition group" onclick="window.playEpisode(${i})">
-              <div class="relative w-12 h-12 rounded-lg overflow-hidden shrink-0">
-                <img src="${ep.coverUrl}" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition flex items-center justify-center">
-                  <span class="text-white text-xs opacity-0 group-hover:opacity-100 transition">▶</span>
-                </div>
-              </div>
-              <div class="flex-1 min-w-0">
-                <p class="text-sm font-bold text-white truncate">${ep.title}</p>
-                <p class="text-[11px] text-slate-400 truncate mt-0.5">${ep.desc}</p>
-              </div>
-              <div class="text-[11px] font-mono text-slate-500 shrink-0">${ep.duration}</div>
-            </button>
-          `).join('');
-        };
-         
-                // Fonction robuste pour télécharger n'importe quel fichier (contourne le CORS)
-        const downloadMedia = async (url, filename) => {
-          if (!url) return;
-          try {
-            const response = await fetch(url, { mode: 'cors' });
-            const blob = await response.blob();
-            
-            // Détecter l'extension
-            let ext = 'jpg';
-            if (blob.type.includes('video')) ext = 'mp4';
-            else if (blob.type.includes('audio')) ext = 'mp3';
-            else if (blob.type.includes('png')) ext = 'png';
-            else if (blob.type.includes('webp')) ext = 'webp';
-
-            const blobUrl = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = blobUrl;
-            a.download = `${filename}.${ext}`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(blobUrl);
-          } catch (error) {
-            // Si le site bloque le téléchargement, on ouvre dans un nouvel onglet
-            console.warn("CORS bloqué, ouverture dans un nouvel onglet", error);
-            window.open(url, '_blank');
-          }
-        };
-
-        // Événements de clic sur les boutons de téléchargement
-        dlAudio.addEventListener('click', () => {
-          const ep = PODCASTS_DATA[currentEpisodeIndex];
-          downloadMedia(ep.audioUrl, `Podcast - ${ep.title}`);
-        });
-
-        dlCover.addEventListener('click', () => {
-          const ep = PODCASTS_DATA[currentEpisodeIndex];
-          downloadMedia(ep.coverUrl, `Media - ${ep.title}`);
-        });
-
-        window.playEpisode = (index) => loadEpisode(index, true);
-
-        playBtn.addEventListener('click', () => {
-          if (audio.paused) audio.play();
-          else audio.pause();
-        });
-
-        prevBtn.addEventListener('click', () => {
-          let newIndex = currentEpisodeIndex - 1;
-          if (newIndex < 0) newIndex = PODCASTS_DATA.length - 1;
-          loadEpisode(newIndex, true);
-        });
-
-        nextBtn.addEventListener('click', () => {
-          let newIndex = currentEpisodeIndex + 1;
-          if (newIndex >= PODCASTS_DATA.length) newIndex = 0;
-          loadEpisode(newIndex, true);
-        });
-
-        audio.addEventListener('play', () => icon.textContent = '⏸');
-        audio.addEventListener('pause', () => icon.textContent = '▶');
-        audio.addEventListener('ended', () => {
-          let newIndex = currentEpisodeIndex + 1;
-          if (newIndex >= PODCASTS_DATA.length) newIndex = 0;
-          loadEpisode(newIndex, true);
-        });
-
-        audio.addEventListener('timeupdate', () => {
-          if (audio.duration) {
-            const percent = (audio.currentTime / audio.duration) * 100;
-            progress.value = percent;
-            progress.style.background = `linear-gradient(to right, #B91C1C ${percent}%, rgba(255,255,255,0.2) ${percent}%)`;
-            currentTimeEl.textContent = formatTime(audio.currentTime);
-          }
-        });
-
-        audio.addEventListener('loadedmetadata', () => {
-          durationEl.textContent = formatTime(audio.duration);
-        });
-
-        progress.addEventListener('input', () => {
-          const seekTime = (progress.value / 100) * audio.duration;
-          audio.currentTime = seekTime;
-        });
-
-        document.getElementById('paBtnLyrics').addEventListener('click', () => {
-          document.getElementById('paLyricsModal').classList.remove('hidden');
-        });
-
-                // Téléchargement des paroles (fichier texte généré)
-        dlLyrics.addEventListener('click', (e) => {
-          e.preventDefault();
-          const ep = PODCASTS_DATA[currentEpisodeIndex];
-          const lyricsBlob = new Blob([ep.lyrics], { type: 'text/plain;charset=utf-8' });
-          const lyricsUrl = URL.createObjectURL(lyricsBlob);
-          const a = document.createElement('a');
-          a.href = lyricsUrl;
-          a.download = `Paroles - ${ep.title}.txt`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(lyricsUrl);
-        });
-
-        // Initialisation
-        renderPlaylist();
-        loadEpisode(0, false);
-
-        // Fonction globale pour Firebase
-        window.updatePodcastHub = (newData) => {
-          if (Array.isArray(newData) && newData.length > 0) {
-            PODCASTS_DATA.length = 0;
-            newData.forEach(ep => PODCASTS_DATA.push(ep));
-            renderPlaylist();
-            loadEpisode(0, false);
-          }
-        };
-      }
-
-      // 6. SIMULATEUR DE PACK
-      const goalEl = document.getElementById('sim-goal');
-      const studioEl = document.getElementById('sim-studio');
-      const budgetEl = document.getElementById('sim-budget');
-      const outputEl = document.getElementById('sim-output');
-      if (goalEl && outputEl) {
-        function updateRecommendation() {
-          const goal = goalEl.value, studio = studioEl.value, budget = budgetEl.value;
-          let packName = 'Pack Gold (128 900 F CFA - 3 mois)';
-          let title = 'Pack Gold — 128 900 F CFA (3 mois)';
-          let reason = 'Idéal pour générer des prospects : Site Pro Niveau 3, SEO/SEA offerts, 4 vidéos + 1 podcast/mois, dossier Encoche Bleue et 30 000 partages.';
-
-          if (goal === 'domination' || budget === 'high') {
-            packName = 'Pack Diamant (240 900 F CFA - 6 mois)';
-            title = 'Pack Diamant — 240 900 F CFA (6 mois)';
-            reason = 'Notre formule Prestige 360° : Site Premium Niveau 5, Certification Multi-réseaux Encoche Bleue, 4 lives/mois, 12 vidéos, 3 podcasts et 5 licences Office à vie.';
-          } else if (goal === 'ecommerce') {
-            packName = 'Pack Platine (183 900 F CFA - 4 mois)';
-            title = 'Pack Platine — 183 900 F CFA (4 mois)';
-            reason = 'Inclut votre boutique E-Commerce Niveau 4, 1 Certification Encoche Bleue offerte, 8 vidéos promo, 40 000 partages/mois et vos supports imprimés.';
-          } else if (budget === 'low' && studio === 'no') {
-            packName = 'Pack Bronze (59 900 F CFA - 1 mois)';
-            title = 'Pack Bronze — 59 900 F CFA (1 mois)';
-            reason = 'Parfait pour démarrer proprement : Site vitrine essentiel, fiche Google Maps, gestion réseaux sociaux et 10 000 partages.';
-          } else if (budget === 'low' && studio === 'yes') {
-            packName = 'Pack Argent (89 900 F CFA - 2 mois)';
-            title = 'Pack Argent — 89 900 F CFA (2 mois)';
-            reason = 'Inclut votre Logo gratuit, Site vitrine personnalisé Niveau 2 et 2 Lives boostés (1 000 spectateurs).';
-          }
-
-          outputEl.innerHTML = `
-            <div>
-              <span class="text-[11px] uppercase tracking-wider text-red-300 font-bold">✨ Recommandation Premium Agency</span>
-              <p class="font-display text-lg font-extrabold text-white mt-0.5">${title}</p>
-              <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">${reason}</p>
-            </div>
-            <button type="button" onclick="selectPack('${packName}')" class="btn-pill-red inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm shrink-0 cursor-pointer">
-              <span>Sélectionner ce pack</span>
-              <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
-            </button>
-          `;
-        }
-        goalEl.addEventListener('change', updateRecommendation);
-        studioEl.addEventListener('change', updateRecommendation);
-        budgetEl.addEventListener('change', updateRecommendation);
-        updateRecommendation();
-      }
-
-      // 7. COMPARATEUR MOBILE PAR ONGLETS
-      const tabsEl = document.getElementById('paMpTabs');
-      const cardEl = document.getElementById('paMpCard');
-      if (tabsEl && cardEl) {
-        const mobilePacksData = [
-          { name: 'Bronze', price: '59 900 F CFA', duration: '1 mois', badge: 'Démarrage rapide', value: 'Pack Bronze (59 900 F CFA - 1 mois)', items: ['Site vitrine essentiel Niveau 1 (1 an)', 'Fiche Google Maps officielle', 'Gestion réseaux sociaux + Audit gratuit', '10 000 partages mensuels via nos relais', 'Encoche Bleue en option'] },
-          { name: 'Argent', price: '89 900 F CFA', duration: '2 mois', badge: 'Visibilité locale', value: 'Pack Argent (89 900 F CFA - 2 mois)', items: ['Tout le Pack Bronze inclus', 'Site vitrine personnalisé Niveau 2', 'Logo gratuit + Charte Graphique Niv. 1', '2 Lives boostés (1 000 spectateurs)', '10 000 partages / mois'] },
-          { name: 'Gold ★', price: '128 900 F CFA', duration: '3 mois', badge: 'Le plus choisi', value: 'Pack Gold (128 900 F CFA - 3 mois)', items: ['Site Pro Niveau 3 + SEO & SEA gratuits', '4 vidéos promo + 1 podcast / mois', '2 Lives boostés + 30 000 partages / mois', 'Accompagnement dossier Encoche Bleue ✓', '20 statuts WhatsApp / semaine'] },
-          { name: 'Platine', price: '183 900 F CFA', duration: '4 mois', badge: 'E-Commerce & Badge ✓', value: 'Pack Platine (183 900 F CFA - 4 mois)', items: ['Site E-Commerce Niveau 4 qui vend', 'Certification Encoche Bleue (1 réseau) ✓', '8 vidéos promo + 2 podcasts + 3 lives', '40 000 partages / mois + Print complet', 'Formation équipe + 3 Pack Office à vie'] },
-          { name: 'Diamant', price: '240 900 F CFA', duration: '6 mois', badge: 'Prestige 360°', value: 'Pack Diamant (240 900 F CFA - 6 mois)', items: ['Site Premium Niveau 5 + SEO prioritaire', 'Certification Multi-réseaux Encoche Bleue ✓', '4 lives/mois (+2 000 spectateurs) + 12 vidéos', '200 cartes + 200 flyers + 2 kakémonos', 'Formation équipe + 5 Pack Office à vie'] }
-        ];
-
-        function renderMobilePack(idx) {
-          const p = mobilePacksData[idx];
-          Array.from(tabsEl.children).forEach((btn, i) => btn.classList.toggle('active', i === idx));
-          cardEl.innerHTML = `
-            <div class="flex items-center justify-between">
-              <span class="badge-red">${p.badge}</span>
-              <span class="text-xs text-slate-300 font-semibold">Durée : ${p.duration}</span>
-            </div>
-            <h4 class="font-display text-2xl font-extrabold text-white mt-3">Pack ${p.name.replace(' ★', '')}</h4>
-            <p class="font-display text-3xl font-extrabold text-red-400 mt-1">${p.price}</p>
-            <ul class="mt-4 space-y-2 text-sm text-slate-200">
-              ${p.items.map(it => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${it}</span></li>`).join('')}
-            </ul>
-            <button type="button" onclick="selectPack('${p.value}')" class="btn-pill-red w-full mt-5 flex items-center justify-between pl-6 pr-2.5 py-3 rounded-full font-display font-bold text-sm cursor-pointer">
-              <span>Choisir ce pack</span>
-              <span class="arrow-circle w-8 h-8 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
-            </button>
-          `;
-        }
-
-        mobilePacksData.forEach((p, idx) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'pa-mp-tab' + (idx === 2 ? ' active' : '');
-          b.textContent = p.name;
-          b.addEventListener('click', () => renderMobilePack(idx));
-          tabsEl.appendChild(b);
-        });
-        renderMobilePack(2);
-      }
-
-      // 8. CALCULATEUR ROI & GÉNÉRATEUR DE DEVIS
-      const avgRange = document.getElementById('roiAvgRange');
-      const clientsRange = document.getElementById('roiClientsRange');
-      if (avgRange && clientsRange) {
-        const avgVal = document.getElementById('roiAvgVal');
-        const clientsVal = document.getElementById('roiClientsVal');
-        const totalRev = document.getElementById('roiTotalRevenue');
-        const quarterRev = document.getElementById('roiQuarterRevenue');
-        function calcRoi() {
-          const avg = parseInt(avgRange.value, 10);
-          const cls = parseInt(clientsRange.value, 10);
-          const monthly = avg * cls;
-          avgVal.textContent = avg.toLocaleString('fr-FR') + ' F CFA';
-          clientsVal.textContent = cls + ' clients';
-          totalRev.textContent = monthly.toLocaleString('fr-FR') + ' F CFA / mois';
-          quarterRev.innerHTML = `Soit <strong>${(monthly * 3).toLocaleString('fr-FR')} F CFA</strong> sur la durée d'un Pack Gold (3 mois).`;
-        }
-        avgRange.addEventListener('input', calcRoi);
-        clientsRange.addEventListener('input', calcRoi);
-      }
-
-      const qPack = document.getElementById('quotePackSelect');
-      const qQty = document.getElementById('quoteOfficeQty');
-      if (qPack && qQty) {
-        const qTotal = document.getElementById('quoteTotalDisplay');
-        const qCopy = document.getElementById('quoteCopyBtn');
-        const qWa = document.getElementById('quoteWaBtn');
-        function getQuoteSummary() {
-          const opt = qPack.options[qPack.selectedIndex];
-          const base = parseInt(opt.value, 10);
-          const label = opt.dataset.label;
-          const qty = Math.max(0, parseInt(qQty.value || '0', 10));
-          const total = base + (qty * 4999);
-          qTotal.textContent = total.toLocaleString('fr-FR') + ' F CFA';
-          return { label, qty, total };
-        }
-        qPack.addEventListener('change', getQuoteSummary);
-        qQty.addEventListener('input', getQuoteSummary);
-
-        qCopy.addEventListener('click', () => {
-          const { label, qty, total } = getQuoteSummary();
-          const txt = `DEVIS PREMIUM AGENCY\n• Formule : ${label}\n• Licences Pack Office à vie : ${qty}\n• Total : ${total.toLocaleString('fr-FR')} F CFA`;
-          navigator.clipboard?.writeText(txt);
-          qCopy.textContent = '✓ Copié !';
-          setTimeout(() => { qCopy.textContent = 'Copier'; }, 2000);
-        });
-
-        qWa.addEventListener('click', () => {
-          const { label, qty, total } = getQuoteSummary();
-          const msg = `Bonjour Premium Agency, voici le devis que j'ai généré sur votre site :%0A• Formule : ${encodeURIComponent(label)}%0A• Licences Office à vie : ${qty}%0A• Total estimé : ${encodeURIComponent(total.toLocaleString('fr-FR') + ' F CFA')}`;
-          window.open(`https://wa.me/22873223939?text=${msg}`, '_blank');
-        });
-      }
-
-      // 9. NOTIFICATIONS LIVE SOCIAL PROOF
-      const toastEl = document.getElementById('paSocialToast');
-      const toastMsg = document.getElementById('paToastMsg');
-      const toastClose = document.getElementById('paToastClose');
-      let toastDismissed = false;
-
-      if (toastClose) {
-        toastClose.addEventListener('click', () => {
-          toastDismissed = true;
-          toastEl.classList.remove('show');
-        });
-      }
-
-      const liveEvents = [
-        "Demande d'activation Encoche Bleue WhatsApp & Instagram enregistrée à Lomé.",
-        "Une entreprise vient de réserver sa place pour passer en Live sur le site.",
-        "Un commerce à Tokoin vient de souscrire au Pack Gold (3 mois).",
-        "Nouvelle demande d'Audit Gratuit enregistrée à Totsi.",
-        "Activation de 3 licences Pack Office à vie confirmée à Lomé."
-      ];
-      let eventIdx = 0;
-
-      function triggerToast() {
-        if (toastDismissed || !toastEl) return;
-        toastMsg.textContent = liveEvents[eventIdx % liveEvents.length];
-        eventIdx++;
-        toastEl.classList.add('show');
-        setTimeout(() => toastEl.classList.remove('show'), 5500);
-      }
-
-      setTimeout(triggerToast, 7000);
-      setInterval(triggerToast, 26000);
-    });
-  </script>
-
   <!-- Script Principal Externe -->
   <script src="main.js"></script>
   <!-- =====================================================================
        SYNCHRONISATION TEMPS RÉEL FIREBASE (ADMIN -> SITE + CHAT PARTAGÉ)
   ====================================================================== -->
-  <script type="module">
+   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getFirestore, doc, onSnapshot, collection, addDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -3029,56 +1870,306 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    let lastAppliedLiveUrl = null;
+    let lastAppliedLiveState = null;
+    let lastAppliedCarouselSig = null;
+    let latestFirestoreSnapData = null;
+
+    function syncPodcastHubFromAdmin(fullCfg) {
+      if (!fullCfg || !Array.isArray(fullCfg.podcastEpisodes) || fullCfg.podcastEpisodes.length === 0) return;
+      const eps = fullCfg.podcastEpisodes;
+      const hubEl = document.getElementById('paPodcastHub');
+      if (!hubEl) return;
+
+      const leftCover = hubEl.querySelector('img');
+      const leftTitle = hubEl.querySelector('h3');
+      const leftSub = leftTitle ? leftTitle.nextElementSibling : null;
+      const audioEl = document.getElementById('paPodcastAudio');
+
+      // Trouve la colonne de droite qui contient "TOUS LES ÉPISODES"
+      const rightPane = Array.from(hubEl.querySelectorAll('div')).find(
+        el => el.children.length >= 2 && el.firstElementChild && el.firstElementChild.textContent.includes('TOUS LES ÉPISODES')
+      );
+      if (!rightPane) return;
+
+      const badgeCount = rightPane.firstElementChild.querySelector('span');
+      if (badgeCount) badgeCount.textContent = eps.length;
+
+      const listContainer = rightPane.lastElementChild;
+      if (!listContainer) return;
+
+      const selectAdminEp = (idx) => {
+        const ep = eps[idx] || eps[0];
+        if (!ep) return;
+        if (leftCover && ep.coverUrl) leftCover.src = ep.coverUrl;
+        if (leftTitle) leftTitle.textContent = ep.title || '';
+        if (leftSub) leftSub.textContent = ep.guest || '';
+        if (audioEl && ep.audioUrl && !audioEl.src.endsWith(ep.audioUrl)) {
+          audioEl.src = ep.audioUrl;
+          audioEl.load();
+        }
+        listContainer.querySelectorAll('[data-pod-admin]').forEach((row, ri) => {
+          row.style.borderColor = ri === idx ? '#B91C1C' : 'rgba(255,255,255,0.12)';
+          row.style.backgroundColor = ri === idx ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.03)';
+        });
+      };
+
+      listContainer.innerHTML = eps.map((ep, idx) => `
+        <button type="button" data-pod-admin="${idx}" class="w-full text-left p-3 rounded-xl border transition flex items-center gap-3 cursor-pointer" style="border-color:${idx === 0 ? '#B91C1C' : 'rgba(255,255,255,0.12)'}; background-color:${idx === 0 ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.03)'};">
+          <img src="${ep.coverUrl || 'assets/images/affiche-2.jpg'}" alt="" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-black" />
+          <div class="min-w-0 flex-1">
+            <p class="font-display font-bold text-xs text-white truncate">${ep.title || ''}</p>
+            <p class="text-[11px] text-slate-400 truncate">${ep.guest || ''}</p>
+          </div>
+          <span class="text-[11px] text-slate-400 font-mono shrink-0">${ep.duration || ''}</span>
+        </button>
+      `).join('');
+
+      listContainer.querySelectorAll('[data-pod-admin]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopImmediatePropagation();
+          selectAdminEp(Number(btn.dataset.podAdmin));
+          if (audioEl) audioEl.play().catch(() => {});
+        });
+      });
+
+      selectAdminEp(0);
+    }
 
     // 1. ÉCOUTE EN TEMPS RÉEL DES MODIFICATIONS DE L'ESPACE ADMIN
     onSnapshot(doc(db, "site", "config"), (snap) => {
       if (!snap.exists()) return;
       const d = snap.data();
+      latestFirestoreSnapData = d;
 
- // Mise à jour en direct des 3 affiches du Hero Éditorial (poster-img-0, 1, 2)
-const fullCfg = d.fullConfigJson ? JSON.parse(d.fullConfigJson) : null;
-const posters = fullCfg?.heroEditorial?.posters || d.postersList || [];
+      // Mise à jour en direct des 3 affiches du Hero Éditorial (poster-img-0, 1, 2)
+      const fullCfg = d.fullConfigJson ? JSON.parse(d.fullConfigJson) : null;
+      const posters = fullCfg?.heroEditorial?.posters || d.postersList || [];
 
-posters.forEach((p, idx) => {
-  const imgEl = document.getElementById(`poster-img-${idx}`);
-  const src = p.url || p.image || '';
-  const alt = p.alt || p.title || `Affiche ${idx + 1}`;
-  if (imgEl && src) {
-    imgEl.src = src;
-    imgEl.alt = alt;
-  }
-});
-
- // Synchronise aussi le tableau utilisé par la modale d'agrandissement
-if (posters.length > 0) {
-  window.POSTERS_DATA = posters.map((p, idx) => ({
-    src: p.url || p.image || '',
-    fallback: (window.POSTERS_DATA && window.POSTERS_DATA[idx]?.fallback) || 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=85',
-    tag: p.tag || `VISUEL OFFICIEL 0${idx + 1}`,
-    title: p.alt || p.title || `Affiche Officielle 0${idx + 1}`,
-    desc: p.desc || 'Campagne officielle Premium Agency — Rue 304 TOT, Lomé.'
-  }));
-  if (typeof window.hydratePosterThumbnails === 'function') {
-    window.hydratePosterThumbnails();
-  }
-}
-      // Mise à jour du Live Direct pour TOUS les visiteurs
-      if (d.liveUrl && d.liveUrl !== lastAppliedLiveUrl) {
-        lastAppliedLiveUrl = d.liveUrl;
-        let embedUrl = d.liveUrl;
-        const ytMatch = d.liveUrl.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-        if (ytMatch && ytMatch[1]) {
-          embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+      posters.forEach((p, idx) => {
+        const imgEl = document.getElementById(`poster-img-${idx}`);
+        const src = p.url || p.image || '';
+        const alt = p.alt || p.title || `Affiche ${idx + 1}`;
+        if (imgEl && src) {
+          imgEl.src = src;
+          imgEl.alt = alt;
         }
+      });
+
+      // Synchronise aussi le tableau utilisé par la modale d'agrandissement
+      if (posters.length > 0) {
+        window.POSTERS_DATA = posters.map((p, idx) => ({
+          src: p.url || p.image || '',
+          fallback: (window.POSTERS_DATA && window.POSTERS_DATA[idx]?.fallback) || 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=85',
+          tag: p.tag || `VISUEL OFFICIEL 0${idx + 1}`,
+          title: p.alt || p.title || `Affiche Officielle 0${idx + 1}`,
+          desc: p.desc || 'Campagne officielle Premium Agency — Rue 304 TOT, Lomé.'
+        }));
+        if (typeof window.hydratePosterThumbnails === 'function') {
+          window.hydratePosterThumbnails();
+        }
+      }
+
+      // Mise à jour du Live Direct (Gère "En Direct" ET "Hors ligne" + MP4 / YouTube)
+      const liveSection = document.getElementById('live-tv');
+      if (liveSection) {
+        liveSection.querySelectorAll('span').forEach(sp => {
+          const txt = sp.textContent.trim().toUpperCase();
+          if (txt === 'EN DIRECT' || txt === 'HORS LIGNE') {
+            sp.textContent = d.liveActive ? 'EN DIRECT' : 'HORS LIGNE';
+            sp.style.backgroundColor = d.liveActive ? '#B91C1C' : '#334155';
+          }
+        });
+      }
+
+      const currentLiveState = `${Boolean(d.liveActive)}|${d.liveUrl || ''}`;
+      if (currentLiveState !== lastAppliedLiveState) {
+        lastAppliedLiveState = currentLiveState;
         const container = document.getElementById('paLiveEmbedContainer');
         if (container) {
-          container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen; camera; microphone" allowfullscreen></iframe>`;
+          if (!d.liveActive) {
+            container.innerHTML = `
+              <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-slate-900 to-black text-white">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-slate-300 text-xs font-display font-bold uppercase tracking-wider">⚪ Plateau Hors Ligne</span>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-3">Aucune émission en direct pour le moment</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-md">${d.liveHost || 'Retrouvez nos prochains directs depuis le studio Premium Agency.'}</p>
+                <a href="#devis" class="btn-pill-red mt-5 px-5 py-2.5 rounded-full font-display font-bold text-xs">Réserver un passage en direct →</a>
+              </div>
+            `;
+          } else if (d.liveUrl) {
+            const url = d.liveUrl.trim();
+            if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+              container.innerHTML = `<video src="${url}" class="w-full h-full object-cover" autoplay muted loop controls playsinline></video>`;
+            } else {
+              let embedUrl = url;
+              const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+              if (ytMatch && ytMatch[1]) {
+                embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+              }
+              container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen; camera; microphone" allowfullscreen></iframe>`;
+            }
+          }
         }
       }
       if (d.liveHost) {
         const hostEl = document.getElementById('paLiveHostLabel');
         if (hostEl) hostEl.textContent = d.liveHost;
+      }
+
+      // Mise à jour de la Barre de Navigation & Aperçu Marketplace depuis admin.html
+      if (fullCfg?.mainNavbar && Array.isArray(fullCfg.mainNavbar)) {
+        const navDesktop = document.querySelector('header nav.hidden.lg\\:flex');
+        if (navDesktop) {
+          navDesktop.innerHTML = fullCfg.mainNavbar
+            .filter(item => item.visible !== false)
+            .map(item => `<a href="${item.href}" class="${item.highlight ? 'text-brand-red font-bold' : 'hover:text-brand-red'} transition">${item.label}</a>`)
+            .join('');
+        }
+      }
+
+      // SUPER ADMIN : Synchronisation avec index.html et main.js
+      if (fullCfg) {
+        // 1. Adresse physique & horaires : remplace partout sur la page
+        if (fullCfg.address) {
+          document.querySelectorAll('.js-address-display').forEach(el => (el.textContent = fullCfg.address));
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.includes('Rue 304 TOT')) {
+              node.nodeValue = node.nodeValue.replace(/Rue 304 TOT[^•\n<]*/g, fullCfg.address + ' ');
+            }
+          }
+        }
+        if (fullCfg.whatsapp && window.AGENCY_CONFIG) {
+          window.AGENCY_CONFIG.whatsappNumber = fullCfg.whatsapp;
+        }
+        if (fullCfg.mapsUrl) {
+          document.querySelectorAll('a[href*="maps.google"], a[href*="goo.gl/maps"], [data-maps-link]').forEach(a => (a.href = fullCfg.mapsUrl));
+        }
+
+        // 2. Carrousel Broadcast (#broadcastCarousel) + Animation automatique continue
+        if (Array.isArray(fullCfg.carouselSlides) && fullCfg.carouselSlides.length > 0) {
+          const carouselSig = JSON.stringify(fullCfg.carouselSlides);
+          const carouselEl = document.getElementById('broadcastCarousel');
+          if (carouselEl && carouselSig !== lastAppliedCarouselSig) {
+            lastAppliedCarouselSig = carouselSig;
+            if (window.paBcTimer) clearInterval(window.paBcTimer);
+
+            const slidesHtml = fullCfg.carouselSlides.map((s, idx) => `
+              <div class="pa-cms-slide absolute inset-0 transition-all duration-700 ease-out ${idx === 0 ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'}" data-slide-idx="${idx}">
+                ${s.type === 'video'
+                  ? `<video src="${s.src}" class="w-full h-full object-cover" autoplay muted loop playsinline></video>`
+                  : `<img src="${s.src}" alt="${(s.title || '').replace(/"/g, '&quot;')}" class="w-full h-full object-cover" />`}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 sm:p-10">
+                  <span class="badge-red w-fit">${s.badge || 'À LA UNE'}</span>
+                  <h3 class="font-display text-2xl sm:text-4xl font-extrabold text-white mt-2">${s.title || ''}</h3>
+                  <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-xl">${s.desc || ''}</p>
+                  ${s.btnText ? `<a href="${s.btnHref || '#devis'}" class="btn-pill-red mt-4 w-fit inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-display font-bold text-xs">${s.btnText} →</a>` : ''}
+                </div>
+              </div>
+            `).join('');
+
+            const dotsHtml = fullCfg.carouselSlides.map((_, idx) => `
+              <button type="button" data-bc-dot="${idx}" class="h-2.5 rounded-full transition-all cursor-pointer ${idx === 0 ? 'bg-brand-red w-7' : 'bg-white/50 w-2.5'}"></button>
+            `).join('');
+
+            carouselEl.innerHTML = `
+              <div class="relative w-full h-[380px] sm:h-[480px] overflow-hidden rounded-3xl bg-brand-dark">
+                ${slidesHtml}
+                <button type="button" id="paBcPrev" aria-label="Précédent" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-brand-red text-white font-bold flex items-center justify-center cursor-pointer">‹</button>
+                <button type="button" id="paBcNext" aria-label="Suivant" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-brand-red text-white font-bold flex items-center justify-center cursor-pointer">›</button>
+                <div class="absolute bottom-4 right-6 z-20 flex items-center gap-1.5">${dotsHtml}</div>
+              </div>
+            `;
+
+            window.paBcIdx = 0;
+            const totalSlides = fullCfg.carouselSlides.length;
+
+            const showBcSlide = (n) => {
+              window.paBcIdx = (n + totalSlides) % totalSlides;
+              carouselEl.querySelectorAll('.pa-cms-slide').forEach((el, i) => {
+                const active = i === window.paBcIdx;
+                el.classList.toggle('opacity-100', active);
+                el.classList.toggle('scale-100', active);
+                el.classList.toggle('z-10', active);
+                el.classList.toggle('opacity-0', !active);
+                el.classList.toggle('scale-105', !active);
+                el.classList.toggle('z-0', !active);
+                el.classList.toggle('pointer-events-none', !active);
+              });
+              carouselEl.querySelectorAll('[data-bc-dot]').forEach((dot, i) => {
+                dot.className = `h-2.5 rounded-full transition-all cursor-pointer ${i === window.paBcIdx ? 'bg-brand-red w-7' : 'bg-white/50 w-2.5'}`;
+              });
+            };
+
+            document.getElementById('paBcPrev')?.addEventListener('click', () => showBcSlide(window.paBcIdx - 1));
+            document.getElementById('paBcNext')?.addEventListener('click', () => showBcSlide(window.paBcIdx + 1));
+            carouselEl.querySelectorAll('[data-bc-dot]').forEach(dot => {
+              dot.addEventListener('click', () => showBcSlide(Number(dot.dataset.bcDot)));
+            });
+
+            if (totalSlides > 1) {
+              window.paBcTimer = setInterval(() => showBcSlide(window.paBcIdx + 1), 4000);
+            }
+          }
+        }
+
+        // 3. Section Studio & Médias (N°1 à N°6)
+        if (Array.isArray(fullCfg.studioMedia) && fullCfg.studioMedia.length > 0) {
+          const track = document.getElementById('showcase-track');
+          const tabs = document.getElementById('showcase-tabs');
+          if (track && tabs) {
+            track.innerHTML = fullCfg.studioMedia.map((m, idx) => `
+              <div class="showcase-card relative rounded-2xl overflow-hidden bg-brand-dark border border-white/10 shrink-0 w-full sm:w-[420px] aspect-[4/3]" data-showcase-idx="${idx}">
+                ${m.type === 'video'
+                  ? `<video src="${m.src}" class="w-full h-full object-cover" autoplay muted loop playsinline></video>`
+                  : `<img src="${m.src}" alt="${(m.title || '').replace(/"/g, '&quot;')}" class="w-full h-full object-cover" />`}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-5">
+                  <span class="badge-red w-fit">${m.tag || `N°${idx + 1}`}</span>
+                  <h3 class="font-display font-bold text-lg text-white mt-1.5">${m.title || ''}</h3>
+                </div>
+              </div>
+            `).join('');
+
+            tabs.innerHTML = fullCfg.studioMedia.map((_, idx) => `
+              <button type="button" data-sc-tab="${idx}" class="px-3 py-1.5 rounded-lg text-xs font-display font-extrabold cursor-pointer ${idx === 0 ? 'border-2 border-brand-dark text-brand-dark' : 'text-slate-400 hover:text-brand-dark'}">
+                N°${idx + 1}
+              </button>
+            `).join('');
+
+            tabs.querySelectorAll('[data-sc-tab]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const i = Number(btn.dataset.scTab);
+                const targetCard = track.children[i];
+                if (targetCard) track.scrollTo({ left: targetCard.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+                tabs.querySelectorAll('[data-sc-tab]').forEach((b, bi) => {
+                  b.className = `px-3 py-1.5 rounded-lg text-xs font-display font-extrabold cursor-pointer ${bi === i ? 'border-2 border-brand-dark text-brand-dark' : 'text-slate-400 hover:text-brand-dark'}`;
+                });
+              });
+            });
+          }
+        }
+
+        // 4. Hub Podcasts ("TOUS LES ÉPISODES")
+        syncPodcastHubFromAdmin(fullCfg);
+        setTimeout(() => syncPodcastHubFromAdmin(fullCfg), 500);
+
+        // 5. Textes des Sections
+        const st = fullCfg.sectionTexts || {};
+        const setTxt = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.innerHTML = val; };
+        setTxt('#top .badge-red', st.heroBadge);
+        setTxt('#vision h2', st.visionTitle);
+        setTxt('#vision p', st.visionDesc);
+        setTxt('#studio h2', st.studioTitle);
+        setTxt('#studio p', st.studioDesc);
+        setTxt('#encoche-bleue h2', st.badgeTitle);
+        setTxt('#encoche-bleue p', st.badgeDesc);
+        setTxt('#poles h2', st.polesTitle);
+        setTxt('#poles p', st.polesDesc);
+        setTxt('#marketplace-preview h2', st.mpPrevTitle);
+        if (st.mpPrevImg) {
+          const mpImg = document.querySelector('#marketplace-preview img');
+          if (mpImg) mpImg.src = st.mpPrevImg;
+        }
       }
 
       // Mise à jour des textes principaux & contacts
@@ -3097,7 +2188,7 @@ if (posters.length > 0) {
         document.querySelectorAll('.js-email-display').forEach(el => el.textContent = d.email);
       }
 
-      // Mise à jour des tarifs des 5 Packs dans le tableau
+      // Mise à jour des tarifs des 5 Packs dans le tableau du haut
       const priceCells = document.querySelectorAll('#packs thead th .font-display.text-2xl');
       const prices = [d.priceBronze, d.priceArgent, d.priceGold, d.pricePlatine, d.priceDiamant];
       prices.forEach((val, idx) => {
@@ -3105,6 +2196,23 @@ if (posters.length > 0) {
           priceCells[idx].innerHTML = `${val} <span class="text-xs font-normal">F CFA</span>`;
         }
       });
+
+      // Mise à jour des tarifs des 5 Packs dans le <select> "Composez votre devis chiffré" (bas de page)
+      const packLabels = ['Pack Bronze (1 mois)', 'Pack Argent (2 mois)', 'Pack Gold (3 mois)', 'Pack Platine (4 mois)', 'Pack Diamant (6 mois)'];
+      document.querySelectorAll('select option').forEach(opt => {
+        const txt = opt.textContent || '';
+        packLabels.forEach((pLabel, idx) => {
+          const newPr = prices[idx];
+          if (newPr && txt.includes(pLabel.split(' (')[0])) {
+            const fullText = `${pLabel} — ${newPr} F CFA`;
+            opt.textContent = fullText;
+            opt.value = fullText;
+            const num = Number(String(newPr).replace(/\s+/g, ''));
+            if (!isNaN(num) && num > 0) opt.dataset.price = num;
+          }
+        });
+      });
+      document.querySelectorAll('#devis select').forEach(sel => sel.dispatchEvent(new Event('change')));
 
       // Mise à jour des prix sur les boutons d'onglets et cartes mobiles
       window.paAdminPrices = {
@@ -3315,82 +2423,78 @@ if (posters.length > 0) {
     window.paSiteDemosData = [...window.paDefaultSiteDemos];
     window.paCurrentDemoIdx = 2;
 
- window.renderPaSiteDemo = function(idx) {
-  const list = window.paSiteDemosData || window.paDefaultSiteDemos;
-  window.paCurrentDemoIdx = Math.max(0, Math.min(idx, list.length - 1));
-  const item = list[window.paCurrentDemoIdx];
+    window.renderPaSiteDemo = function(idx) {
+      const list = window.paSiteDemosData || window.paDefaultSiteDemos;
+      window.paCurrentDemoIdx = Math.max(0, Math.min(idx, list.length - 1));
+      const item = list[window.paCurrentDemoIdx];
 
-  const tabsEl = document.getElementById('paSiteDemoTabs');
-  if (tabsEl) {
-    tabsEl.innerHTML = list.map((dItem, i) => `
-      <button type="button" data-demo-tab="${i}" class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition cursor-pointer ${
-        i === window.paCurrentDemoIdx
-          ? 'bg-brand-red text-white shadow-lg'
-          : 'bg-white/10 text-slate-300 hover:bg-white/20'
-      }">
-        ${String(dItem.packName).replace(/</g, '&lt;')} (${String(dItem.price).replace(/</g, '&lt;')} F)
-      </button>
-    `).join('');
-    tabsEl.querySelectorAll('[data-demo-tab]').forEach(btn => {
-      btn.addEventListener('click', () => window.renderPaSiteDemo(Number(btn.dataset.demoTab)));
-    });
-  }
+      const tabsEl = document.getElementById('paSiteDemoTabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = list.map((dItem, i) => `
+          <button type="button" data-demo-tab="${i}" class="px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold transition cursor-pointer ${
+            i === window.paCurrentDemoIdx
+              ? 'bg-brand-red text-white shadow-lg'
+              : 'bg-white/10 text-slate-300 hover:bg-white/20'
+          }">
+            ${String(dItem.packName).replace(/</g, '&lt;')} (${String(dItem.price).replace(/</g, '&lt;')} F)
+          </button>
+        `).join('');
+        tabsEl.querySelectorAll('[data-demo-tab]').forEach(btn => {
+          btn.addEventListener('click', () => window.renderPaSiteDemo(Number(btn.dataset.demoTab)));
+        });
+      }
 
-  document.getElementById('paDemoLevelBadge').textContent = item.level || '';
-  document.getElementById('paDemoPriceLabel').textContent = `${item.price} F CFA`;
-  document.getElementById('paDemoSiteTitle').textContent = item.siteTitle || '';
-  document.getElementById('paDemoSiteDesc').textContent = item.siteDesc || '';
-  if (item.thumbImg) document.getElementById('paDemoThumbImg').src = item.thumbImg;
+      document.getElementById('paDemoLevelBadge').textContent = item.level || '';
+      document.getElementById('paDemoPriceLabel').textContent = `${item.price} F CFA`;
+      document.getElementById('paDemoSiteTitle').textContent = item.siteTitle || '';
+      document.getElementById('paDemoSiteDesc').textContent = item.siteDesc || '';
+      if (item.thumbImg) document.getElementById('paDemoThumbImg').src = item.thumbImg;
 
-  const featUl = document.getElementById('paDemoFeaturesList');
-  if (featUl) {
-    featUl.innerHTML = (item.features || []).map(f =>
-      `<li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${String(f).replace(/</g, '&lt;')}</span></li>`
-    ).join('');
-  }
+      const featUl = document.getElementById('paDemoFeaturesList');
+      if (featUl) {
+        featUl.innerHTML = (item.features || []).map(f =>
+          `<li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${String(f).replace(/</g, '&lt;')}</span></li>`
+        ).join('');
+      }
 
-  const orderBtn = document.getElementById('paDemoOrderBtn');
-  if (orderBtn) {
-    orderBtn.onclick = () => selectPack(item.selectValue || item.packName);
-  }
+      const orderBtn = document.getElementById('paDemoOrderBtn');
+      if (orderBtn) {
+        orderBtn.onclick = () => selectPack(item.selectValue || item.packName);
+      }
 
-  const urlBar = document.getElementById('paDemoBrowserUrl');
-  const fullUrlBtn = document.getElementById('paDemoFullUrlBtn');
-  const viewport = document.getElementById('paDemoViewport');
+      const urlBar = document.getElementById('paDemoBrowserUrl');
+      const fullUrlBtn = document.getElementById('paDemoFullUrlBtn');
+      const viewport = document.getElementById('paDemoViewport');
 
-  // Pages démo locales (même origine — aucun blocage iframe possible)
-  const localDemoPaths = [
-    'demos/pack-bronze.html',
-    'demos/pack-argent.html',
-    'demos/pack-gold.html',
-    'demos/pack-platine.html',
-    'demos/pack-diamant.html'
-  ];
+      const localDemoPaths = [
+        'demos/pack-bronze.html',
+        'demos/pack-argent.html',
+        'demos/pack-gold.html',
+        'demos/pack-platine.html',
+        'demos/pack-diamant.html'
+      ];
 
-  let liveSrc = (item.liveUrl || '').trim();
-  // Si l'URL admin est vide OU pointe vers l'ancien domaine cassé, on utilise la démo locale
-  if (!liveSrc || liveSrc.includes('demo.premium-agency.tg')) {
-    liveSrc = localDemoPaths[window.paCurrentDemoIdx] || '';
-  }
+      let liveSrc = (item.liveUrl || '').trim();
+      if (!liveSrc || liveSrc.includes('demo.premium-agency.tg')) {
+        liveSrc = localDemoPaths[window.paCurrentDemoIdx] || '';
+      }
 
-  if (liveSrc) {
-    urlBar.textContent = liveSrc;
-    fullUrlBtn.href = liveSrc;
-    fullUrlBtn.classList.remove('hidden');
-    viewport.innerHTML = `<iframe src="${liveSrc.replace(/"/g, '&quot;')}" class="w-full h-full border-0" loading="lazy" title="Aperçu live ${String(item.packName || '')}"></iframe>`;
-  } else {
-    // Fallback de secours (ne devrait jamais s'afficher)
-    const acc = item.accent || '#B91C1C';
-    urlBar.textContent = 'https://premium-agency.tg/demos/';
-    fullUrlBtn.classList.add('hidden');
-    viewport.innerHTML = `
-      <div class="min-h-full flex flex-col items-center justify-center p-8 text-center bg-slate-50">
-        <p class="font-display font-extrabold text-slate-900">Aperçu en cours de chargement…</p>
-        <p class="text-xs text-slate-500 mt-1">Vérifiez que le dossier <code class="bg-slate-200 px-1 rounded">demos/</code> est bien présent à côté de <code class="bg-slate-200 px-1 rounded">index.html</code>.</p>
-      </div>
-    `;
-  }
-};
+      if (liveSrc) {
+        urlBar.textContent = liveSrc;
+        fullUrlBtn.href = liveSrc;
+        fullUrlBtn.classList.remove('hidden');
+        viewport.innerHTML = `<iframe src="${liveSrc.replace(/"/g, '&quot;')}" class="w-full h-full border-0" loading="lazy" title="Aperçu live ${String(item.packName || '')}"></iframe>`;
+      } else {
+        urlBar.textContent = 'https://premium-agency.tg/demos/';
+        fullUrlBtn.classList.add('hidden');
+        viewport.innerHTML = `
+          <div class="min-h-full flex flex-col items-center justify-center p-8 text-center bg-slate-50">
+            <p class="font-display font-extrabold text-slate-900">Aperçu en cours de chargement…</p>
+            <p class="text-xs text-slate-500 mt-1">Vérifiez que le dossier <code class="bg-slate-200 px-1 rounded">demos/</code> est bien présent à côté de <code class="bg-slate-200 px-1 rounded">index.html</code>.</p>
+          </div>
+        `;
+      }
+    };
 
     document.getElementById('paPreviewDesktopBtn')?.addEventListener('click', () => {
       const shell = document.getElementById('paDemoBrowserShell');
@@ -3430,7 +2534,6 @@ if (posters.length > 0) {
     }
 
     if (chatForm) {
-      // Remplace l'envoi local par l'envoi partagé en temps réel
       const clonedForm = chatForm.cloneNode(true);
       chatForm.parentNode.replaceChild(clonedForm, chatForm);
 
@@ -3449,46 +2552,6 @@ if (posters.length > 0) {
         });
       });
     }
-  </script>
-
-  <script>
-    (function initScrollTopWidget() {
-      const btn = document.getElementById('paScrollTopBtn');
-      const circle = document.getElementById('paScrollTopCircle');
-      const pctEl = document.getElementById('paScrollTopPct');
-      if (!btn || !circle || !pctEl) return;
-
-      const radius = 22;
-      const circumference = 2 * Math.PI * radius;
-      circle.style.strokeDasharray = `${circumference}`;
-
-      function onScrollUpdate() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-        const maxScroll = Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight
-        ) - window.innerHeight;
-
-        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100))) : 0;
-        circle.style.strokeDashoffset = circumference - (pct / 100) * circumference;
-        pctEl.textContent = pct + '%';
-
-        if (scrollTop > 180) {
-          btn.classList.add('visible');
-        } else {
-          btn.classList.remove('visible');
-        }
-      }
-
-      window.addEventListener('scroll', onScrollUpdate, { passive: true });
-      window.addEventListener('resize', onScrollUpdate, { passive: true });
-      onScrollUpdate();
-
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    })();
   </script>
 </body>
 </html>

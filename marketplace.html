@@ -1,0 +1,1335 @@
+ <!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace 360° & Portfolio Réalisations | Premium Agency Lomé</title>
+  <meta name="description" content="Testez votre logo en direct sur nos supports, composez votre panier avec remise dégressive et commandez vos kakémonos, flyers, textiles, gourdes, montres et sacoches à Lomé." />
+
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B132B',
+              darker: '#070D1F',
+              red: '#B91C1C',
+              redHover: '#991B1B',
+              light: '#F4F5F7',
+              muted: '#8E929B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body class="bg-brand-light text-slate-900 antialiased selection:bg-brand-red selection:text-white">
+
+  <!-- BARRE SUPÉRIEURE -->
+  <div class="bg-brand-dark text-slate-300 text-xs border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="tel:+22873223939" class="hover:text-white font-semibold flex items-center gap-1.5 transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>+228 73 22 39 39</span>
+        </a>
+        <span class="hidden sm:inline text-white/20">|</span>
+        <span class="hidden sm:inline text-slate-400">Atelier Print & Goodies · Rue 304 TOT, Lomé</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openSampleModal()" class="hidden md:inline text-amber-300 hover:text-amber-200 font-bold cursor-pointer">
+          💼 Demander la mallette d'échantillons
+        </button>
+        <a href="index.html" class="font-bold text-white hover:text-red-400 transition">← Retour Accueil</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER MARKETPLACE -->
+  <header class="sticky top-0 z-40 bg-brand-light/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center group" aria-label="Premium Agency Accueil">
+        <svg class="h-10 sm:h-12 w-auto" viewBox="0 0 385 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 12H52C66.3594 12 78 23.6406 78 38C78 52.3594 66.3594 64 52 64H30V86L12 74V12Z" fill="#0B132B"/>
+          <path d="M30 28H50C55.5228 28 60 32.4772 60 38C60 43.5228 55.5228 48 50 48H30V28Z" fill="#F4F5F7"/>
+          <text x="155" y="34" fill="#0B132B" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="14" letter-spacing="3.5">MARKET</text>
+          <text x="86" y="66" fill="#0B132B" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="36" letter-spacing="1.5">REMIUM</text>
+          <rect x="248" y="14" width="2.2" height="68" fill="#0B132B"/>
+          <text x="262" y="33" fill="#1E293B" font-family="Inter, sans-serif" font-weight="500" font-size="13.5">Objets</text>
+          <text x="262" y="52" fill="#1E293B" font-family="Inter, sans-serif" font-weight="500" font-size="13.5">&amp; Print</text>
+          <text x="262" y="71" fill="#B91C1C" font-family="Inter, sans-serif" font-weight="700" font-size="13.5">Sur-Mesure</text>
+        </svg>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden lg:flex items-center space-x-5 text-sm font-semibold text-slate-700">
+        <a href="index.html" class="hover:text-brand-red transition">Accueil</a>
+        <a href="#mockup-studio" class="text-brand-red font-bold hover:opacity-80 transition">✨ Studio Logo</a>
+        <a href="#catalogue" class="hover:text-brand-red transition">Catalogue</a>
+        <a href="#packs-print" class="hover:text-brand-red transition">3 Packs</a>
+        <a href="#simulateur-print" class="hover:text-brand-red transition">Simulateur</a>
+        <a href="#portfolio" class="hover:text-brand-red transition">Blog Portfolio</a>
+      </nav>
+
+      <!-- Actions Header : Panier + Menu -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="toggleCartDrawer(true)" class="relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-brand-dark hover:bg-brand-red text-white font-display font-bold text-xs shadow-md transition cursor-pointer">
+          <span>🛒 Panier Devis</span>
+          <span id="mpCartBadge" class="px-2 py-0.5 rounded-full bg-brand-red text-white text-[11px] font-extrabold border border-white/20">0</span>
+        </button>
+
+        <button onclick="toggleMpDrawer(true)" aria-label="Menu" class="lg:hidden w-10 h-10 rounded-full bg-white shadow border border-slate-200 flex items-center justify-center text-brand-dark cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE DRAWER -->
+  <div id="mp-drawer" class="fixed inset-0 z-50 bg-brand-dark text-white hidden flex-col justify-between p-6 overflow-y-auto">
+    <div class="flex items-center justify-between">
+      <span class="font-display font-extrabold text-lg">PREMIUM MARKETPLACE</span>
+      <button onclick="toggleMpDrawer(false)" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold cursor-pointer">✕</button>
+    </div>
+    <nav class="divide-y divide-white/10 my-auto">
+      <a href="index.html" class="block py-3.5 font-display text-xl font-bold">← Accueil Agence</a>
+      <a href="#mockup-studio" onclick="toggleMpDrawer(false)" class="block py-3.5 font-display text-xl font-bold text-amber-300">✨ Tester mon Logo en Direct</a>
+      <a href="#catalogue" onclick="toggleMpDrawer(false)" class="block py-3.5 font-display text-xl font-bold">🛍️ Catalogue & Recherche</a>
+      <a href="#packs-print" onclick="toggleMpDrawer(false)" class="block py-3.5 font-display text-xl font-bold">📦 Les 3 Packs Print</a>
+      <a href="#simulateur-print" onclick="toggleMpDrawer(false)" class="block py-3.5 font-display text-xl font-bold">🎛️ Simulateur de Besoin</a>
+      <a href="#portfolio" onclick="toggleMpDrawer(false)" class="block py-3.5 font-display text-xl font-bold text-red-400">📸 Blog Portfolio Réalisations</a>
+    </nav>
+    <div class="space-y-2.5">
+      <button type="button" onclick="toggleMpDrawer(false); openSampleModal();" class="w-full py-3 rounded-full bg-white/10 border border-white/20 font-display font-bold text-xs">💼 Demander la mallette d'échantillons</button>
+      <button type="button" onclick="toggleMpDrawer(false); toggleCartDrawer(true);" class="btn-pill-red w-full py-3.5 px-6 rounded-full text-center font-display font-bold text-sm">Ouvrir mon Panier Devis →</button>
+    </div>
+  </div>
+
+  <!-- HERO MARKETPLACE -->
+  <section class="bg-brand-dark text-white py-14 sm:py-20 px-4 sm:px-6 relative overflow-hidden">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-red/20 blur-[120px] rounded-full pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <span class="badge-red">ARSENAL DE COMMUNICATION PHYSIQUE 360°</span>
+      <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mt-4">
+        Visualisez votre logo, <span class="text-slate-400">composez votre lot et commandez.</span>
+      </h1>
+      <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Importez votre logo ci-dessous pour voir instantanément le rendu sur t-shirt, kakémono, gourde et carte de visite, puis profitez de nos remises volume jusqu'à -15 %.
+      </p>
+
+      <!-- BANDEAU GARANTIES ATELIER -->
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto text-left">
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+          <p class="font-display font-bold text-xs text-emerald-400">✓ BAT WhatsApp avant tirage</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Validation visuelle garantie</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+          <p class="font-display font-bold text-xs text-amber-300">⚡ Production Express 48h–72h</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Atelier équipé à Lomé</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+          <p class="font-display font-bold text-xs text-sky-300">📉 Tarifs Dégressifs Auto</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">-10% dès 25 pcs · -15% dès 50</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+          <p class="font-display font-bold text-xs text-rose-300">🚚 Livraison Bureau / Domicile</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Partout à Lomé & expédition</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       1. STUDIO D'APERÇU EN DIRECT ("LIVE MOCKUP STUDIO" AVEC LOGO CLIENT)
+  ====================================================================== -->
+  <section id="mockup-studio" class="py-14 sm:py-20 px-4 sm:px-6 bg-brand-light border-b border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200">
+          <div>
+            <span class="badge-red">✨ STUDIO D'APERÇU EN DIRECT</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-brand-dark mt-2">
+              Testez votre logo <span class="text-brand-muted">sur nos supports en 1 clic.</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Importez votre logo (PNG ou JPG) et changez la couleur des produits pour visualiser le résultat immédiatement.
+            </p>
+          </div>
+
+          <!-- Contrôles Upload Logo & Couleurs -->
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="btn-pill-red inline-flex items-center gap-2.5 px-5 py-3 rounded-full font-display font-bold text-xs cursor-pointer shadow">
+              <span>📁 Importer mon Logo</span>
+              <input type="file" id="mpLogoUpload" accept="image/*" class="hidden" />
+            </label>
+
+            <div class="flex items-center gap-2 bg-slate-100 px-3.5 py-2 rounded-full border border-slate-200">
+              <span class="text-[11px] font-bold text-slate-600">Couleur :</span>
+              <button type="button" onclick="setMockupColor('#0B132B', '#FFFFFF')" title="Bleu Nuit" class="w-6 h-6 rounded-full bg-[#0B132B] border-2 border-white shadow cursor-pointer"></button>
+              <button type="button" onclick="setMockupColor('#FFFFFF', '#0B132B')" title="Blanc Pur" class="w-6 h-6 rounded-full bg-white border-2 border-slate-300 shadow cursor-pointer"></button>
+              <button type="button" onclick="setMockupColor('#B91C1C', '#FFFFFF')" title="Rouge Premium" class="w-6 h-6 rounded-full bg-[#B91C1C] border-2 border-white shadow cursor-pointer"></button>
+              <button type="button" onclick="setMockupColor('#111827', '#FBBF24')" title="Noir & Or" class="w-6 h-6 rounded-full bg-gray-900 border-2 border-amber-400 shadow cursor-pointer"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 APERÇUS EN TEMPS RÉEL -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+          <!-- Mockup 1 : T-Shirt / Polo -->
+          <div class="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between bg-slate-50">
+            <div class="mockup-surface relative h-48 rounded-xl flex items-center justify-center overflow-hidden transition-colors duration-300" style="background-color:#0B132B;">
+              <svg class="w-36 h-36 opacity-25" viewBox="0 0 100 100" fill="currentColor" style="color:#ffffff;">
+                <path d="M25 15 L40 15 Q50 25 60 15 L75 15 L92 32 L80 45 L70 36 L70 88 L30 88 L30 36 L20 45 L8 32 Z"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                <img class="mp-live-logo-img max-h-14 max-w-[90px] object-contain drop-shadow" src="assets/logos/favicon.svg" alt="Aperçu Logo" />
+                <span class="mockup-label text-[9px] font-display font-bold uppercase tracking-widest mt-1.5 opacity-80" style="color:#FFFFFF;">VOTRE MARQUE</span>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm text-brand-dark">Polo / T-Shirt Staff</p>
+                <p class="text-[11px] text-slate-500">Dès 4 500 F / unité</p>
+              </div>
+              <button type="button" onclick="addToCart('tshirt')" class="px-3 py-1.5 rounded-full bg-brand-dark hover:bg-brand-red text-white font-display font-bold text-[11px] cursor-pointer transition">+ Panier</button>
+            </div>
+          </div>
+
+          <!-- Mockup 2 : Kakémono Roll-Up -->
+          <div class="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between bg-slate-50">
+            <div class="relative h-48 rounded-xl bg-slate-200 flex items-center justify-center p-3">
+              <div class="mockup-surface w-24 h-40 rounded-t-md shadow-lg border-b-4 border-slate-400 flex flex-col items-center justify-between p-3 transition-colors duration-300" style="background-color:#0B132B;">
+                <img class="mp-live-logo-img max-h-12 max-w-[70px] object-contain" src="assets/logos/favicon.svg" alt="Aperçu Logo" />
+                <div class="w-full space-y-1">
+                  <div class="h-1.5 w-4/5 mx-auto rounded bg-brand-red"></div>
+                  <div class="h-1 w-3/5 mx-auto rounded bg-current opacity-40"></div>
+                </div>
+                <span class="mockup-label text-[8px] font-bold uppercase tracking-wider" style="color:#FFFFFF;">85×200 CM</span>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm text-brand-dark">Kakémono Roll-Up</p>
+                <p class="text-[11px] text-slate-500">25 000 F CFA</p>
+              </div>
+              <button type="button" onclick="addToCart('kakemono')" class="px-3 py-1.5 rounded-full bg-brand-dark hover:bg-brand-red text-white font-display font-bold text-[11px] cursor-pointer transition">+ Panier</button>
+            </div>
+          </div>
+
+          <!-- Mockup 3 : Gourde Isotherme -->
+          <div class="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between bg-slate-50">
+            <div class="relative h-48 rounded-xl bg-slate-200 flex items-center justify-center">
+              <div class="flex flex-col items-center">
+                <div class="w-7 h-3 rounded-t bg-slate-500"></div>
+                <div class="mockup-surface w-14 h-32 rounded-2xl shadow-lg flex flex-col items-center justify-center p-2 transition-colors duration-300" style="background-color:#0B132B;">
+                  <img class="mp-live-logo-img max-h-11 max-w-[42px] object-contain" src="assets/logos/favicon.svg" alt="Aperçu Logo" />
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm text-brand-dark">Gourde Isotherme</p>
+                <p class="text-[11px] text-slate-500">5 500 F / unité</p>
+              </div>
+              <button type="button" onclick="addToCart('gourde')" class="px-3 py-1.5 rounded-full bg-brand-dark hover:bg-brand-red text-white font-display font-bold text-[11px] cursor-pointer transition">+ Panier</button>
+            </div>
+          </div>
+
+          <!-- Mockup 4 : Carte de Visite -->
+          <div class="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between bg-slate-50">
+            <div class="relative h-48 rounded-xl bg-slate-200 flex items-center justify-center p-4">
+              <div class="mockup-surface w-full h-28 rounded-xl shadow-xl p-4 flex items-center justify-between transition-colors duration-300" style="background-color:#0B132B;">
+                <img class="mp-live-logo-img max-h-12 max-w-[75px] object-contain" src="assets/logos/favicon.svg" alt="Aperçu Logo" />
+                <div class="mockup-label text-right" style="color:#FFFFFF;">
+                  <p class="font-display font-extrabold text-[11px]">DIRECTION</p>
+                  <p class="text-[9px] opacity-75">+228 73 22 39 39</p>
+                  <p class="text-[9px] text-red-400 font-bold mt-1">Lomé · Togo</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm text-brand-dark">200 Cartes Luxe</p>
+                <p class="text-[11px] text-slate-500">15 000 F CFA</p>
+              </div>
+              <button type="button" onclick="addToCart('cartes')" class="px-3 py-1.5 rounded-full bg-brand-dark hover:bg-brand-red text-white font-display font-bold text-[11px] cursor-pointer transition">+ Panier</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. CATALOGUE COMPLET AVEC RECHERCHE INSTANTANÉE & AJOUT AU PANIER
+  ====================================================================== -->
+  <section id="catalogue" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="badge-red">CATALOGUE SUR-MESURE</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">
+            Composez votre commande <span class="text-brand-muted">selon vos besoins.</span>
+          </h2>
+        </div>
+
+        <!-- Barre de recherche + Tri -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <input type="text" id="mpSearchInput" placeholder="🔍 Rechercher (ex: montre, polo, salon...)" class="w-full px-4 py-2.5 rounded-full bg-brand-light border border-slate-200 text-xs font-medium text-brand-dark focus:border-brand-red outline-none" />
+          </div>
+          <select id="mpSortSelect" class="px-4 py-2.5 rounded-full bg-brand-light border border-slate-200 text-xs font-display font-bold text-brand-dark outline-none cursor-pointer">
+            <option value="default">Tri : Recommandés</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Filtres Catégories -->
+      <div id="mpCategoryFilters" class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-cat="all" class="mp-filter-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-brand-dark text-white cursor-pointer">Tout voir</button>
+        <button type="button" data-cat="plv" class="mp-filter-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Kakémonos & PLV</button>
+        <button type="button" data-cat="print" class="mp-filter-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Cartes & Flyers</button>
+        <button type="button" data-cat="textile" class="mp-filter-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">T-Shirts & Chapeaux</button>
+        <button type="button" data-cat="goodies" class="mp-filter-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Gourdes, Stylos, Montres & Sacs</button>
+      </div>
+
+      <!-- Grille Produits -->
+      <div id="mpProductsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. LES 3 PACKS PRINT & GOODIES + SIMULATEUR INTELLIGENT
+  ====================================================================== -->
+  <section id="packs-print" class="py-16 sm:py-24 px-4 sm:px-6 bg-brand-light border-t border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-3xl mb-10">
+        <span class="badge-red">FORMULES CLÉS EN MAIN</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark leading-[1.1] mt-3">
+          Nos 3 Packs <span class="text-brand-muted">Branding & Goodies.</span>
+        </h2>
+        <p class="mt-3 text-slate-600 text-base sm:text-lg">
+          Ajoutez directement un pack à votre panier ou complétez-le avec d'autres articles du catalogue.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- PACK 1 -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-7 flex flex-col justify-between shadow-sm hover:shadow-xl transition">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-display font-bold text-xs uppercase">Pack 01 · Démarrage</span>
+            <h3 class="font-display text-2xl font-extrabold text-brand-dark mt-3">Pack Lancement Pro</h3>
+            <p class="font-display text-3xl font-extrabold text-brand-red mt-2">45 000 <span class="text-sm font-normal text-slate-500">F CFA</span></p>
+            <p class="text-xs text-slate-500 mt-1">Livraison express 48h · Maquettes incluses</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-5">
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>200 Cartes de visite</strong> recto-verso pelliculées</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>200 Flyers A5</strong> papier glacé haute définition</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>1 Kakémono Roll-up</strong> (85×200 cm) + sac</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>10 Stylos personnalisés</strong> logotés</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="addToCart('pack-lancement')" class="mt-7 w-full py-3.5 px-5 rounded-full bg-brand-dark hover:bg-brand-red text-white font-display font-bold text-sm transition cursor-pointer">
+            + Ajouter au Panier (45 000 F)
+          </button>
+        </div>
+
+        <!-- PACK 2 -->
+        <div class="bg-brand-dark text-white border-2 border-brand-red rounded-3xl p-7 flex flex-col justify-between shadow-2xl relative">
+          <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-brand-red text-white font-display font-extrabold text-[11px] uppercase tracking-wider shadow">Le Plus Choisi</span>
+          <div>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-red-300 font-display font-bold text-xs uppercase">Pack 02 · Équipe & Terrain</span>
+            <h3 class="font-display text-2xl font-extrabold text-white mt-3">Pack Équipe & Visibilité</h3>
+            <p class="font-display text-3xl font-extrabold text-red-400 mt-2">115 000 <span class="text-sm font-normal text-slate-400">F CFA</span></p>
+            <p class="text-xs text-slate-400 mt-1">Livraison 72h · Habillage complet d'équipe</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200 border-t border-white/10 pt-5">
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>5 T-Shirts / Polos brodés</strong> ou floqués</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>5 Casquettes / Chapeaux</strong> personnalisés</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>2 Kakémonos Roll-up</strong> grand format</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>500 Cartes + 500 Flyers + 5 Gourdes + 25 Stylos</strong></span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="addToCart('pack-equipe')" class="btn-pill-red mt-7 w-full flex items-center justify-between pl-6 pr-2.5 py-3 rounded-full font-display font-bold text-sm cursor-pointer">
+            <span>+ Ajouter au Panier (115 000 F)</span>
+            <span class="arrow-circle w-8 h-8 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">+</span>
+          </button>
+        </div>
+
+        <!-- PACK 3 -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-7 flex flex-col justify-between shadow-sm hover:shadow-xl transition">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-display font-bold text-xs uppercase">Pack 03 · Prestige & VIP</span>
+            <h3 class="font-display text-2xl font-extrabold text-brand-dark mt-3">Pack Corporate VIP 360°</h3>
+            <p class="font-display text-3xl font-extrabold text-brand-dark mt-2">225 000 <span class="text-sm font-normal text-slate-500">F CFA</span></p>
+            <p class="text-xs text-slate-500 mt-1">Cadeaux dirigeants, séminaires & grands comptes</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-5">
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>5 Montres d'affaires personnalisées</strong> en écrin</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>5 Sacoches ordinateur</strong> brodées</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>10 Polos + 10 Casquettes + 10 Gourdes + 50 Stylos</strong></span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>3 Kakémonos + 1 000 Cartes & Flyers</strong></span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="addToCart('pack-vip')" class="mt-7 w-full py-3.5 px-5 rounded-full bg-brand-dark hover:bg-brand-red text-white font-display font-bold text-sm transition cursor-pointer">
+            + Ajouter au Panier (225 000 F)
+          </button>
+        </div>
+      </div>
+
+      <!-- SIMULATEUR DE PACK SELON LES BESOINS -->
+      <div id="simulateur-print" class="pa-sim-box mt-12">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="badge-red">SIMULATEUR INTELLIGENT PRINT & GOODIES</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-2">Trouvez le pack idéal selon votre événement ou besoin</h3>
+          </div>
+          <span class="text-xs text-slate-400">Calcul instantané</span>
+        </div>
+
+        <div class="pa-sim-grid">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">1. Votre situation / besoin</label>
+            <select id="mp-sim-need" class="pa-sim-select">
+              <option value="launch">Lancement de boutique / prospection terrain</option>
+              <option value="team" selected>Habiller mon équipe & animer un stand / salon</option>
+              <option value="vip">Cadeaux clients VIP, dirigeants & séminaire</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">2. Taille de votre équipe / cible</label>
+            <select id="mp-sim-size" class="pa-sim-select">
+              <option value="small">1 à 3 personnes</option>
+              <option value="medium" selected>5 à 15 collaborateurs / prospects VIP</option>
+              <option value="large">Grand événement (+20 personnes)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">3. Avez-vous déjà vos visuels / logo ?</label>
+            <select id="mp-sim-design" class="pa-sim-select">
+              <option value="yes">Oui, notre logo est prêt</option>
+              <option value="no" selected>Non, je veux que Premium Agency crée le design</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pa-sim-result" id="mp-sim-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. BLOG PORTFOLIO DE NOS RÉALISATIONS
+  ====================================================================== -->
+  <section id="portfolio" class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="badge-red">📸 BLOG PORTFOLIO & RÉALISATIONS</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-dark leading-[1.1] mt-3">
+            Nos réalisations <span class="text-brand-muted">en images & sur le terrain.</span>
+          </h2>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base max-w-2xl">
+            Découvrez nos productions signées Premium Agency : stands d'exposition, tenues d'entreprise, coffrets cadeaux VIP et identités visuelles livrées à Lomé.
+          </p>
+        </div>
+
+        <div id="mpPortfolioFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-pcat="all" class="mp-port-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-brand-red text-white cursor-pointer">Toutes</button>
+          <button type="button" data-pcat="event" class="mp-port-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Stands & Kakémonos</button>
+          <button type="button" data-pcat="apparel" class="mp-port-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Textiles & Casquettes</button>
+          <button type="button" data-pcat="corporate" class="mp-port-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Coffrets VIP & Print</button>
+        </div>
+      </div>
+
+      <div id="mpPortfolioGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER + APPEL ACTION -->
+  <footer class="bg-brand-dark text-slate-400 py-12 px-4 sm:px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-display font-bold text-white text-sm">PREMIUM AGENCY MARKETPLACE — LOMÉ</p>
+        <p class="mt-1">Rue 304 TOT (à côté AKAM BTP Ingénierie) · +228 73 22 39 39</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openSampleModal()" class="text-amber-300 font-bold hover:underline cursor-pointer">💼 Demander la mallette d'échantillons</button>
+        <a href="index.html" class="text-white font-bold hover:text-red-400 transition">← Site Principal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       TIROIR PANIER MULTI-PRODUITS & DEVIS DÉGRESSIF (SLIDE-OVER CART)
+  ====================================================================== -->
+  <div id="mpCartOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden justify-end">
+    <div class="bg-brand-dark text-white w-full max-w-md h-full flex flex-col justify-between border-l border-white/15 shadow-2xl overflow-hidden">
+      <!-- En-tête Panier -->
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-red-400">DEVIS INSTANTANÉ</span>
+          <h3 class="font-display font-extrabold text-lg text-white">🛒 Votre Panier Personnalisation</h3>
+        </div>
+        <button type="button" onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-red text-white font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <!-- Liste articles + Formulaire client -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="mpCartItemsList" class="space-y-3"></div>
+
+        <!-- Résumé Prix & Remise Dégressive -->
+        <div id="mpCartSummaryBox" class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-300">
+            <span>Sous-total brut :</span>
+            <span id="mpCartSubtotal">0 F CFA</span>
+          </div>
+          <div id="mpCartDiscountRow" class="hidden justify-between text-emerald-400 font-bold">
+            <span id="mpCartDiscountLabel">Remise volume :</span>
+            <span id="mpCartDiscountVal">- 0 F CFA</span>
+          </div>
+          <div class="pt-2 border-t border-white/10 flex justify-between items-baseline">
+            <span class="font-display font-bold text-sm text-white">Total estimé :</span>
+            <span id="mpCartTotal" class="font-display font-extrabold text-xl text-red-400">0 F CFA</span>
+          </div>
+          <p class="text-[11px] text-slate-400 pt-1">💡 Astuce : -10 % dès 25 articles et -15 % dès 50 articles cumulés !</p>
+        </div>
+
+        <!-- Formulaire Finalisation -->
+        <form id="mp-cart-form" class="space-y-3 pt-2">
+          <p class="font-display font-bold text-xs uppercase tracking-wider text-slate-300">Vos coordonnées pour recevoir le BAT & lancer :</p>
+          <input type="text" id="mp-c-name" required placeholder="Votre Nom complet *" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 text-xs outline-none focus:border-brand-red" />
+          <input type="text" id="mp-c-company" required placeholder="Entreprise / Marque *" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 text-xs outline-none focus:border-brand-red" />
+          <input type="tel" id="mp-c-phone" required placeholder="Téléphone / WhatsApp (+228...) *" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 text-xs outline-none focus:border-brand-red" />
+          <textarea id="mp-c-notes" rows="2" placeholder="Couleurs souhaitées, délai ou précisions sur votre logo..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-darker border border-white/15 text-white placeholder-slate-500 text-xs outline-none focus:border-brand-red"></textarea>
+
+          <div id="mp-cart-status" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+
+          <button type="submit" id="mp-cart-submit" class="btn-pill-red w-full flex items-center justify-between pl-5 pr-2 py-3 rounded-full font-display font-bold text-xs shadow-xl cursor-pointer">
+            <span>Envoyer le Devis (Email + WhatsApp)</span>
+            <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DEMANDE MALLETTE D'ÉCHANTILLONS -->
+  <div id="mpSampleModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-brand-dark text-white rounded-3xl max-w-md w-full p-6 sm:p-7 border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="badge-red">SERVICE ENTREPRISES LOMÉ</span>
+        <button type="button" onclick="closeSampleModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold cursor-pointer">✕</button>
+      </div>
+      <h3 class="font-display text-xl font-extrabold mt-3">Touchez nos échantillons avant de commander</h3>
+      <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+        Un conseiller Premium Agency se déplace dans vos locaux à Lomé avec notre mallette d'échantillons (polos brodés, gourdes gravées, montres, cartes pelliculées).
+      </p>
+      <div class="mt-4 space-y-3">
+        <input type="text" id="sampleCompany" placeholder="Nom de votre entreprise" class="w-full px-4 py-2.5 rounded-xl bg-brand-darker border border-white/15 text-white text-xs outline-none" />
+        <input type="text" id="sampleDistrict" placeholder="Quartier à Lomé (ex: Tokoin, Adidogomé, Baguida...)" class="w-full px-4 py-2.5 rounded-xl bg-brand-darker border border-white/15 text-white text-xs outline-none" />
+        <button type="button" onclick="sendSampleWhatsApp()" class="btn-pill-red w-full flex items-center justify-between pl-5 pr-2 py-3 rounded-full font-display font-bold text-xs cursor-pointer">
+          <span>Planifier la visite échantillons sur WhatsApp</span>
+          <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE LECTURE BLOG PORTFOLIO -->
+  <div id="mp-portfolio-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-brand-dark text-white rounded-3xl max-w-3xl w-full overflow-hidden border border-white/15 shadow-2xl">
+      <div class="relative aspect-video bg-black">
+        <img id="mpModalImg" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" onclick="closePortfolioModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/70 hover:bg-brand-red text-white font-bold flex items-center justify-center cursor-pointer">✕</button>
+        <span id="mpModalTag" class="absolute bottom-4 left-4 badge-red">RÉALISATION</span>
+      </div>
+      <div class="p-6 sm:p-8">
+        <p id="mpModalMeta" class="text-xs text-slate-400 font-semibold"></p>
+        <h3 id="mpModalTitle" class="font-display text-2xl font-extrabold text-white mt-1"></h3>
+        <p id="mpModalDesc" class="text-sm text-slate-300 mt-3 leading-relaxed"></p>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+          <span class="text-xs text-amber-300 font-bold">✓ Production signée Premium Agency</span>
+          <button type="button" id="mpModalOrderBtn" class="btn-pill-red inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full font-display font-bold text-xs cursor-pointer">
+            <span>Ajouter ce type de pack au panier</span>
+            <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT COMPLET MARKETPLACE 360°
+  ====================================================================== -->
+  <script>
+    const MP_WHATSAPP = "22873223939";
+    const MP_FORMSPREE = "https://formspree.io/f/mgakbjdr";
+
+    // CATALOGUE COMPLET (Produits unitaires + Les 3 Packs)
+    const CATALOG_ITEMS = [
+      {
+        id: "kakemono",
+        category: "plv",
+        badge: "PLV & STAND",
+        delay: "⚡ Express 48h",
+        name: "Kakémono Roll-Up Grand Format",
+        unitPrice: 25000,
+        priceLabel: "25 000 F CFA",
+        desc: "Structure aluminium renforcée 85×200 cm, bâche HD anti-reflet et sac de transport inclus.",
+        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      {
+        id: "cartes",
+        category: "print",
+        badge: "PAPETERIE PRO",
+        delay: "⚡ Express 48h",
+        name: "Lot 200 Cartes de Visite Luxe",
+        unitPrice: 15000,
+        priceLabel: "15 000 F / 200 pcs",
+        desc: "Papier couché 350g, pelliculage mat ou brillant, finition professionnelle pour vos rendez-vous.",
+        image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      {
+        id: "flyers",
+        category: "print",
+        badge: "DIFFUSION TERRAIN",
+        delay: "⚡ Express 48h",
+        name: "Lot 200 Flyers Publicitaires A5",
+        unitPrice: 18000,
+        priceLabel: "18 000 F / 200 pcs",
+        desc: "Impression recto-verso couleur haute définition sur papier glacé 150g pour vos campagnes.",
+        image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      {
+        id: "tshirt",
+        category: "textile",
+        badge: "TEXTILE STAFF",
+        delay: "⏱️ Livraison 72h",
+        name: "T-Shirt / Polo Personnalisé",
+        unitPrice: 4500,
+        priceLabel: "4 500 F / unité",
+        desc: "Coton épais haute qualité avec flocage DTF ou broderie de votre logo sur poitrine et dos.",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      {
+        id: "chapeau",
+        category: "textile",
+        badge: "COUVRE-CHEF",
+        delay: "⏱️ Livraison 72h",
+        name: "Casquette / Chapeau Brodé",
+        unitPrice: 3500,
+        priceLabel: "3 500 F / unité",
+        desc: "Casquettes 5 ou 6 panneaux et bobs personnalisés pour vos campagnes terrain et équipes.",
+        image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      {
+        id: "gourde",
+        category: "goodies",
+        badge: "GOODIES ÉCO",
+        delay: "⏱️ Livraison 72h",
+        name: "Gourde Isotherme Logotée",
+        unitPrice: 5500,
+        priceLabel: "5 500 F / unité",
+        desc: "Bouteille en acier inoxydable double paroi avec gravure laser ou impression UV de votre marque.",
+        image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      {
+        id: "stylo",
+        category: "goodies",
+        badge: "BUREAU & SALON",
+        delay: "⚡ Express 48h",
+        name: "Lot 50 Stylos Publicitaires",
+        unitPrice: 17500,
+        priceLabel: "17 500 F / 50 pcs",
+        desc: "Stylos élégants personnalisés avec votre nom d'entreprise et numéro de téléphone.",
+        image: "https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      {
+        id: "montre",
+        category: "goodies",
+        badge: "PRESTIGE DIRIGEANT",
+        delay: "⏱️ Livraison 72h",
+        name: "Montre d'Affaires Signature",
+        unitPrice: 18000,
+        priceLabel: "18 000 F / unité",
+        desc: "Cadran personnalisé à votre logo dans un écrin cadeau : idéal pour récompenser vos meilleurs clients.",
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      {
+        id: "sacoche",
+        category: "goodies",
+        badge: "MOBILITÉ PRO",
+        delay: "⏱️ Livraison 72h",
+        name: "Sacoche PC / Sac Conférence",
+        unitPrice: 9500,
+        priceLabel: "9 500 F / unité",
+        desc: "Sacoche renforcée pour ordinateur portable et tote-bag personnalisé haute résistance.",
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+        isPack: false
+      },
+      // Packs intégrés au système de panier
+      { id: "pack-lancement", name: "📦 Pack Lancement Pro", unitPrice: 45000, isPack: true },
+      { id: "pack-equipe", name: "📦 Pack Équipe & Visibilité", unitPrice: 115000, isPack: true },
+      { id: "pack-vip", name: "📦 Pack Corporate VIP 360°", unitPrice: 225000, isPack: true }
+    ];
+
+    // BLOG PORTFOLIO (Remplacez "image" par vos vraies photos signées)
+    let PORTFOLIO_POSTS = [
+      {
+        cat: "event",
+        tag: "STAND & KAKÉMONOS",
+        date: "Lomé · Événementiel B2B",
+        title: "Habillage complet d'un stand d'exposition avec 4 Kakémonos HD",
+        desc: "Conception graphique et impression grand format pour une société immobilière à Lomé. Rendu haute visibilité et montage rapide.",
+        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85",
+        packId: "kakemono"
+      },
+      {
+        cat: "apparel",
+        tag: "TEXTILE & CASQUETTES",
+        date: "Lomé · Équipe Commerciale",
+        title: "Dotation de 40 Polos brodés et Casquettes pour une force de vente",
+        desc: "Marquage haute résistance au lavage avec harmonisation stricte de la charte graphique pour les campagnes terrain.",
+        image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85",
+        packId: "pack-equipe"
+      },
+      {
+        cat: "corporate",
+        tag: "COFFRET VIP & MONTRE",
+        date: "Lomé · Cadeaux d'Affaires",
+        title: "Coffrets dirigeants : Montres logotées, Gourdes & Stylos métal",
+        desc: "Création d'une gamme prestige offerte lors d'un dîner de gala d'entreprise avec signature de la marque.",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
+        packId: "pack-vip"
+      },
+      {
+        cat: "corporate",
+        tag: "IDENTITÉ & PAPETERIE",
+        date: "Lomé · Cabinet & PME",
+        title: "Refonte de logo + 1 000 Cartes de visite pelliculées & Sacoches PC",
+        desc: "Accompagnement complet de la création du logo jusqu'à la livraison des supports imprimés et sacoches.",
+        image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1000&q=85",
+        packId: "pack-lancement"
+      },
+      {
+        cat: "apparel",
+        tag: "CAMPAGNE TERRAIN",
+        date: "Togo · Activation Marque",
+        title: "Kit complet ambassadeurs : T-shirts, Gourdes & Flyers",
+        desc: "Production express en 72h pour une opération street-marketing dans les grands carrefours de Lomé.",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85",
+        packId: "pack-equipe"
+      },
+      {
+        cat: "event",
+        tag: "SÉMINAIRE & CONFÉRENCE",
+        date: "Lomé · Institutionnel",
+        title: "Sacoches conférence et stylos personnalisés pour 100 participants",
+        desc: "Fourniture complète de kits d'accueil personnalisés pour un forum économique à Lomé.",
+        image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1000&q=85",
+        packId: "sacoche"
+      }
+    ];
+
+    /* =====================================================================
+       1. STUDIO MOCKUP EN DIRECT (UPLOAD LOGO + COULEURS)
+    ===================================================================== */
+    document.getElementById("mpLogoUpload").addEventListener("change", function (e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        document.querySelectorAll(".mp-live-logo-img").forEach(img => {
+          img.src = ev.target.result;
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+
+    window.setMockupColor = function (bgColor, textColor) {
+      document.querySelectorAll(".mockup-surface").forEach(el => {
+        el.style.backgroundColor = bgColor;
+      });
+      document.querySelectorAll(".mockup-label").forEach(el => {
+        el.style.color = textColor;
+      });
+    };
+
+    /* =====================================================================
+       2. PANIER MULTI-PRODUITS & CALCUL DÉGRESSIF
+    ===================================================================== */
+    let cart = [];
+
+    window.addToCart = function (itemId, qtyToAdd = 1) {
+      const product = CATALOG_ITEMS.find(i => i.id === itemId);
+      if (!product) return;
+      const existing = cart.find(c => c.id === itemId);
+      if (existing) existing.qty += qtyToAdd;
+      else cart.push({ id: product.id, name: product.name, unitPrice: product.unitPrice, qty: qtyToAdd });
+
+      renderCart();
+      toggleCartDrawer(true);
+    };
+
+    window.updateCartQty = function (itemId, delta) {
+      const idx = cart.findIndex(c => c.id === itemId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    };
+
+    function getCartTotals() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.unitPrice * item.qty, 0);
+      let discountRate = 0;
+      if (totalQty >= 50) discountRate = 0.15;
+      else if (totalQty >= 25) discountRate = 0.10;
+      const discountAmount = Math.round(subtotal * discountRate);
+      const finalTotal = subtotal - discountAmount;
+      return { totalQty, subtotal, discountRate, discountAmount, finalTotal };
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("mpCartItemsList");
+      const badgeEl = document.getElementById("mpCartBadge");
+      const { totalQty, subtotal, discountRate, discountAmount, finalTotal } = getCartTotals();
+
+      badgeEl.textContent = totalQty;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 border border-dashed border-white/15 rounded-2xl">
+            <p class="text-sm font-bold text-slate-300">Votre panier devis est vide</p>
+            <p class="text-xs text-slate-400 mt-1">Ajoutez des articles du catalogue ou un pack pour obtenir votre tarif instantané.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = cart.map(item => `
+          <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-display font-bold text-xs text-white truncate">${item.name}</p>
+              <p class="text-[11px] text-slate-400">${item.unitPrice.toLocaleString("fr-FR")} F × ${item.qty} = <strong class="text-white">${(item.unitPrice * item.qty).toLocaleString("fr-FR")} F</strong></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-full bg-white/10 hover:bg-brand-red text-white font-bold text-xs cursor-pointer">−</button>
+              <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+              <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-full bg-white/10 hover:bg-brand-red text-white font-bold text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("mpCartSubtotal").textContent = subtotal.toLocaleString("fr-FR") + " F CFA";
+      const discRow = document.getElementById("mpCartDiscountRow");
+      if (discountRate > 0) {
+        discRow.classList.remove("hidden");
+        discRow.classList.add("flex");
+        document.getElementById("mpCartDiscountLabel").textContent = `Remise volume (-${discountRate * 100}%) :`;
+        document.getElementById("mpCartDiscountVal").textContent = `- ${discountAmount.toLocaleString("fr-FR")} F CFA`;
+      } else {
+        discRow.classList.add("hidden");
+        discRow.classList.remove("flex");
+      }
+      document.getElementById("mpCartTotal").textContent = finalTotal.toLocaleString("fr-FR") + " F CFA";
+    }
+
+    window.toggleCartDrawer = function (open) {
+      const el = document.getElementById("mpCartOverlay");
+      el.classList.toggle("hidden", !open);
+      el.classList.toggle("flex", open);
+    };
+
+    document.getElementById("mpCartOverlay").addEventListener("click", e => {
+      if (e.target.id === "mpCartOverlay") toggleCartDrawer(false);
+    });
+
+    // Envoi commande Panier vers Formspree + WhatsApp
+    document.getElementById("mp-cart-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("Ajoutez au moins un article ou un pack dans votre panier avant de valider.");
+        return;
+      }
+
+      const name = document.getElementById("mp-c-name").value.trim();
+      const company = document.getElementById("mp-c-company").value.trim();
+      const phone = document.getElementById("mp-c-phone").value.trim();
+      const notes = document.getElementById("mp-c-notes").value.trim();
+      const { subtotal, discountRate, discountAmount, finalTotal } = getCartTotals();
+
+      const lines = cart.map(i => `• ${i.name} (x${i.qty}) : ${(i.unitPrice * i.qty).toLocaleString("fr-FR")} F CFA`).join("\n");
+      const discountLine = discountRate > 0 ? `\n• Remise volume (-${discountRate * 100}%) : -${discountAmount.toLocaleString("fr-FR")} F CFA` : "";
+
+      const waText = `Bonjour *Premium Agency Marketplace*,\n\nVoici mon devis personnalisé :\n*Client :* ${name} (${company})\n*Téléphone :* ${phone}\n\n*Articles choisis :*\n${lines}${discountLine}\n*TOTAL ESTIMÉ : ${finalTotal.toLocaleString("fr-FR")} F CFA*\n\n*Précisions :* ${notes || "Prêt pour le BAT"}`;
+      const waUrl = `https://wa.me/${MP_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+
+      const statusEl = document.getElementById("mp-cart-status");
+      try {
+        const fd = new FormData();
+        fd.append("_subject", "Nouveau Devis Panier Marketplace — Premium Agency");
+        fd.append("client", `${name} - ${company}`);
+        fd.append("telephone", phone);
+        fd.append("detail_panier", lines);
+        fd.append("total_cfa", finalTotal + " F CFA");
+        fd.append("notes", notes);
+        await fetch(MP_FORMSPREE, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+        statusEl.className = "rounded-xl p-3 text-xs font-medium bg-emerald-500/20 border border-emerald-500/40 text-emerald-200";
+        statusEl.textContent = "✓ Devis enregistré ! Ouverture de WhatsApp...";
+        statusEl.classList.remove("hidden");
+      } catch (err) {}
+
+      window.open(waUrl, "_blank");
+    });
+
+    /* =====================================================================
+       3. CATALOGUE FILTRABLE, RECHERCHE & TRI
+    ===================================================================== */
+    let currentCat = "all";
+    let currentSearch = "";
+    let currentSort = "default";
+
+    function renderProducts() {
+      const grid = document.getElementById("mpProductsGrid");
+      let items = CATALOG_ITEMS.filter(p => !p.isPack);
+
+      if (currentCat !== "all") items = items.filter(p => p.category === currentCat);
+      if (currentSearch) {
+        const q = currentSearch.toLowerCase();
+        items = items.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.badge.toLowerCase().includes(q));
+      }
+      if (currentSort === "price-asc") items.sort((a, b) => a.unitPrice - b.unitPrice);
+      if (currentSort === "price-desc") items.sort((a, b) => b.unitPrice - a.unitPrice);
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">Aucun support ne correspond à votre recherche. Essayez un autre mot-clé.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => `
+        <div class="bg-brand-light border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-brand-red hover:shadow-xl transition">
+          <div>
+            <div class="relative aspect-[4/3] bg-brand-dark overflow-hidden">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-brand-dark/85 backdrop-blur text-white font-display font-bold text-[10px] uppercase tracking-wider">${p.badge}</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-500/90 text-white font-display font-bold text-[10px]">${p.delay}</span>
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-brand-red text-white font-display font-extrabold text-xs shadow">${p.priceLabel}</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-extrabold text-lg text-brand-dark">${p.name}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button type="button" onclick="addToCart('${p.id}')" class="btn-pill-red w-full flex items-center justify-between pl-5 pr-2 py-2.5 rounded-full font-display font-bold text-xs cursor-pointer">
+              <span>+ Ajouter au Panier Devis</span>
+              <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">+</span>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("mpSearchInput").addEventListener("input", e => {
+      currentSearch = e.target.value.trim();
+      renderProducts();
+    });
+
+    document.getElementById("mpSortSelect").addEventListener("change", e => {
+      currentSort = e.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll(".mp-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mp-filter-btn").forEach(b => {
+          b.className = "mp-filter-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+        });
+        btn.className = "mp-filter-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-brand-dark text-white cursor-pointer";
+        currentCat = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    /* =====================================================================
+       4. SIMULATEUR DE PACK & BLOG PORTFOLIO
+    ===================================================================== */
+    function initMpSimulator() {
+      const needEl = document.getElementById("mp-sim-need");
+      const sizeEl = document.getElementById("mp-sim-size");
+      const designEl = document.getElementById("mp-sim-design");
+      const outEl = document.getElementById("mp-sim-output");
+
+      function updateSim() {
+        const need = needEl.value, size = sizeEl.value, design = designEl.value;
+        let title = "Pack Équipe & Visibilité — 115 000 F CFA";
+        let packId = "pack-equipe";
+        let desc = "Comprend 5 T-shirts, 5 casquettes, 2 kakémonos, 500 cartes/flyers, 5 gourdes et 25 stylos personnalisés.";
+
+        if (need === "vip" || size === "large") {
+          title = "Pack Corporate VIP 360° — 225 000 F CFA";
+          packId = "pack-vip";
+          desc = "Notre formule prestige : 5 montres signature, 5 sacoches PC, 10 polos, 10 casquettes, 10 gourdes, 50 stylos, 3 kakémonos et 1 000 supports imprimés.";
+        } else if (need === "launch" && size === "small") {
+          title = "Pack Lancement Pro — 45 000 F CFA";
+          packId = "pack-lancement";
+          desc = "Parfait pour démarrer sur le terrain : 200 cartes de visite, 200 flyers, 1 kakémono Roll-up et 10 stylos logotés.";
+        }
+
+        const bonus = design === "no" ? " + Conception graphique complète offerte par notre studio." : "";
+        outEl.innerHTML = `
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-red-300 font-bold">✨ Recommandation Atelier Premium Agency</span>
+            <p class="font-display text-lg font-extrabold text-white mt-0.5">${title}</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">${desc}${bonus}</p>
+          </div>
+          <button type="button" onclick="addToCart('${packId}')" class="btn-pill-red inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm shrink-0 cursor-pointer">
+            <span>+ Ajouter ce pack au panier</span>
+            <span class="arrow-circle w-7 h-7 rounded-full bg-white text-brand-red flex items-center justify-center font-bold">+</span>
+          </button>
+        `;
+      }
+
+      needEl.addEventListener("change", updateSim);
+      sizeEl.addEventListener("change", updateSim);
+      designEl.addEventListener("change", updateSim);
+      updateSim();
+    }
+
+    function renderPortfolio(filterCat = "all") {
+      const grid = document.getElementById("mpPortfolioGrid");
+      const list = filterCat === "all" ? PORTFOLIO_POSTS : PORTFOLIO_POSTS.filter(p => p.cat === filterCat);
+      grid.innerHTML = list.map(post => `
+        <article onclick="openPortfolioModal(${PORTFOLIO_POSTS.indexOf(post)})" class="bg-brand-light border border-slate-200 rounded-2xl overflow-hidden cursor-pointer group hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] bg-brand-dark overflow-hidden">
+              <img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 badge-red">${post.tag}</span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-[11px] font-semibold">🔍 Agrandir</span>
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">${post.date}</p>
+              <h3 class="font-display font-extrabold text-lg text-brand-dark mt-1 group-hover:text-brand-red transition leading-snug">${post.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2">${post.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-4 pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-brand-dark">
+            <span>✓ Réalisation Premium Agency</span>
+            <span class="text-brand-red">Voir le projet →</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.openPortfolioModal = function (idx) {
+      const post = PORTFOLIO_POSTS[idx];
+      if (!post) return;
+      document.getElementById("mpModalImg").src = post.image;
+      document.getElementById("mpModalTag").textContent = post.tag;
+      document.getElementById("mpModalMeta").textContent = post.date;
+      document.getElementById("mpModalTitle").textContent = post.title;
+      document.getElementById("mpModalDesc").textContent = post.desc;
+      document.getElementById("mpModalOrderBtn").onclick = () => {
+        closePortfolioModal();
+        addToCart(post.packId);
+      };
+      const m = document.getElementById("mp-portfolio-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    };
+
+    window.closePortfolioModal = function () {
+      const m = document.getElementById("mp-portfolio-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    };
+
+    document.querySelectorAll(".mp-port-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mp-port-btn").forEach(b => {
+          b.className = "mp-port-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+        });
+        btn.className = "mp-port-btn px-4 py-2 rounded-full text-xs font-display font-bold bg-brand-red text-white cursor-pointer";
+        renderPortfolio(btn.dataset.pcat);
+      });
+    });
+
+    /* =====================================================================
+       5. MODALE ÉCHANTILLONS & DRAWER MOBILE
+    ===================================================================== */
+    window.openSampleModal = function () {
+      const m = document.getElementById("mpSampleModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    };
+
+    window.closeSampleModal = function () {
+      const m = document.getElementById("mpSampleModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    };
+
+    window.sendSampleWhatsApp = function () {
+      const comp = (document.getElementById("sampleCompany").value || "").trim() || "Mon Entreprise";
+      const dist = (document.getElementById("sampleDistrict").value || "").trim() || "Lomé";
+      const msg = `Bonjour Premium Agency, je souhaite demander la visite d'un conseiller avec la mallette d'échantillons physiques.%0A• Entreprise : ${encodeURIComponent(comp)}%0A• Quartier : ${encodeURIComponent(dist)}`;
+      window.open(`https://wa.me/${MP_WHATSAPP}?text=${msg}`, "_blank");
+      closeSampleModal();
+    };
+
+    window.toggleMpDrawer = function (open) {
+      const d = document.getElementById("mp-drawer");
+      d.classList.toggle("hidden", !open);
+      d.classList.toggle("flex", open);
+    };
+
+    // Hooks prêts pour synchronisation Firebase Admin
+    window.updateMarketplacePortfolio = function (newPosts) {
+      if (Array.isArray(newPosts) && newPosts.length > 0) {
+        PORTFOLIO_POSTS = newPosts;
+        renderPortfolio("all");
+      }
+    };
+
+    // Initialisation
+    renderProducts();
+    renderPortfolio("all");
+    renderCart();
+    initMpSimulator();
+  </script>
+  <!-- =====================================================================
+       BOUTON ASCENSEUR AUTONOME & RESPONSIVE (MARKETPLACE)
+  ====================================================================== -->
+  <style>
+    #mpScrollTopBtn {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      width: 50px;
+      height: 50px;
+      border-radius: 9999px;
+      background: #0B132B;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 25px rgba(11, 19, 43, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 45;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.92);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    @media (min-width: 640px) {
+      #mpScrollTopBtn {
+        right: 24px;
+        bottom: 24px;
+        width: 54px;
+        height: 54px;
+      }
+    }
+
+    #mpScrollTopBtn.is-shown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    #mpScrollTopBtn:hover {
+      background: #B91C1C;
+    }
+
+    #mpScrollTopBtn svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    #mpScrollTopBtn .mp-st-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.15);
+      stroke-width: 3;
+    }
+
+    #mpScrollTopBtn .mp-st-progress {
+      fill: none;
+      stroke: #B91C1C;
+      stroke-width: 3;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.1s linear;
+    }
+
+    #mpScrollTopBtn:hover .mp-st-progress {
+      stroke: #ffffff;
+    }
+
+    #mpScrollTopBtn .mp-st-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    #mpScrollTopBtn .mp-st-arrow {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    #mpScrollTopBtn .mp-st-pct {
+      font-size: 9px;
+      font-weight: 700;
+      margin-top: 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+
+  <button type="button" id="mpScrollTopBtn" aria-label="Remonter en haut de la page" title="Haut de page">
+    <svg viewBox="0 0 52 52">
+      <circle class="mp-st-bg" cx="26" cy="26" r="22"></circle>
+      <circle class="mp-st-progress" id="mpScrollTopCircle" cx="26" cy="26" r="22"></circle>
+    </svg>
+    <div class="mp-st-inner">
+      <span class="mp-st-arrow">↑</span>
+      <span class="mp-st-pct" id="mpScrollTopPct">0%</span>
+    </div>
+  </button>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("mpScrollTopBtn");
+      const circle = document.getElementById("mpScrollTopCircle");
+      const pctEl = document.getElementById("mpScrollTopPct");
+      if (!btn || !circle || !pctEl) return;
+
+      const radius = 22;
+      const circumference = 2 * Math.PI * radius;
+      circle.style.strokeDasharray = circumference + " " + circumference;
+      circle.style.strokeDashoffset = circumference;
+
+      function updateScrollBtn() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        const docHeight = Math.max(
+          document.body.scrollHeight,
+          document.documentElement.scrollHeight
+        ) - window.innerHeight;
+
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+        circle.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+        pctEl.textContent = pct + "%";
+
+        if (scrollTop > 160) {
+          btn.classList.add("is-shown");
+        } else {
+          btn.classList.remove("is-shown");
+        }
+      }
+
+      window.addEventListener("scroll", updateScrollBtn, { passive: true });
+      window.addEventListener("resize", updateScrollBtn, { passive: true });
+      updateScrollBtn();
+
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        // Secours pour anciens navigateurs mobiles
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      });
+    })();
+  </script>
+
+  <!-- =====================================================================
+       SYNCHRONISATION TEMPS RÉEL FIREBASE (ADMIN -> MARKETPLACE & PORTFOLIO)
+  ====================================================================== -->
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSkQcRkydkVlduyguzS9sjeidpacz3E1g",
+      authDomain: "premium-agency-4cd62.firebaseapp.com",
+      projectId: "premium-agency-4cd62",
+      storageBucket: "premium-agency-4cd62.firebasestorage.app",
+      messagingSenderId: "996714881433",
+      appId: "1:996714881433:web:670c13ce17d67a4c9fb308",
+      measurementId: "G-7JXGLQRKEK"
+    };
+
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    onSnapshot(doc(db, "site", "config"), (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      const fullCfg = d.fullConfigJson ? JSON.parse(d.fullConfigJson) : {};
+
+      // 1. Barre de navigation Marketplace
+      if (Array.isArray(fullCfg.marketNavbar) && fullCfg.marketNavbar.length > 0) {
+        const navDesktop = document.querySelector("header nav.hidden.lg\\:flex");
+        if (navDesktop) {
+          navDesktop.innerHTML = fullCfg.marketNavbar
+            .filter(item => item.visible !== false)
+            .map(item => `<a href="${item.href}" class="${item.highlight ? 'text-brand-red font-bold' : 'hover:text-brand-red'} transition">${item.label}</a>`)
+            .join("");
+        }
+      }
+
+      // 2. Titre Hero Marketplace
+      if (fullCfg.marketHeroTitle) {
+        const h1 = document.querySelector("section h1");
+        if (h1) h1.innerHTML = fullCfg.marketHeroTitle;
+      }
+
+      // 3. Produits du Catalogue
+      if (Array.isArray(fullCfg.marketProducts) && fullCfg.marketProducts.length > 0) {
+        const packs = CATALOG_ITEMS.filter(i => i.isPack);
+        CATALOG_ITEMS.length = 0;
+        fullCfg.marketProducts.forEach(p => CATALOG_ITEMS.push({ ...p, isPack: false }));
+        packs.forEach(pk => CATALOG_ITEMS.push(pk));
+        renderProducts();
+      }
+
+      // 4. Blog Portfolio des Réalisations
+      if (Array.isArray(fullCfg.marketPortfolio) && fullCfg.marketPortfolio.length > 0) {
+        PORTFOLIO_POSTS = fullCfg.marketPortfolio;
+        renderPortfolio("all");
+      }
+    });
+  </script>
+</body>
+</html>

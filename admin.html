@@ -1,1095 +1,805 @@
  <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin — Premium Agency</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B132B'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='%23B91C1C' font-family='Arial' font-weight='bold'>P</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-  :root { --navy:#0B132B; --navy-dark:#070D1F; --red:#B91C1C; --red-hover:#991B1B; --light:#F4F5F7; --muted:#8E929B; }
-  * { box-sizing: border-box; }
-  body { font-family: Inter, sans-serif; background: var(--light); margin: 0; color: #0F172A; }
-  .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
-
-  /* ÉCRAN DE CONNEXION */
-  .login-gate { position: fixed; inset: 0; background: radial-gradient(circle at top right, #1E293B, #070D1F); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .login-box { background: #fff; border-radius: 18px; max-width: 410px; width: 100%; padding: 28px; box-shadow: 0 25px 60px rgba(0,0,0,.45); }
-  .login-logo { width: 46px; height: 46px; border-radius: 12px; background: var(--red); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-
-  .layout { display: grid; grid-template-columns: 265px 1fr; min-height: 100vh; }
-  @media (max-width: 1024px) {
-    .layout { grid-template-columns: 1fr; }
-    .sidebar { position: fixed; left: -300px; top: 0; bottom: 0; width: 280px; transition: left .25s ease; z-index: 200; }
-    .sidebar.open { left: 0; box-shadow: 0 0 0 9999px rgba(0,0,0,.5); }
-  }
-
-  .sidebar { background: var(--navy); color: #fff; padding: 14px 12px; overflow-y: auto; height: 100vh; position: sticky; top: 0; scrollbar-width: thin; }
-  .sidebar::-webkit-scrollbar { width: 5px; }
-  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 3px; }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 8px 10px 16px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 12px; }
-  .brand-logo { width: 34px; height: 34px; border-radius: 8px; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; }
-  .brand-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .3px; }
-  .brand-sub { font-size: 10px; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; margin-top: 1px; }
-
-  .nav-section-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #64748B; padding: 10px 12px 6px; }
-  .nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 9px; color: #CBD5E1; font-size: 12.5px; font-weight: 500; cursor: pointer; margin-bottom: 1px; transition: all .15s; border: none; background: none; width: 100%; text-align: left; }
-  .nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
-  .nav-item.active { background: var(--red); color: #fff; font-weight: 700; }
-  .nav-item .ico { font-size: 14px; width: 18px; text-align: center; }
-
-  .sidebar-actions { padding: 14px 6px 6px; border-top: 1px solid rgba(255,255,255,.1); margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
-  .sidebar-actions button, .sidebar-actions a { padding: 8px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700; text-align: center; cursor: pointer; text-decoration: none; border: none; }
-  .sidebar-actions .primary { background: var(--red); color: #fff; }
-  .sidebar-actions .primary:hover { background: var(--red-hover); }
-  .sidebar-actions .ghost { background: rgba(255,255,255,.08); color: #fff; }
-  .sidebar-actions .ghost:hover { background: rgba(255,255,255,.16); }
-  .sidebar-actions .logout { background: rgba(239,68,68,.18); color: #FCA5A5; border: 1px solid rgba(239,68,68,.35); }
-  .sidebar-actions .logout:hover { background: #DC2626; color: #fff; }
-
-  main { min-width: 0; }
-  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); backdrop-filter: blur(8px); border-bottom: 1px solid #E2E8F0; padding: 11px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .topbar h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: var(--navy); margin: 0; }
-  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .dirty-dot { width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block; margin-right: 5px; animation: pulse 1.2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
-  .btn-save { padding: 8px 18px; background: var(--red); color: #fff; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; border: none; }
-  .btn-save:hover { background: var(--red-hover); }
-  .btn-logout-top { padding: 7px 14px; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .btn-logout-top:hover { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
-  .hamburger { display: none; background: none; border: 1px solid #CBD5E1; border-radius: 8px; padding: 7px 10px; cursor: pointer; }
-  @media (max-width: 1024px) { .hamburger { display: inline-flex; } }
-
-  .content { padding: 22px; max-width: 1150px; margin: 0 auto; }
-
-  .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 13px; padding: 16px; margin-bottom: 14px; }
-  .card-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid #F1F5F9; gap: 8px; flex-wrap: wrap; }
-  .card-h h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--navy); font-size: 14px; margin: 0; }
-  .card-h .tag { font-size: 10px; font-weight: 800; background: #FEF2F2; color: var(--red); padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .5px; }
-
-  .fld { display: block; margin-bottom: 11px; }
-  .fld > span { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #64748B; margin-bottom: 4px; }
-  .fld input, .fld textarea, .fld select { width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 7px; font-size: 13px; color: #0F172A; background: #fff; outline: none; font-family: inherit; }
-  .fld input:focus, .fld textarea:focus, .fld select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(185,28,28,.08); }
-  .fld textarea { resize: vertical; min-height: 55px; }
-  .fld.check { display: flex; align-items: center; gap: 8px; }
-  .fld.check > span { margin: 0; }
-  .fld.check input { width: auto; }
-
-  .img-fld .row { display: flex; gap: 6px; align-items: stretch; }
-  .img-fld .row input { flex: 1; }
-  .upl-btn { padding: 8px 12px; background: var(--navy); color: #fff; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; display: flex; align-items: center; }
-  .upl-btn:hover { background: var(--red); }
-  .btn-clear-img { padding: 0 10px; background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; border-radius: 7px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .img-fld .preview { margin-top: 8px; width: 100%; height: 96px; border-radius: 7px; background: #F1F5F9; border: 1px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .img-fld .preview img { max-height: 100%; max-width: 100%; object-fit: contain; }
-  .img-fld .preview em { color: #94A3B8; font-size: 11px; font-style: normal; }
-
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-  .array-item { border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFBFC; }
-  .array-item-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
-  .array-item-num { background: var(--red); color: #fff; font-size: 10px; font-weight: 800; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  .btn-del { color: var(--red); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: 1px solid #FECACA; background: #FEF2F2; cursor: pointer; }
-  .btn-del:hover { background: var(--red); color: #fff; border-color: var(--red); }
-  .btn-add { padding: 7px 14px; background: var(--navy); color: #fff; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; border: none; margin-top: 6px; }
-  .btn-add:hover { background: var(--red); }
-
-  .pack-scroll { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px; }
-  .pack-table { width: 100%; min-width: 940px; border-collapse: collapse; font-size: 11px; }
-  .pack-table th { background: var(--navy); color: #fff; padding: 8px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; font-weight: 800; }
-  .pack-table td { border-bottom: 1px solid #F1F5F9; padding: 5px; vertical-align: top; }
-  .pack-table td:first-child { width: 180px; }
-  .pack-table input, .pack-table textarea { width: 100%; padding: 5px 6px; font-size: 11px; border: 1px solid #E2E8F0; border-radius: 5px; font-family: inherit; }
-  .pack-table textarea { min-height: 40px; resize: vertical; }
-  .pack-table tr:hover td { background: #F8FAFC; }
-
-  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 15px 35px rgba(11,19,43,.4); z-index: 9999; transform: translateY(80px); opacity: 0; transition: all .3s; pointer-events: none; }
-  .toast.show { transform: translateY(0); opacity: 1; }
-
-  .hidden { display: none !important; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPER ADMIN CMS 360° | Premium Agency</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #070D1F; color: #F8FAFC; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .cms-input { width: 100%; background: #0B132B; border: 1px solid rgba(255,255,255,0.15); border-radius: 0.75rem; padding: 0.65rem 0.9rem; color: #fff; font-size: 0.85rem; outline: none; }
+    .cms-input:focus { border-color: #B91C1C; }
+    .cms-card { background: #0B132B; border: 1px solid rgba(255,255,255,0.1); border-radius: 1.25rem; padding: 1.5rem; }
+    .tab-btn.active { background: #B91C1C; color: #fff; border-color: #B91C1C; }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-<!-- ============================================================
-     ÉCRAN DE CONNEXION ADMINISTRATEUR
-     ============================================================ -->
-<div class="login-gate" id="loginGate">
-  <div class="login-box">
-    <div class="login-logo">P</div>
-    <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:20px; color:#0B132B; margin:0 0 4px;">Connexion Studio Admin</h2>
-    <p style="font-size:12.5px; color:#64748B; margin:0 0 18px;">Identifiez-vous pour gérer le contenu en direct de <strong>Premium Agency</strong>.</p>
-
-    <form id="loginForm">
-      <label class="fld">
-        <span>Email administrateur</span>
-        <input type="email" id="loginEmail" required placeholder="admin@premium-agency.tg" autocomplete="username">
-      </label>
-      <label class="fld">
-        <span>Mot de passe</span>
-        <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
-      </label>
-      <p id="loginError" style="color:#B91C1C; font-size:12px; font-weight:600; margin:6px 0 12px; display:none;"></p>
-      <button type="submit" id="loginSubmitBtn" style="width:100%; padding:11px; background:#B91C1C; color:#fff; border:none; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer;">
-        Se connecter au Studio →
-      </button>
-    </form>
-    <div style="margin-top:14px; text-align:center;">
-      <a href="index.html" style="font-size:12px; color:#64748B; text-decoration:none;">← Retourner sur le site public</a>
+  <!-- ÉCRAN DE CONNEXION SÉCURISÉ AVEC OEIL AFFICHER/MASQUER MOT DE PASSE -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-[#070D1F] flex items-center justify-center p-4">
+    <div class="cms-card max-w-md w-full space-y-5 shadow-2xl">
+      <div>
+        <span class="px-3 py-1 rounded-full bg-red-600/20 text-red-400 text-xs font-bold uppercase">Super Admin Sécurisé</span>
+        <h1 class="text-2xl font-extrabold mt-2">CMS Intégral Premium Agency</h1>
+        <p class="text-xs text-slate-400 mt-1">Contrôle à 100 % de tous vos sites · Médias hébergés sur Hostinger</p>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Email Administrateur</label>
+          <input type="email" id="adminEmail" required placeholder="admin@premium-agency.tg" class="cms-input" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Mot de passe</label>
+          <div class="relative">
+            <input type="password" id="adminPass" required placeholder="••••••••••••" class="cms-input pr-11" />
+            <button type="button" id="togglePassBtn" aria-label="Afficher ou masquer le mot de passe" title="Afficher / Masquer le mot de passe" class="absolute inset-y-0 right-2.5 flex items-center px-2 text-slate-400 hover:text-white cursor-pointer">
+              <!-- Icône Œil Ouvert -->
+              <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <!-- Icône Œil Barré -->
+              <svg id="eyeClosedIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="authError" class="text-xs text-red-400 hidden"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#B91C1C] hover:bg-red-800 font-display font-bold text-sm cursor-pointer transition">
+          Déverrouiller le Super Admin →
+        </button>
+      </form>
     </div>
   </div>
-</div>
 
-<!-- ============================================================
-     INTERFACE ADMIN (MASQUÉE TANT QUE NON CONNECTÉ)
-     ============================================================ -->
-<div class="layout hidden" id="adminApp">
-  <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-logo">P</div>
-      <div>
-        <div class="brand-text">PREMIUM AGENCY</div>
-        <div class="brand-sub" id="adminUserLabel">Admin Panel</div>
-      </div>
-    </div>
-
-    <div class="nav-section-title">Contenu Principal</div>
-    <button class="nav-item" data-nav="general"><span class="ico">⚙️</span> Général & Réseaux</button>
-    <button class="nav-item" data-nav="liveBanner"><span class="ico">📢</span> Bandeau Live</button>
-    <button class="nav-item" data-nav="carousel"><span class="ico">🎬</span> Carrousel Hero</button>
-    <button class="nav-item" data-nav="marquee"><span class="ico">📜</span> Marquee défilant</button>
-    <button class="nav-item" data-nav="liveTV"><span class="ico">🔴</span> Live TV & Chat</button>
-    <button class="nav-item" data-nav="heroEditorial"><span class="ico">🎯</span> Hero Éditorial</button>
-    <button class="nav-item" data-nav="encocheBleue"><span class="ico">✓</span> Encoche Bleue</button>
-
-    <div class="nav-section-title">Sections Services</div>
-    <button class="nav-item" data-nav="vision"><span class="ico">👁️</span> Vision & Chiffres</button>
-    <button class="nav-item" data-nav="studio"><span class="ico">🎙️</span> Studio & Médias</button>
-    <button class="nav-item" data-nav="poles"><span class="ico">🧩</span> Pôles d'expertise</button>
-
-    <div class="nav-section-title">Offres & Tarifs</div>
-    <button class="nav-item" data-nav="packs"><span class="ico">💎</span> Les 5 Packs</button>
-    <button class="nav-item" data-nav="simulator"><span class="ico">🧮</span> Simulateur</button>
-    <button class="nav-item" data-nav="roi"><span class="ico">📈</span> Calculateur ROI</button>
-    <button class="nav-item" data-nav="quote"><span class="ico">📝</span> Devis</button>
-    <button class="nav-item" data-nav="siteDemos"><span class="ico">🖥️</span> Démos Sites</button>
-    <button class="nav-item" data-nav="packOffice"><span class="ico">💼</span> Pack Office</button>
-
-    <div class="nav-section-title">Preuve Sociale</div>
-    <button class="nav-item" data-nav="testimonials"><span class="ico">💬</span> Témoignages</button>
-    <button class="nav-item" data-nav="partners"><span class="ico">🤝</span> Partenaires</button>
-    <button class="nav-item" data-nav="lexique"><span class="ico">📖</span> Lexique / FAQ</button>
-
-    <div class="sidebar-actions">
-      <button class="primary" onclick="saveAll(false)">💾 Publier sur le site</button>
-      <button class="ghost" onclick="exportJSON()">⬇️ Exporter JSON</button>
-      <button class="ghost" onclick="document.getElementById('importFile').click()">⬆️ Importer JSON</button>
-      <input type="file" id="importFile" accept="application/json" hidden onchange="importJSON(event)">
-      <a class="ghost" href="index.html" target="_blank">👁️ Voir le site live</a>
-      <button class="logout" onclick="logoutAdmin()">🔒 Déconnexion</button>
-    </div>
-  </aside>
-
-  <!-- MAIN -->
-  <main>
-    <div class="topbar">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+  <!-- HEADER SUPER ADMIN -->
+  <header class="sticky top-0 z-40 bg-[#0B132B]/95 backdrop-blur border-b border-white/10 px-4 sm:px-8 py-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#B91C1C] flex items-center justify-center font-display font-extrabold">P</div>
         <div>
-          <h1 id="pageTitle">Général & Réseaux</h1>
-          <span id="cloudSyncBadge" style="font-size:11px; color:#059669; font-weight:600;">● Synchronisé avec Firestore</span>
+          <h1 class="font-display font-extrabold text-base sm:text-lg leading-none">SUPER ADMIN 360° — PREMIUM AGENCY</h1>
+          <span class="text-[11px] text-emerald-400 font-semibold">● Synchronisation instantanée (Médias sur votre hébergement Hostinger)</span>
         </div>
       </div>
-      <div class="topbar-actions">
-        <span id="dirtyIndicator" class="hidden" style="font-size:11px; color:#92400E; font-weight:700;"><span class="dirty-dot"></span>Non publié</span>
-        <button class="btn-save" onclick="saveAll(false)">💾 Publier</button>
-        <button class="btn-save" style="background:#0B132B;" onclick="saveAll(true)">💾 Publier & Déconnecter</button>
-        <button class="btn-logout-top" onclick="logoutAdmin()">🔒 Déconnexion</button>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold">🌐 Site Principal</a>
+        <a href="marketplace.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold">🛍️ Marketplace</a>
+        <button type="button" id="publishAllBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs shadow-lg cursor-pointer transition">
+          🚀 PUBLIER TOUT EN DIRECT
+        </button>
+        <button type="button" id="logoutBtn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-red-600/30 text-xs text-slate-300 cursor-pointer">Quitter</button>
       </div>
     </div>
 
-    <div class="content" id="content"></div>
+    <!-- BARRE D'ONGLETS SUPER ADMIN -->
+    <div class="max-w-7xl mx-auto flex flex-wrap gap-2 mt-4 pt-3 border-t border-white/10">
+      <button type="button" data-tab="tab-nav" class="tab-btn active px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">1. Navigation, Contacts & Adresses</button>
+      <button type="button" data-tab="tab-carousel" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">2. Carrousel & Affiches Hero</button>
+      <button type="button" data-tab="tab-studio" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">3. Studio Médias, Live & Podcasts</button>
+      <button type="button" data-tab="tab-texts" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">4. Textes Sections, Packs & Office</button>
+      <button type="button" data-tab="tab-social" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">5. Partenaires & Avis Clients</button>
+      <button type="button" data-tab="tab-market" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">6. Marketplace & Blog Portfolio</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 flex-1 space-y-6">
+    <div id="toastSave" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-emerald-600 text-white font-display font-bold text-sm shadow-2xl">
+      ✓ Toutes vos modifications ont été publiées instantanément !
+    </div>
+
+    <!-- ===================================================================
+         ONGLET 1 : NAVIGATION, CONTACTS, LOCALISATION & RÉSEAUX
+    ==================================================================== -->
+    <section id="tab-nav" class="cms-tab space-y-6">
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">📍 Adresses, Localisation, Téléphones, Mails & Réseaux</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div><label class="text-xs text-slate-400 block mb-1">Téléphone Principal Affiché</label><input type="text" id="cfgPhone" class="cms-input" placeholder="+228 73 22 39 39" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Numéro WhatsApp (format international sans +)</label><input type="text" id="cfgWhatsapp" class="cms-input" placeholder="22873223939" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Email Officiel</label><input type="email" id="cfgEmail" class="cms-input" placeholder="contact@premium-agency.tg" /></div>
+          <div class="sm:col-span-2"><label class="text-xs text-slate-400 block mb-1">Adresse Physique Complète (Partout sur le site & pied de page)</label><input type="text" id="cfgAddress" class="cms-input" placeholder="Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé - Togo" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Lien Google Maps (Itinéraire)</label><input type="text" id="cfgMapsUrl" class="cms-input" placeholder="https://maps.google.com/?q=..." /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Horaires d'ouverture</label><input type="text" id="cfgHours" class="cms-input" placeholder="Lun - Sam : 08h00 - 19h00" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Lien Facebook</label><input type="text" id="cfgFb" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Lien Instagram</label><input type="text" id="cfgIg" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Lien TikTok</label><input type="text" id="cfgTiktok" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Lien YouTube</label><input type="text" id="cfgYt" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Lien LinkedIn</label><input type="text" id="cfgLi" class="cms-input" /></div>
+        </div>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold">Barre de Navigation — Site Principal (`index.html`)</h2>
+          <button type="button" onclick="addNavRow('main')" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold cursor-pointer">+ Ajouter un lien</button>
+        </div>
+        <div id="mainNavEditor" class="space-y-2.5"></div>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-extrabold">Barre de Navigation — Marketplace (`marketplace.html`)</h2>
+          <button type="button" onclick="addNavRow('market')" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold cursor-pointer">+ Ajouter un lien</button>
+        </div>
+        <div id="marketNavEditor" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ONGLET 2 : CARROUSEL BROADCAST (IMAGES/VIDÉOS/TEXTES/BOUTONS) & AFFICHES
+    ==================================================================== -->
+    <section id="tab-carousel" class="cms-tab hidden space-y-6">
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">🎞️ Carrousel Principal (`#broadcastCarousel`) — Images, Vidéos, Textes & Boutons</h2>
+            <p class="text-xs text-slate-400">Uploadez vos photos/vidéos dans <code>assets/videos/</code> ou <code>assets/images/</code> sur Hostinger et renseignez leur chemin.</p>
+          </div>
+          <button type="button" onclick="addCarouselSlide()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-xs font-bold cursor-pointer">+ Ajouter une Slide au Carrousel</button>
+        </div>
+        <div id="carouselEditor" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">🖼️ Les 3 Affiches Officielles sous le Hero</h2>
+        <div id="postersEditor" class="grid md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ONGLET 3 : STUDIO & MÉDIAS (GALERIE N°1-N°6), LIVE TV & PODCASTS
+    ==================================================================== -->
+    <section id="tab-studio" class="cms-tab hidden space-y-6">
+      <!-- LIVE DIRECT -->
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">🔴 Régie Live Direct (`#live-tv`)</h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Statut du Direct</label>
+            <select id="liveActive" class="cms-input">
+              <option value="true">🟢 En Direct (Lecteur actif)</option>
+              <option value="false">⚪ Hors ligne</option>
+            </select>
+          </div>
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Émission / Invité du jour</label><input type="text" id="liveHost" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Lien Embed YouTube / TikTok / Restream</label><input type="text" id="liveUrl" class="cms-input" /></div>
+        </div>
+      </div>
+
+      <!-- STUDIO & MÉDIAS (GALERIE N°1 À N°6) -->
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">🎬 Section Studio & Médias (`#studio` — Galerie Visuels & Vidéos)</h2>
+            <p class="text-xs text-slate-400">Gérez les médias de la grille Studio (ex: <code>assets/videos/plateau-1.mp4</code> ou <code>assets/images/studio-1.jpg</code>).</p>
+          </div>
+          <button type="button" onclick="addStudioMedia()" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold cursor-pointer">+ Ajouter un Média Studio</button>
+        </div>
+        <div id="studioMediaEditor" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- HUB PODCASTS INVITÉS -->
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">🎙️ Hub Podcasts & Invités (Covers, Fichiers Audio MP3 & Textes)</h2>
+            <p class="text-xs text-slate-400">Dès que vous recevez un invité, ajoutez ou modifiez sa photo de couverture (<code>assets/podcasts/invite.jpg</code>) et son fichier audio (<code>assets/podcasts/episode.mp3</code>).</p>
+          </div>
+          <button type="button" onclick="addPodcastEpisode()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-xs font-bold cursor-pointer">+ Nouvel Épisode Invité</button>
+        </div>
+        <div id="podcastsEditor" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ONGLET 4 : TOUS LES TEXTES DES SECTIONS, TARIFS & PACK OFFICE
+    ==================================================================== -->
+    <section id="tab-texts" class="cms-tab hidden space-y-6">
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">✍️ Tous les Textes, Titres & Boutons de chaque Section (`index.html`)</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="text-xs text-slate-400 block mb-1">Bandeau Live Supérieur</label><input type="text" id="cfgBannerText" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Badge Hero</label><input type="text" id="txtHeroBadge" class="cms-input" /></div>
+          <div class="md:col-span-2"><label class="text-xs text-slate-400 block mb-1">Titre Principal Hero (H1)</label><input type="text" id="cfgHeroTitle" class="cms-input" /></div>
+          <div class="md:col-span-2"><label class="text-xs text-slate-400 block mb-1">Paragraphe Sous-titre Hero</label><textarea rows="2" id="cfgHeroSub" class="cms-input"></textarea></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Section Vision (`#vision`)</label><input type="text" id="txtVisionTitle" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Texte Section Vision (`#vision`)</label><textarea rows="2" id="txtVisionDesc" class="cms-input"></textarea></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Section Studio (`#studio`)</label><input type="text" id="txtStudioTitle" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Texte Section Studio (`#studio`)</label><textarea rows="2" id="txtStudioDesc" class="cms-input"></textarea></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Encoche Bleue (`#encoche-bleue`)</label><input type="text" id="txtBadgeTitle" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Texte Encoche Bleue (`#encoche-bleue`)</label><textarea rows="2" id="txtBadgeDesc" class="cms-input"></textarea></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Section 4 Pôles (`#poles`)</label><input type="text" id="txtPolesTitle" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Texte Section 4 Pôles (`#poles`)</label><textarea rows="2" id="txtPolesDesc" class="cms-input"></textarea></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Aperçu Marketplace (`#marketplace-preview`)</label><input type="text" id="txtMpPrevTitle" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Image Aperçu Marketplace (`assets/...`)</label><input type="text" id="txtMpPrevImg" class="cms-input" /></div>
+        </div>
+      </div>
+
+      <!-- TARIFS DES 5 PACKS -->
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">💎 Tarifs des 5 Packs Digitaux (F CFA)</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div><label class="text-xs text-slate-400 block mb-1">Bronze</label><input type="text" id="priceBronze" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Argent</label><input type="text" id="priceArgent" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Gold</label><input type="text" id="priceGold" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Platine</label><input type="text" id="pricePlatine" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Diamant</label><input type="text" id="priceDiamant" class="cms-input" /></div>
+        </div>
+      </div>
+
+      <!-- PACK OFFICE & AFFICHE PUB -->
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">💼 Section Pack Office & Affiche Publicitaire (`#pack-office`)</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="text-xs text-slate-400 block mb-1">Badge</label><input type="text" id="poBadge" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Pack Office</label><input type="text" id="poTitle" class="cms-input" /></div>
+          <div class="sm:col-span-2"><label class="text-xs text-slate-400 block mb-1">Description</label><textarea rows="2" id="poDesc" class="cms-input"></textarea></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Texte du Bouton</label><input type="text" id="poCtaText" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Image Affiche (`assets/images/...`)</label><input type="text" id="poPosterImg" class="cms-input" /></div>
+        </div>
+      </div>
+
+      <!-- VISIBILITÉ DES SECTIONS -->
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">👁️ Afficher / Masquer des Sections sur `index.html`</h2>
+        <div id="sectionsToggles" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ONGLET 5 : LOGOS PARTENAIRES & AVIS CLIENTS
+    ==================================================================== -->
+    <section id="tab-social" class="cms-tab hidden space-y-6">
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">🤝 Logos des Partenaires (`#partners-grid`)</h2>
+            <p class="text-xs text-slate-400">Uploadez les logos dans <code>assets/images/</code> sur Hostinger et ajoutez-les ici.</p>
+          </div>
+          <button type="button" onclick="addPartnerLogo()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] text-xs font-bold cursor-pointer">+ Ajouter un Partenaire</button>
+        </div>
+        <div id="partnersEditor" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-lg font-extrabold">⭐ Témoignages & Avis Clients (`#avis-clients`)</h2>
+          <button type="button" onclick="addClientReview()" class="px-4 py-2.5 rounded-xl bg-white/10 text-xs font-bold cursor-pointer">+ Ajouter un Avis</button>
+        </div>
+        <div id="clientsEditor" class="grid md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ONGLET 6 : MARKETPLACE INTÉGRALE (TEXTES, 3 PACKS, PRODUITS & PORTFOLIO)
+    ==================================================================== -->
+    <section id="tab-market" class="cms-tab hidden space-y-6">
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">🛍️ Textes & En-tête de la Marketplace (`marketplace.html`)</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Hero Marketplace</label><input type="text" id="mpHeroTitle" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Sous-titre Hero Marketplace</label><input type="text" id="mpHeroSub" class="cms-input" /></div>
+        </div>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <h2 class="text-lg font-extrabold">📦 Les 3 Packs Print & Goodies (`marketplace.html`)</h2>
+        <div id="mpPacksEditor" class="grid md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">🧢 Catalogue Produits Personnalisés (`assets/marketplace/...`)</h2>
+            <p class="text-xs text-slate-400">Gérez tous vos supports (kakémonos, polos, gourdes, montres, sacoches, cartes, flyers).</p>
+          </div>
+          <button type="button" onclick="addProduct()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] text-xs font-bold cursor-pointer">+ Nouveau Produit</button>
+        </div>
+        <div id="productsEditor" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">📸 Blog Portfolio — Réalisations en Images (`assets/portfolio/...`)</h2>
+          </div>
+          <button type="button" onclick="addPortfolio()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] text-xs font-bold cursor-pointer">+ Publier une Réalisation</button>
+        </div>
+        <div id="portfolioEditor" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
   </main>
-</div>
 
-<div class="toast" id="toast"></div>
+ <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBSkQcRkydkVlduyguzS9sjeidpacz3E1g",
-  authDomain: "premium-agency-4cd62.firebaseapp.com",
-  projectId: "premium-agency-4cd62",
-  storageBucket: "premium-agency-4cd62.firebasestorage.app",
-  messagingSenderId: "996714881433",
-  appId: "1:996714881433:web:670c13ce17d67a4c9fb308",
-  measurementId: "G-7JXGLQRKEK"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-const configRef = doc(db, "site", "config");
-
-// Identifiants administrateur
-const FALLBACK_ADMIN = {
-  email: "admin@premium-agency.tg",
-  pass: "Premium2026@"
-};
-const SESSION_KEY = "pa_admin_session_active";
-
-const loginGate = document.getElementById("loginGate");
-const adminApp = document.getElementById("adminApp");
-const loginForm = document.getElementById("loginForm");
-const loginError = document.getElementById("loginError");
-const adminUserLabel = document.getElementById("adminUserLabel");
-
-function unlockAdmin(emailLabel) {
-  loginGate.classList.add("hidden");
-  adminApp.classList.remove("hidden");
-  adminUserLabel.textContent = emailLabel || "Admin Connecté";
-  initAdminData();
-}
-
-function lockAdmin() {
-  sessionStorage.removeItem(SESSION_KEY);
-  adminApp.classList.add("hidden");
-  loginGate.classList.remove("hidden");
-  document.getElementById("loginPassword").value = "";
-}
-
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    sessionStorage.setItem(SESSION_KEY, user.email);
-    unlockAdmin(user.email);
-  } else if (sessionStorage.getItem(SESSION_KEY)) {
-    unlockAdmin(sessionStorage.getItem(SESSION_KEY));
-  } else {
-    lockAdmin();
-  }
-});
-
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  loginError.style.display = "none";
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const btn = document.getElementById("loginSubmitBtn");
-  btn.textContent = "Vérification…";
-  btn.disabled = true;
-
-  try {
-    const cred = await signInWithEmailAndPassword(auth, email, password);
-    sessionStorage.setItem(SESSION_KEY, cred.user.email);
-    unlockAdmin(cred.user.email);
-  } catch (err) {
-    if (email.toLowerCase() === FALLBACK_ADMIN.email && password === FALLBACK_ADMIN.pass) {
-      sessionStorage.setItem(SESSION_KEY, email);
-      unlockAdmin(email);
-    } else {
-      loginError.textContent = "Email ou mot de passe incorrect.";
-      loginError.style.display = "block";
-    }
-  } finally {
-    btn.textContent = "Se connecter au Studio →";
-    btn.disabled = false;
-  }
-});
-
-window.logoutAdmin = async function () {
-  if (window.DIRTY && !confirm("Vous avez des modifications non publiées. Quitter quand même ?")) return;
-  try { await signOut(auth); } catch (_) {}
-  lockAdmin();
-  toast("🔒 Vous êtes déconnecté.");
-};
-
-/* ============================================================
-   DATA MODEL — Structure complète, alignée sur index.html
-   ============================================================ */
-const STORAGE_KEY = 'premium_agency_admin_v1';
-
-const DEFAULT_DATA = {
-  general: {
-    phone: '+228 73 22 39 39',
-    address: 'Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé',
-    email: 'contact@premium-agency.tg',
-    social: { facebook: '#', instagram: '#', tiktok: '#', youtube: '#', linkedin: '#' }
-  },
-  liveBanner: {
-    badge: 'EN DIRECT',
-    text: 'Le studio Premium Agency est en direct maintenant — posez vos questions et réservez votre passage plateau.',
-    ctaText: 'Regarder le live →',
-    ctaUrl: '#live-tv'
-  },
-  carousel: {
-    slides: [
-      { mediaType: 'video', imageUrl: 'assets/images/affiche-1.jpg', videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-modern-architecture-house-with-pool-27501-large.mp4',
-        category: 'DIFFUSION SOUSCRIPTEUR • À LA UNE',
-        title: 'Propulsez Votre Marque en Direct & en 4K',
-        subtitle: 'Suivez nos directs gratuits interactifs, obtenez votre encoche bleue officielle (WhatsApp, Meta, TikTok) et réservez votre passage plateau.',
-        cta1Text: 'Regarder le Live Direct →', cta1Url: '#live-tv',
-        cta2Text: 'Diffuser votre pub ici', cta2Url: '#',
-        duration: 9000, label: '01 • SPOT VIDÉO' },
-      { mediaType: 'image', imageUrl: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1920&q=85', videoUrl: '',
-        category: 'CERTIFICATION OFFICIELLE • BADGE VÉRIFIÉ',
-        title: 'Obtenez Votre Encoche Bleue (WhatsApp, Facebook, Instagram, TikTok)',
-        subtitle: "Protégez votre marque contre l'usurpation et multipliez immédiatement la confiance de vos clients grâce au badge vérifié officiel.",
-        cta1Text: 'Certifier mes comptes →', cta1Url: '#encoche-bleue',
-        cta2Text: 'Devenir souscripteur', cta2Url: '#',
-        duration: 6500, label: '02 • ENCOCHE BLEUE' },
-      { mediaType: 'image', imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85', videoUrl: '',
-        category: 'ACTUALITÉ & RÉSEAU • EN CONTINU',
-        title: '40 000+ Partages Mensuels & Sites Haute Conversion',
-        subtitle: "Lancements, promotions flash, événements et créations web professionnelles à Lomé et à l'international.",
-        cta1Text: 'Voir nos 5 Packs →', cta1Url: '#packs',
-        cta2Text: '', cta2Url: '',
-        duration: 6500, label: '03 • RÉSEAU MÉDIAS' }
-    ]
-  },
-  marquee: {
-    items: [
-      '★ LIVE DIRECT INTERACTIF SUR LE SITE',
-      'OBTENTION ENCOCHE BLEUE (WHATSAPP • FACEBOOK • INSTAGRAM • TIKTOK)',
-      '40 000+ PARTAGES MENSUELS',
-      'SITES WEB & E-COMMERCE HAUTE CONVERSION',
-      'RUE 304 TOT LOMÉ'
-    ]
-  },
-  liveTV: {
-    title: 'Regardez nos Lives en direct sur le site.',
-    subtitle: "Accès 100 % gratuit pour les spectateurs : envoyez des réactions en direct, posez vos questions dans le chat ou réservez votre propre passage en direct pour présenter votre entreprise.",
-    hostName: 'Premium Agency Official',
-    hostLocation: 'Plateau Direct · Rue 304 TOT, Lomé',
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-working-on-his-laptop-308-large.mp4',
-    initialViewers: 1284,
-    initialLikes: 8420,
-    chatMessages: [
-      { name: 'Koffi_Lomé', color: 'sky', text: "Super qualité d'image depuis le téléphone ! 🔥" },
-      { name: 'Afiwa_Shop', color: 'emerald', text: 'Bonsoir Premium Agency, intéressée par le Pack Gold et l\'encoche bleue.' },
-      { name: 'Mawuli_Tech', color: 'amber', text: 'Comment réserver un passage pour présenter ma boutique la semaine prochaine ?' }
-    ],
-    liveOffer: {
-      tag: 'OFFRE LIVE',
-      text: 'Audit Gratuit + Encoche Bleue + Pack Visibilité',
-      ctaText: 'Profiter →',
-      ctaUrl: '#audit'
-    }
-  },
-  heroEditorial: {
-    title: 'Propulsez votre marque',
-    titleAccent: 'vers une visibilité maximale',
-    subtitle: "Premium Agency accompagne les entreprises ambitieuses à Lomé et à l'international : sites web haute conversion, studio Live interactif, obtention de l'encoche bleue et relais massifs.",
-    cta1Text: 'Demander mon audit gratuit', cta1Url: '#audit',
-    cta2Text: 'Voir nos 5 Packs', cta2Url: '#packs',
-    postersCardTitle: 'Nos affiches & campagnes',
-    postersCardSubtitle: 'Cliquez pour voir nos 03 visuels officiels',
-    seatLabel: 'Siège & Studio Plateau',
-    seatTitle: 'Studio Live, Podcast & Certification',
-    seatAddress: 'Rue 304 TOT (côté AKAM BTP), Lomé',
-    countdownLabel: 'Prochain créneau Live boosté dans',
-    posters: [
-      { url: 'assets/images/affiche-1.jpg', alt: 'Affiche Campagne Visibilité' },
-      { url: 'assets/images/affiche-2.jpg', alt: 'Affiche Studio Live & Podcast' },
-      { url: 'assets/images/affiche-3.jpg', alt: 'Affiche Digitalisation & Web' }
-    ],
-    countdown: { days: 4, hours: 14, minutes: 20, seconds: 55 }
-  },
-  encocheBleue: {
-    title: 'Obtenez votre Encoche Bleue sur tous vos réseaux.',
-    subtitle: "Nous prenons en charge la préparation complète de votre dossier, la conformité de vos pages et l'activation officielle du badge vérifié sur vos comptes professionnels et personnels.",
-    cards: [
-      { title: 'WhatsApp Business', desc: 'Badge vérifié officiel Meta Verified à côté du nom de votre entreprise dans les discussions clients.' },
-      { title: 'Facebook Pro', desc: 'Certification de votre Page Entreprise ou Profil Créateur + protection active contre les faux comptes.' },
-      { title: 'Instagram', desc: 'Meilleure portée organique, crédibilité immédiate auprès des partenaires et support prioritaire.' },
-      { title: 'TikTok & YouTube', desc: 'Accompagnement à la vérification officielle des chaînes et comptes créateurs/entreprises à forte audience.' }
-    ],
-    ctaTitle: 'Prêt à certifier votre marque avec le badge bleu officiel ?',
-    ctaSubtitle: "Vérification d'éligibilité gratuite et lancement sous 24h à 72h.",
-    ctaText: 'Demander mon encoche bleue',
-    ctaPack: 'Obtention Encoche Bleue (WhatsApp / Facebook / Instagram / TikTok)'
-  },
-  vision: {
-    title: 'Une stratégie digitale',
-    titleAccent: 'de haut niveau.',
-    subtitle: "Un accompagnement structuré, conçu pour les PME, commerces, institutions et grandes entreprises : création de votre identité de marque, site web professionnel, tournages en plateau Live & Podcast, certification Encoche Bleue et relais massif sur les réseaux sociaux.",
-    stats: [
-      { value: '40 000+', label: 'partages mensuels via nos relais' },
-      { value: '+2 000', label: 'spectateurs ciblés par Live boosté' }
-    ],
-    beforeAfter: {
-      afterBadge: 'APRÈS PREMIUM AGENCY',
-      afterTitle: 'Marque Certifiée ✓, Site Pro & +2 000 Spectateurs en Live',
-      afterBullets: [
-        '✓ Comptes vérifiés avec Encoche Bleue & site web rapide 24h/24',
-        '✓ 1ère page Google (SEO/SEA) & relais 40 000 partages',
-        '✓ Vidéos 4K & Lives interactifs qui convertissent vos prospects'
-      ],
-      beforeBadge: 'AVANT (VISIBILITÉ LIMITÉE)',
-      beforeTitle: 'Absence sur Google & Publications Sans Portée',
-      beforeBullets: [
-        '✕ Aucun site professionnel pour rassurer les clients',
-        '✕ Visuels amateurs et faible engagement sur les réseaux',
-        '✕ Dépendance uniquement au bouche-à-oreille'
-      ]
-    }
-  },
-  studio: {
-    title: 'Une vitrine médiatique au service de votre marque.',
-    subtitle: 'Émission après émission, campagne après campagne, notre plateau Live & Podcast et notre studio de création propulsent la crédibilité des entreprises ambitieuses.',
-    showcases: [
-      { tag: 'N°1 · STUDIO LIVE', title: 'Émission Business & Vente en Direct', guest: 'Diffusion boostée auprès de +2 000 spectateurs qualifiés à Lomé', image: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
-      { tag: 'N°2 · PODCAST 4K', title: 'Podcast Stratégie & Croissance', guest: 'Interviews de dirigeants & entrepreneurs inspirants', image: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
-      { tag: 'N°3 · LIVE PRODUIT', title: 'Lancement Produit en Direct', guest: 'Présentez vos nouveautés en live avec offre spéciale', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' }
-    ],
-       studio: {
-    title: 'Une vitrine médiatique au service de votre marque.',
-    subtitle: 'Émission après émission, campagne après campagne, notre plateau Live & Podcast et notre studio de création propulsent la crédibilité des entreprises ambitieuses.',
-    showcases: [
-      { tag: 'N°1 · STUDIO LIVE', title: 'Émission Business & Vente en Direct', guest: 'Diffusion boostée auprès de +2 000 spectateurs qualifiés à Lomé', image: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
-      { tag: 'N°2 · PODCAST 4K', title: 'Podcast Stratégie & Croissance', guest: 'Interviews de dirigeants & entrepreneurs inspirants', image: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' },
-      { tag: 'N°3 · LIVE PRODUIT', title: 'Lancement Produit en Direct', guest: 'Présentez vos nouveautés en live avec offre spéciale', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80', ctaText: 'Réserver ce format', ctaUrl: '#audit' }
-    ],
-    podcasts: [
-      {
-        id: 1,
-        title: "Comment doubler ses ventes locales grâce au digital à Lomé",
-        desc: "Avec l'équipe Premium Agency · Épisode 01",
-        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-        coverUrl: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
-        lyrics: "Bienvenue dans le studio de Premium Agency...\n\nPour doubler ses ventes locales, il faut comprendre une chose : vos clients sont sur leur téléphone.\n\nLe digital, ce n'est pas juste un site web. C'est un écosystème. C'est le site, c'est le Live, c'est l'encoche bleue.\n\n[Refrain]\nQuand vous avez un site pro, un badge vérifié sur WhatsApp, et que vous passez en direct... vous devenez une autorité.",
-        duration: "03:45"
-      },
-      {
-        id: 2,
-        title: "L'importance de l'Encoche Bleue pour une PME",
-        desc: "Avec l'équipe Premium Agency · Épisode 02",
-        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-        coverUrl: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
-        lyrics: "Pourquoi le badge bleu change tout ?\n\n1. La confiance instantanée.\n2. La protection contre l'usurpation.\n3. L'augmentation de la portée organique.\n\nDans cet épisode, nous décryptons le processus complet d'obtention.",
-        duration: "04:12"
-      },
-      {
-        id: 3,
-        title: "Réussir son premier Live commercial",
-        desc: "Avec l'équipe Premium Agency · Épisode 03",
-        audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-        coverUrl: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
-        lyrics: "Le trac avant un Live ? C'est normal.\n\nVoici les 3 étapes clés :\n- La préparation du script.\n- L'échauffement de l'audience.\n- L'offre irrésistible à la fin.\n\nRéservez votre passage plateau avec Premium Agency.",
-        duration: "05:30"
-      }
-    ]
-  },
-  poles: {
-    title: 'Quatre pôles, une seule agence.',
-    subtitle: "Du lancement de votre identité jusqu'à la vente en ligne, l'encoche bleue et le passage en direct.\nAccompagnement sur-mesure · Rue 304 TOT, Lomé",
-    tabs: [
-      { name: 'Web & SEO', sub: 'Niveaux 1 à 5', contentTitle: 'Pôle Web, SEO & E-commerce', content: "Sites vitrines essentiels, sites pro multi-pages, boutiques e-commerce, référencement naturel Google (SEO) et campagnes publicitaires (SEA). Livraison rapide et haute conversion." },
-      { name: 'Live & Podcast', sub: 'Studio Interactif', contentTitle: 'Pôle Studio Live & Podcast', content: 'Plateau Live 4K, Podcast professionnel, captation multi-caméras, diffusion interactive sur votre site et réseaux, direction artistique et montage.' },
-      { name: 'Relais & Badge ✓', sub: '40 000 partages', contentTitle: 'Pôle Relais & Certification', content: "Relais massifs sur réseaux (jusqu'à 40 000 partages/mois), gestion de statuts WhatsApp, obtention de l'encoche bleue officielle (WhatsApp, Facebook, Instagram, TikTok)." },
-      { name: 'Formation & Print', sub: 'Équipe & Office', contentTitle: 'Pôle Formation & Print', content: 'Formation équipe aux outils digitaux, activation Pack Office à vie, supports imprimés (cartes de visite, flyers, kakémonos, roll-ups) et identité visuelle complète.' }
-    ]
-  },
-  packs: {
-    sectionTitle: 'Nos 5 Packs de Communication.',
-    sectionSubtitle: "Chaque pack inclut automatiquement l'intégralité du pack précédent. Plus la durée est longue, plus votre entreprise gagne en visibilité et en clients.",
-    availabilityText: 'Disponibilité Studio & Accompagnement : 3 places restantes ce mois-ci',
-    headers: [
-      { name: 'Pack Bronze', price: '59 900', duration: '1 mois', badge: '', highlighted: false, ctaLabel: 'Choisir Bronze' },
-      { name: 'Pack Argent', price: '89 900', duration: '2 mois', badge: '', highlighted: false, ctaLabel: 'Choisir Argent' },
-      { name: 'Pack Gold', price: '128 900', duration: '3 mois', badge: 'Le plus choisi', highlighted: true, ctaLabel: 'Choisir Gold' },
-      { name: 'Pack Platine', price: '183 900', duration: '4 mois', badge: '', highlighted: false, ctaLabel: 'Choisir Platine' },
-      { name: 'Pack Diamant', price: '240 900', duration: '6 mois', badge: 'Prestige 360°', highlighted: true, ctaLabel: 'Choisir Diamant' }
-    ],
-    rows: [
-      { label: 'Création de Site Web', values: ['Niveau 1 : Site vitrine essentiel (1 an)', 'Niveau 2 : Site vitrine personnalisé', 'Niveau 3 : Site pro + Gestionnaire', 'Niveau 4 : Site E-Commerce qui vend', 'Niveau 5 : Site Premium Complet'] },
-      { label: 'Google SEO & SEA', values: ['Fiche Google Maps', 'Fiche Google Maps', '✓ SEO & SEA gratuits', '✓ SEO & SEA inclus', '✓ SEO & SEA prioritaires'] },
-      { label: 'Logo & Charte Graphique', values: ['Non inclus', 'Logo gratuit + Charte Niv. 1', 'Logo + Charte Niv. 2', 'Logo + Charte Niv. 3', 'Logo + Charte Niv. 3 Complète'] },
-      { label: 'Lives Boostés (Studio & Site)', values: ['En option', '2 lives (1 000 spectateurs)', '2 lives (1 000 spectateurs)', '3 lives (+1 000 spectateurs)', '4 lives/mois (+2 000 spectateurs)'] },
-      { label: 'Vidéos Promo & Podcasts', values: ['Scripts fournis', 'Scripts fournis', '4 vidéos + 1 podcast / mois', '8 vidéos + 2 podcasts', '12 vidéos + 3 podcasts'] },
-      { label: 'Relais & Partages Mensuels', values: ['10 000 partages / mois', '10 000 partages / mois', '30 000 partages/mois + 20 statuts WhatsApp/sem.', '40 000 partages/mois + Pub WhatsApp', '40 000+ partages/mois + Diffusion max'] },
-      { label: 'Obtention Encoche Bleue ✓', values: ['En option', 'En option', 'Accompagnement dossier', '✓ Certification 1 réseau', '✓ Certification Multi-réseaux'] },
-      { label: 'Supports Imprimés (Print)', values: ['Non inclus', 'Non inclus', 'Non inclus', '100 cartes, 50 flyers, 1 kakémono', '200 cartes, 200 flyers, 2 kakémonos'] },
-      { label: 'Formation & Pack Office', values: ['En option (4 999 F)', 'En option (4 999 F)', 'En option (4 999 F)', 'Formation équipe + 3 Pack Office à vie', 'Formation équipe + 5 Pack Office à vie'] }
-    ]
-  },
-  simulator: {
-    title: 'Quel pack correspond le mieux à votre entreprise ?',
-    subtitle: 'Recommandation instantanée',
-    goals: [
-      { value: 'vitrine', label: 'Être présent en ligne (Site vitrine + Google)' },
-      { value: 'leads', label: 'Attirer des clients rapidement (Lives + Vidéos + SEO)' },
-      { value: 'ecommerce', label: 'Vendre mes produits en ligne (Boutique E-commerce)' },
-      { value: 'domination', label: 'Dominer mon marché sur 6 mois (Tout inclus + Encoche Bleue)' }
-    ],
-    studioOptions: [
-      { value: 'no', label: 'Pas pour le moment' },
-      { value: 'yes', label: 'Oui, je veux passer en direct et en vidéo' }
-    ],
-    budgets: [
-      { value: 'low', label: 'Moins de 90 000 F CFA' },
-      { value: 'mid', label: 'Entre 90 000 et 150 000 F CFA' },
-      { value: 'high', label: 'Plus de 180 000 F CFA' }
-    ]
-  },
-  roi: {
-    title: 'Estimez votre gain mensuel',
-    subtitle: "Ajustez vos chiffres pour visualiser le retour sur investissement d'une campagne Premium Agency.",
-    defaultAvg: 25000, defaultClients: 15, minAvg: 5000, maxAvg: 200000, stepAvg: 5000, minClients: 3, maxClients: 80
-  },
-  quote: {
-    title: 'Composez votre devis chiffré',
-    subtitle: 'Sélectionnez votre formule et vos options pour obtenir un récapitulatif prêt à valider.',
-    officePrice: 4999,
-    packs: [
-      { value: 59900, label: 'Pack Bronze (1 mois)' },
-      { value: 89900, label: 'Pack Argent (2 mois)' },
-      { value: 128900, label: 'Pack Gold (3 mois)' },
-      { value: 183900, label: 'Pack Platine (4 mois)' },
-      { value: 240900, label: 'Pack Diamant (6 mois)' }
-    ]
-  },
-    siteDemos: {
-    title: 'Découvrez le type de site inclus dans chaque pack.',
-    subtitle: "Cliquez sur un pack (Bronze, Argent, Gold, Platine ou Diamant) pour explorer l'architecture du site livré et tester son rendu en direct sur ordinateur ou mobile.",
-    demos: [
-      { level: 'Niveau 1', price: '59 900', title: 'Site Vitrine Essentiel', desc: 'Un site one-page professionnel, responsive, avec fiche Google Maps. Idéal pour démarrer.', image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-bronze.html', features: ['1 page (Accueil)', 'Formulaire de contact', 'Fiche Google Maps', 'Hébergement 1 an inclus', 'Responsive mobile'] },
-      { level: 'Niveau 2', price: '89 900', title: 'Site Vitrine Personnalisé', desc: 'Site multi-pages sur-mesure avec logo et charte graphique, optimisé SEO de base.', image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-argent.html', features: ['4 à 6 pages', 'Logo + charte Niv. 1', 'SEO de base', 'Blog intégré', 'Galerie photos'] },
-      { level: 'Niveau 3', price: '128 900', title: 'Site Pro + Gestionnaire & SEO Google', desc: 'Site professionnel multi-pages conçu pour générer des contacts qualifiés et apparaître sur Google.', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-gold.html', features: ['8 à 12 pages', 'SEO & SEA gratuits', 'Gestionnaire de contenu', 'Blog + newsletter', 'Analytics'] },
-      { level: 'Niveau 4', price: '183 900', title: 'Site E-Commerce qui vend', desc: 'Boutique en ligne complète avec paiement Mobile Money et carte, gestion de stock et commandes.', image: 'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-platine.html', features: ['Boutique illimitée', 'Paiement Mobile Money + CB', 'Gestion stocks & commandes', 'SEO & SEA inclus', 'Formation équipe'] },
-      { level: 'Niveau 5', price: '240 900', title: 'Site Premium Complet', desc: 'Solution digitale 360° : e-commerce, espace client, blog premium, CRM intégré et optimisation maximale.', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80', url: 'demos/pack-diamant.html', features: ['Tout le Niveau 4', 'Espace client dédié', 'CRM intégré', 'SEO & SEA prioritaires', 'Support dédié 24/7'] }
-    ]
-  },
-  packOffice: {
-    title: 'Activation Pack Office (Word, Excel, PowerPoint) à vie — 4 999 F CFA',
-    desc: "Licence permanente installée et activée sur votre ordinateur (inclus gratuitement pour 3 PC dans le Pack Platine et 5 PC dans le Pack Diamant).",
-    price: '4 999',
-    bullets: ['Word, Excel, PowerPoint, Outlook', 'Activation définitive sans abonnement', 'Installation en agence ou à distance', 'Assistance technique garantie'],
-    ctaText: 'Activer mon PC maintenant',
-    ctaPack: 'Activation Pack Office à vie (4 999 F CFA)',
-    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80',
-    posterTag: 'OFFRE SPÉCIALE BUREAUTIQUE',
-    posterCaption: 'Pack Office Complet installé en 15 min — 4 999 F CFA'
-  },
-  testimonials: {
-    title: 'Ce que nos clients disent de nous.',
-    subtitle: "Des retours concrets d'entreprises accompagnées à Lomé avec nos packs, nos lives et nos certifications.",
-    items: [
-      { quote: "Grâce au Pack Gold et aux deux passages en Live boosté, notre boutique a écoulé son arrivage en moins de 10 jours. Le site web inspire immédiatement confiance.", author: 'Koffi A.', role: 'Gérant Commerce & Import', location: 'Tokoin, Lomé · Pack Gold', rating: 5, badge: '+140 prospects / mois', highlighted: false },
-      { quote: "Premium Agency a obtenu notre encoche bleue WhatsApp Business et Instagram en quelques jours et conçu notre boutique en ligne. Nos commandes ont explosé.", author: 'Afiwa D.', role: 'Fondatrice Marque Cosmétique', location: 'Adidogomé, Lomé · Pack Platine', rating: 5, badge: 'Encoche Bleue ✓', highlighted: true },
-      { quote: 'Le tournage du podcast en studio 4K a donné une crédibilité immédiate à notre cabinet. Nous recevons des appels qualifiés chaque semaine grâce au référencement.', author: 'Mawuli K.', role: 'Directeur Cabinet Conseil', location: 'Totsi, Lomé · Pack Diamant', rating: 5, badge: '1er sur Google Maps', highlighted: false }
-    ]
-  },
-  partners: {
-    title: 'Nos partenaires & clients.',
-    subtitle: "PME, commerces, startups, institutions et marques locales accompagnés dans leur visibilité digitale. Votre entreprise à leurs côtés ?",
-    items: [
-      { name: 'Afrique Plus BTP', image: '' },
-      { name: 'AKAM BTP Ingénierie', image: '' },
-      { name: 'Studio Guest', image: '' },
-      { name: 'Entreprise Pro', image: '' },
-      { name: 'Commerce Lomé', image: '' },
-      { name: 'Réseau Médias', image: '' }
-    ]
-  },
-  lexique: {
-    title: 'Les mots-clés expliqués simplement.',
-    items: [
-      { question: "Obtention de l'Encoche Bleue (WhatsApp, Facebook, Instagram, TikTok)", answer: "Badge Vérifié Officiel : Nous configurons vos paramètres de sécurité, préparons les justificatifs officiels et activons la certification Meta Verified / TikTok pour afficher l'encoche bleue de confiance sur vos comptes." },
-      { question: 'Live Direct sur le Site & Live Boosté : Comment ça marche ?', answer: 'Live Interactif sur le site : Nous diffusons en direct depuis nos téléphones ou notre plateau. Vos prospects regardent gratuitement sur le site avec likes et chat en direct, et vous pouvez réserver votre créneau pour présenter vos produits.' }
-    ]
-  }
-};
-
-let DATA = null;
-window.DIRTY = false;
-let CURRENT = 'general';
-let initialized = false;
-
-function deepMerge(target, src) {
-  if (Array.isArray(target) && Array.isArray(src)) return src;
-  if (typeof target === 'object' && target && typeof src === 'object' && src) {
-    for (const k in src) target[k] = deepMerge(target[k], src[k]);
-    return target;
-  }
-  return src !== undefined ? src : target;
-}
-
-// 1. Compression légère en JPEG (garantit < 150 Ko par image pour Firestore)
-function compressImageFile(file, maxW = 900, quality = 0.75) {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const img = new Image();
-      img.onerror = () => resolve(ev.target.result);
-      img.onload = () => {
-        const scale = Math.min(1, maxW / img.width);
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.src = ev.target.result;
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSkQcRkydkVlduyguzS9sjeidpacz3E1g",
+      authDomain: "premium-agency-4cd62.firebaseapp.com",
+      projectId: "premium-agency-4cd62",
+      storageBucket: "premium-agency-4cd62.firebasestorage.app",
+      messagingSenderId: "996714881433",
+      appId: "1:996714881433:web:670c13ce17d67a4c9fb308",
+      measurementId: "G-7JXGLQRKEK"
     };
-    reader.readAsDataURL(file);
-  });
-}
 
-// 2. Sérialisation propre de fullConfigJson (évite "invalid nested entity" sur les tableaux imbriqués)
-function buildFirestorePayload(d) {
-  const h = d.packs?.headers || [];
-  const demos = d.siteDemos?.demos || [];
-  const accents = ['#1E293B', '#2563EB', '#B91C1C', '#D97706', '#059669'];
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-  return {
-    fullConfigJson: JSON.stringify(d),
-    phone: d.general.phone,
-    email: d.general.email,
-    fbUrl: d.general.social.facebook,
-    igUrl: d.general.social.instagram,
-    tiktokUrl: d.general.social.tiktok,
-    ytUrl: d.general.social.youtube,
-    liUrl: d.general.social.linkedin,
-    bannerText: d.liveBanner.text,
-    liveUrl: d.liveTV.videoUrl,
-    liveHost: d.liveTV.hostLocation,
-    heroTitle: `${d.heroEditorial.title} ${d.heroEditorial.titleAccent}`.trim(),
-    heroSub: d.heroEditorial.subtitle,
-    audioUrl: d.studio.podcasts?.[0]?.audioUrl || '', // On garde le 1er audio pour la rétrocompatibilité
-    priceBronze: h[0]?.price || '59 900',
-    priceArgent: h[1]?.price || '89 900',
-    priceGold: h[2]?.price || '128 900',
-    pricePlatine: h[3]?.price || '183 900',
-    priceDiamant: h[4]?.price || '240 900',
-    postersList: (d.heroEditorial?.posters || []).map(p => ({
-      title: p.alt || 'Affiche Officielle',
-      image: p.url || ''
-    })),
-    packOffice: {
-      badge: 'SERVICE EXPRESS WINDOWS & MAC',
-      title: d.packOffice.title,
-      desc: d.packOffice.desc,
-      bullets: [...(d.packOffice.bullets || [])],
-      ctaText: d.packOffice.ctaText,
-      ctaPackValue: d.packOffice.ctaPack,
-      posterImage: d.packOffice.image,
-      posterTag: d.packOffice.posterTag,
-      posterCaption: d.packOffice.posterCaption
-    },
-    packsDemos: demos.map((demo, idx) => ({
-      packName: h[idx]?.name || `Pack ${idx + 1}`,
-      duration: h[idx]?.duration || '',
-      badge: h[idx]?.badge || '',
-      level: `${demo.level} • ${demo.title}`,
-      price: demo.price || h[idx]?.price || '',
-      selectValue: `${h[idx]?.name || 'Pack'} (${demo.price} F CFA - ${h[idx]?.duration || ''})`,
-      siteTitle: demo.title,
-      siteDesc: demo.desc,
-      thumbImg: demo.image,
-      liveUrl: demo.url,
-      accent: accents[idx % accents.length],
-      mockBrand: demo.title,
-      mockHero: demo.desc,
-      mockCta: 'Contacter sur WhatsApp',
-      features: [...(demo.features || [])]
-    })),
-    partnerLogos: (d.partners?.items || []).map(p => ({ name: p.name, logo: p.image })),
-    clientsList: (d.testimonials?.items || []).map(t => ({
-      name: `${t.author} — ${t.role}`,
-      sub: t.location,
-      badge: t.badge,
-      quote: t.quote
-    }))
-  };
-}
+    // Bouton Œil Mot de Passe
+    const passInput = document.getElementById("adminPass");
+    document.getElementById("togglePassBtn").addEventListener("click", () => {
+      const isHidden = passInput.type === "password";
+      passInput.type = isHidden ? "text" : "password";
+      document.getElementById("eyeOpenIcon").classList.toggle("hidden", isHidden);
+      document.getElementById("eyeClosedIcon").classList.toggle("hidden", !isHidden);
+    });
 
-// 3. Rechargement compatible avec fullConfigJson
-async function initAdminData() {
-  if (initialized) return;
-  initialized = true;
-  const syncBadge = document.getElementById('cloudSyncBadge');
+    // EXPOSITION GLOBALE SUR WINDOW POUR QUE TOUS LES BOUTONS ONCLICK FONCTIONNENT
+    window.rawDoc = {};
+    window.fullCfg = {};
 
-  try {
-    const snap = await getDoc(configRef);
-    const remote = snap.exists() ? snap.data() : null;
-    const savedConfig = remote?.fullConfigJson
-      ? JSON.parse(remote.fullConfigJson)
-      : remote?.fullConfig || null;
+    const SECTION_LABELS = {
+      live: "Live Direct TV",
+      carousel: "Carrousel 4K",
+      encocheBleue: "Encoche Bleue ✓",
+      vision: "Vision Agence",
+      studio: "Studio & Médias",
+      poles: "4 Pôles Expertise",
+      packs: "Tableau 5 Packs",
+      demoSites: "Démos Sites Web",
+      packOffice: "Pack Office à vie",
+      clients: "Avis Clients",
+      partners: "Logos Partenaires"
+    };
 
-    if (savedConfig) {
-      DATA = deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), savedConfig);
-      syncBadge.textContent = '● Connecté à Firestore (données en ligne chargées)';
-    } else {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      DATA = raw ? deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_DATA));
-      syncBadge.textContent = '● Prêt à publier sur Firestore';
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        document.getElementById("authGate").classList.add("hidden");
+        await loadData();
+      } else {
+        document.getElementById("authGate").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value, passInput.value);
+      } catch (err) {
+        const el = document.getElementById("authError");
+        el.textContent = "Erreur de connexion : " + err.message;
+        el.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    async function loadData() {
+      const snap = await getDoc(doc(db, "site", "config"));
+      window.rawDoc = snap.exists() ? snap.data() : {};
+      window.fullCfg = window.rawDoc.fullConfigJson ? JSON.parse(window.rawDoc.fullConfigJson) : {};
+
+      const fc = window.fullCfg;
+      const rd = window.rawDoc;
+
+      fc.mainNavbar = fc.mainNavbar || [
+        { label: "🔴 Live Direct", href: "#live-tv", highlight: true, visible: true },
+        { label: "L'Agence", href: "#vision", highlight: false, visible: true },
+        { label: "Studio & Médias", href: "#studio", highlight: false, visible: true },
+        { label: "Encoche Bleue ✓", href: "#encoche-bleue", highlight: false, visible: true },
+        { label: "🛍️ Marketplace", href: "#marketplace-preview", highlight: true, visible: true },
+        { label: "Les 5 Packs", href: "#packs", highlight: false, visible: true }
+      ];
+      fc.marketNavbar = fc.marketNavbar || [
+        { label: "Accueil", href: "index.html", highlight: false, visible: true },
+        { label: "✨ Studio Logo", href: "#mockup-studio", highlight: true, visible: true },
+        { label: "Catalogue", href: "#catalogue", highlight: false, visible: true },
+        { label: "3 Packs", href: "#packs-print", highlight: false, visible: true },
+        { label: "Simulateur", href: "#simulateur-print", highlight: false, visible: true },
+        { label: "Blog Portfolio", href: "#portfolio", highlight: true, visible: true }
+      ];
+      fc.carouselSlides = fc.carouselSlides || [
+        { type: "image", src: "assets/images/slide-1.jpg", badge: "STUDIO 4K LOMÉ", title: "Production Audiovisuelle & Émissions Live", desc: "Tournage multi-caméras, podcasts et diffusion simultanée sur tous vos réseaux.", btnText: "Réserver le plateau", btnHref: "#devis" },
+        { type: "video", src: "assets/videos/demo-studio.mp4", badge: "EN COULISSES", title: "Découvrez notre plateau en action", desc: "Un équipement broadcast professionnel au cœur de Lomé (Rue 304 TOT).", btnText: "Découvrir nos packs", btnHref: "#packs" }
+      ];
+      fc.studioMedia = fc.studioMedia || [
+        { title: "Plateau Principal 4K", tag: "N°1 · STUDIO", type: "image", src: "assets/images/studio-1.jpg" },
+        { title: "Régie Podcast & Son", tag: "N°2 · PODCAST", type: "image", src: "assets/images/studio-2.jpg" },
+        { title: "Tournage Spot Pub", tag: "N°3 · VIDÉO", type: "video", src: "assets/videos/spot-1.mp4" }
+      ];
+      // LES 3 PODCASTS MIS EN AVANT PAR DÉFAUT
+      fc.podcastEpisodes = (Array.isArray(fc.podcastEpisodes) && fc.podcastEpisodes.length > 0) ? fc.podcastEpisodes : [
+        { id: 1, title: "Épisode 01 : Doubler ses ventes locales grâce au digital à Lomé", guest: "Invité : Direction Commerciale · Studio 304 TOT", coverUrl: "assets/podcasts/ep1.jpg", audioUrl: "assets/podcasts/ep1.mp3", duration: "12:30", lyrics: "Découvrez les leviers concrets pour transformer votre visibilité locale..." },
+        { id: 2, title: "Épisode 02 : Pourquoi la certification Encoche Bleue change tout", guest: "Invité : Expert Réseaux Sociaux · Premium Agency", coverUrl: "assets/podcasts/ep2.jpg", audioUrl: "assets/podcasts/ep2.mp3", duration: "09:45", lyrics: "Comment rassurer vos clients sur WhatsApp, Facebook et Instagram..." },
+        { id: 3, title: "Épisode 03 : Réussir son branding physique et ses événements B2B", guest: "Invité : Directeur Création · Marketplace 360°", coverUrl: "assets/podcasts/ep3.jpg", audioUrl: "assets/podcasts/ep3.mp3", duration: "14:15", lyrics: "De l'identité visuelle aux kakémonos et coffrets VIP..." }
+      ];
+      fc.sectionTexts = fc.sectionTexts || {
+        heroBadge: "AGENCE DIGITALE, STUDIO MÉDIA & CERTIFICATIONS • LOMÉ",
+        visionTitle: "",
+        visionDesc: "",
+        studioTitle: "",
+        studioDesc: "",
+        badgeTitle: "",
+        badgeDesc: "",
+        polesTitle: "",
+        polesDesc: "",
+        mpPrevTitle: "",
+        mpPrevImg: "assets/marketplace/vitrine.jpg"
+      };
+      fc.mpPacks = fc.mpPacks || [
+        { title: "Pack Lancement Pro", price: "45 000", subtitle: "Livraison express 48h · Maquettes incluses" },
+        { title: "Pack Équipe & Visibilité", price: "115 000", subtitle: "Livraison 72h · Habillage complet d'équipe" },
+        { title: "Pack Corporate VIP 360°", price: "225 000", subtitle: "Cadeaux dirigeants, séminaires & grands comptes" }
+      ];
+      fc.marketProducts = fc.marketProducts || [
+        { id: "kakemono", category: "plv", badge: "PLV & STAND", delay: "⚡ Express 48h", name: "Kakémono Roll-Up Grand Format", unitPrice: 25000, priceLabel: "25 000 F CFA", desc: "Structure aluminium 85×200 cm, bâche HD anti-reflet.", image: "assets/marketplace/kakemono.jpg" }
+      ];
+      fc.marketPortfolio = fc.marketPortfolio || [
+        { cat: "event", tag: "STAND & KAKÉMONOS", date: "Lomé · B2B", title: "Habillage stand d'exposition avec 4 Kakémonos HD", desc: "Conception graphique et impression grand format livrée à Lomé.", image: "assets/portfolio/realisation-1.jpg", packId: "kakemono" }
+      ];
+
+      rd.postersList = rd.postersList || [
+        { tag: "CAMPAGNE 01", title: "Propulsez Votre Marque à Lomé", desc: "Sites web & 40 000 partages/mois.", url: "assets/images/affiche-1.jpg" },
+        { tag: "CAMPAGNE 02", title: "Plateau Direct & Émissions 4K", desc: "Studio Rue 304 TOT.", url: "assets/images/affiche-2.jpg" },
+        { tag: "CAMPAGNE 03", title: "Certification Encoche Bleue ✓", desc: "WhatsApp, Facebook, Instagram, TikTok.", url: "assets/images/affiche-3.jpg" }
+      ];
+      rd.partnerLogos = rd.partnerLogos || [{ name: "Partenaire 1", logo: "assets/images/partner-1.png" }];
+      rd.clientsList = rd.clientsList || [{ name: "Direction Générale", sub: "Entreprise BTP · Lomé", badge: "Client vérifié", quote: "Service rapide et visibilité immédiate sur nos chantiers." }];
+      rd.packOffice = rd.packOffice || { badge: "BONUS PRODUCTIVITÉ", title: "Pack Microsoft Office Complet à Vie", desc: "Word, Excel, PowerPoint, Outlook installés et activés sur vos postes.", ctaText: "Commander le Pack Office", posterImage: "assets/images/pack-office.jpg" };
+      rd.sections = rd.sections || {};
+
+      fillAllUI();
     }
-  } catch (e) {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    DATA = raw ? deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_DATA));
-    syncBadge.textContent = '● Mode hors-ligne (sauvegarde locale)';
-    syncBadge.style.color = '#D97706';
-  }
-  renderSection('general');
-}
 
-window.saveAll = async function (logoutAfter = false) {
-  const syncBadge = document.getElementById('cloudSyncBadge');
-  syncBadge.textContent = '⏳ Publication en cours sur le site…';
-  syncBadge.style.color = '#D97706';
+    function fillAllUI() {
+      const rd = window.rawDoc;
+      const fc = window.fullCfg;
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA));
+      document.getElementById("cfgPhone").value = rd.phone || "+228 73 22 39 39";
+      document.getElementById("cfgWhatsapp").value = fc.whatsapp || "22873223939";
+      document.getElementById("cfgEmail").value = rd.email || "contact@premium-agency.tg";
+      document.getElementById("cfgAddress").value = fc.address || "Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé";
+      document.getElementById("cfgMapsUrl").value = fc.mapsUrl || "";
+      document.getElementById("cfgHours").value = fc.hours || "Lun - Sam : 08h00 - 19h00";
+      document.getElementById("cfgFb").value = rd.fbUrl || "#";
+      document.getElementById("cfgIg").value = rd.igUrl || "#";
+      document.getElementById("cfgTiktok").value = rd.tiktokUrl || "#";
+      document.getElementById("cfgYt").value = rd.ytUrl || "#";
+      document.getElementById("cfgLi").value = rd.liUrl || "#";
 
-  try {
-    const payload = buildFirestorePayload(DATA);
-    await setDoc(configRef, payload, { merge: true });
-    window.DIRTY = false;
-    updateDirtyIndicator();
-    syncBadge.textContent = '✓ Publié en direct sur index.html';
-    syncBadge.style.color = '#059669';
-    toast('✅ Site mis à jour en temps réel !');
+      renderNav("main", "mainNavEditor", fc.mainNavbar);
+      renderNav("market", "marketNavEditor", fc.marketNavbar);
+      window.renderCarousel();
+      renderPosters();
 
-    if (logoutAfter) {
-      setTimeout(() => window.logoutAdmin(), 700);
+      document.getElementById("liveActive").value = String(Boolean(rd.liveActive));
+      document.getElementById("liveHost").value = rd.liveHost || "";
+      document.getElementById("liveUrl").value = rd.liveUrl || "";
+      window.renderStudioMedia();
+      window.renderPodcasts();
+
+      document.getElementById("cfgBannerText").value = rd.bannerText || "";
+      document.getElementById("txtHeroBadge").value = fc.sectionTexts.heroBadge || "";
+      document.getElementById("cfgHeroTitle").value = rd.heroTitle || "";
+      document.getElementById("cfgHeroSub").value = rd.heroSub || "";
+      document.getElementById("txtVisionTitle").value = fc.sectionTexts.visionTitle || "";
+      document.getElementById("txtVisionDesc").value = fc.sectionTexts.visionDesc || "";
+      document.getElementById("txtStudioTitle").value = fc.sectionTexts.studioTitle || "";
+      document.getElementById("txtStudioDesc").value = fc.sectionTexts.studioDesc || "";
+      document.getElementById("txtBadgeTitle").value = fc.sectionTexts.badgeTitle || "";
+      document.getElementById("txtBadgeDesc").value = fc.sectionTexts.badgeDesc || "";
+      document.getElementById("txtPolesTitle").value = fc.sectionTexts.polesTitle || "";
+      document.getElementById("txtPolesDesc").value = fc.sectionTexts.polesDesc || "";
+      document.getElementById("txtMpPrevTitle").value = fc.sectionTexts.mpPrevTitle || "";
+      document.getElementById("txtMpPrevImg").value = fc.sectionTexts.mpPrevImg || "";
+
+      document.getElementById("priceBronze").value = rd.priceBronze || "59 900";
+      document.getElementById("priceArgent").value = rd.priceArgent || "89 900";
+      document.getElementById("priceGold").value = rd.priceGold || "128 900";
+      document.getElementById("pricePlatine").value = rd.pricePlatine || "183 900";
+      document.getElementById("priceDiamant").value = rd.priceDiamant || "240 900";
+
+      document.getElementById("poBadge").value = rd.packOffice.badge || "";
+      document.getElementById("poTitle").value = rd.packOffice.title || "";
+      document.getElementById("poDesc").value = rd.packOffice.desc || "";
+      document.getElementById("poCtaText").value = rd.packOffice.ctaText || "";
+      document.getElementById("poPosterImg").value = rd.packOffice.posterImage || "";
+      renderSectionsToggles();
+
+      window.renderPartners();
+      window.renderClients();
+
+      document.getElementById("mpHeroTitle").value = fc.marketHeroTitle || "";
+      document.getElementById("mpHeroSub").value = fc.marketHeroSub || "";
+      renderMpPacks();
+      window.renderProducts();
+      window.renderPortfolio();
     }
-  } catch (err) {
-    console.error(err);
-    syncBadge.textContent = '⚠️ Erreur Firestore : ' + err.message;
-    syncBadge.style.color = '#DC2626';
-    toast('❌ Erreur de publication : ' + err.message);
-  }
-};
 
-function markDirty() { window.DIRTY = true; updateDirtyIndicator(); }
-function updateDirtyIndicator() {
-  document.getElementById('dirtyIndicator').classList.toggle('hidden', !window.DIRTY);
-}
-
-/* ============================================================
-   HELPERS & RENDERERS
-   ============================================================ */
-const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const getByPath = (obj, path) => path.split('.').reduce((a,k) => a?.[k], obj);
-const setByPath = (obj, path, val) => {
-  const parts = path.split('.');
-  let cur = obj;
-  for (let i = 0; i < parts.length - 1; i++) {
-    const k = parts[i];
-    if (cur[k] == null) cur[k] = /^\d+$/.test(parts[i+1]) ? [] : {};
-    cur = cur[k];
-  }
-  cur[parts[parts.length-1]] = val;
-};
-
-const H = {
-  text: (label, path, ph='') => `<label class="fld"><span>${label}</span><input type="text" data-path="${path}" value="${esc(getByPath(DATA, path))}" placeholder="${esc(ph)}"></label>`,
-  textarea: (label, path, rows=3) => `<label class="fld"><span>${label}</span><textarea data-path="${path}" rows="${rows}">${esc(getByPath(DATA, path))}</textarea></label>`,
-  number: (label, path) => `<label class="fld"><span>${label}</span><input type="number" data-path="${path}" value="${esc(getByPath(DATA, path))}"></label>`,
-  check: (label, path) => `<label class="fld check"><input type="checkbox" data-path="${path}" ${getByPath(DATA, path) ? 'checked' : ''}><span>${label}</span></label>`,
-  select: (label, path, options) => {
-    const cur = getByPath(DATA, path);
-    return `<label class="fld"><span>${label}</span><select data-path="${path}">${options.map(o => `<option value="${esc(o.value)}" ${o.value==cur?'selected':''}>${esc(o.label)}</option>`).join('')}</select></label>`;
-  },
-  image: (label, path) => {
-    const v = getByPath(DATA, path) || '';
-    const isData = v.startsWith('data:');
-    return `<div class="fld img-fld">
-      <span>${label}</span>
-      <div class="row">
-        <input type="text" data-path="${path}" value="${isData ? '' : esc(v)}" placeholder="https://... ou uploader ci-contre">
-        <label class="upl-btn">📁 Upload<input type="file" accept="image/*" data-file-path="${path}" hidden></label>
-        <button type="button" class="btn-clear-img" data-clear-path="${path}">✕</button>
-      </div>
-      <div class="preview" data-preview-path="${path}">${v ? `<img src="${esc(v)}" alt="">` : '<em>Aucune image</em>'}</div>
-    </div>`;
-  },
-  card: (title, body, tag='') => `<div class="card">${title?`<div class="card-h"><h4>${title}</h4>${tag?`<span class="tag">${tag}</span>`:''}</div>`:''}${body}</div>`,
-  arrayItem: (path, index, body) => `<div class="array-item">
-    <div class="array-item-h">
-      <div class="array-item-num">${index+1}</div>
-      <button class="btn-del" data-del-path="${path}" data-del-index="${index}">Supprimer</button>
-    </div>
-    ${body}
-  </div>`,
-  addBtn: (path, label) => `<button class="btn-add" data-add-path="${path}">+ ${label}</button>`
-};
-
-window.toast = function (msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(t._tid);
-  t._tid = setTimeout(() => t.classList.remove('show'), 2500);
-};
-
-const TEMPLATES = {
-  'carousel.slides': { mediaType:'image', imageUrl:'', videoUrl:'', category:'NOUVEAU', title:'Nouveau Slide', subtitle:'', cta1Text:'', cta1Url:'#', cta2Text:'', cta2Url:'', duration:6000, label:'Nouveau' },
-  'marquee.items': 'Nouveau texte défilant',
-  'liveTV.chatMessages': { name:'Invité', color:'sky', text:'Nouveau message' },
-  'heroEditorial.posters': { url:'', alt:'Nouvelle affiche' },
-  'encocheBleue.cards': { title:'Nouveau réseau', desc:'Description de la certification' },
-  'vision.stats': { value:'0', label:'Nouvelle statistique' },
-  'vision.beforeAfter.afterBullets': '✓ Nouvelle ligne après',
-  'vision.beforeAfter.beforeBullets': '✕ Nouvelle ligne avant',
-  'studio.showcases': { tag:'NOUVEAU', title:'Nouvelle émission', guest:'', image:'', ctaText:'Réserver ce format', ctaUrl:'#audit' },
-  'poles.tabs': { name:'Nouveau pôle', sub:'Sous-titre', contentTitle:'Titre', content:'Contenu du pôle' },
-  'packs.headers': { name:'Nouveau Pack', price:'0', duration:'1 mois', badge:'', highlighted:false, ctaLabel:'Choisir' },
-  'packs.rows': { label:'Nouvelle ligne', values:['','','','',''] },
-  'simulator.goals': { value:'new', label:'Nouvel objectif' },
-  'simulator.studioOptions': { value:'new', label:'Nouvelle option' },
-  'simulator.budgets': { value:'new', label:'Nouveau budget' },
-  'quote.packs': { value:0, label:'Nouveau pack' },
-  'siteDemos.demos': { level:'Niveau X', price:'0', title:'Nouvelle démo', desc:'', image:'', url:'#', features:['Fonctionnalité 1'] },
-  'packOffice.bullets': 'Nouvel avantage Pack Office',
-  'testimonials.items': { quote:'', author:'', role:'', location:'', rating:5, badge:'', highlighted:false },
-  'partners.items': { name:'Nouveau partenaire', image:'' },
-  'lexique.items': { question:'Nouvelle question ?', answer:'Réponse…' },
-    'studio.podcasts': { title:'Nouvel épisode', desc:'Description', audioUrl:'', coverUrl:'', lyrics:'', duration:'00:00' },
-};
-
-const RENDERERS = {
-  general: () => H.card('Coordonnées', H.text('Téléphone', 'general.phone') + H.text('Adresse', 'general.address') + H.text('Email', 'general.email'), 'Contact') +
-    H.card('Réseaux sociaux', H.text('Facebook', 'general.social.facebook') + H.text('Instagram', 'general.social.instagram') + H.text('TikTok', 'general.social.tiktok') + H.text('YouTube', 'general.social.youtube') + H.text('LinkedIn', 'general.social.linkedin'), 'Liens'),
-
-  liveBanner: () => H.card('Bandeau supérieur', H.text('Badge', 'liveBanner.badge') + H.textarea('Texte', 'liveBanner.text', 2) + H.text('Texte du CTA', 'liveBanner.ctaText') + H.text('URL du CTA', 'liveBanner.ctaUrl')),
-
-  carousel: () => H.card('Slides du carrousel', DATA.carousel.slides.map((s, i) => H.arrayItem('carousel.slides', i,
-    `<div class="grid-2">${H.select('Type de média', `carousel.slides.${i}.mediaType`, [{value:'image',label:'Image'},{value:'video',label:'Vidéo'}])}${H.text('Libellé (ex: 01 • SPOT)', `carousel.slides.${i}.label`)}</div>
-    ${H.image('Image / Poster', `carousel.slides.${i}.imageUrl`)}
-    ${H.text('URL vidéo (mp4)', `carousel.slides.${i}.videoUrl`)}
-    ${H.text('Catégorie', `carousel.slides.${i}.category`)}
-    ${H.text('Titre', `carousel.slides.${i}.title`)}
-    ${H.textarea('Sous-titre', `carousel.slides.${i}.subtitle`, 2)}
-    <div class="grid-2">${H.text('CTA 1 — texte', `carousel.slides.${i}.cta1Text`)}${H.text('CTA 1 — URL', `carousel.slides.${i}.cta1Url`)}${H.text('CTA 2 — texte', `carousel.slides.${i}.cta2Text`)}${H.text('CTA 2 — URL', `carousel.slides.${i}.cta2Url`)}</div>
-    ${H.number('Durée (ms)', `carousel.slides.${i}.duration`)}`
-  )).join('') + H.addBtn('carousel.slides', 'Ajouter un slide'), 'Hero'),
-
-  marquee: () => H.card('Textes du ruban défilant', DATA.marquee.items.map((t, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="marquee.items" data-del-index="${i}">Supprimer</button></div>${H.text('Texte', `marquee.items.${i}`)}</div>`).join('') + H.addBtn('marquee.items', 'Ajouter un texte')),
-
-  liveTV: () => H.card('En-tête du Live', H.text('Titre', 'liveTV.title') + H.textarea('Sous-titre', 'liveTV.subtitle', 3) + H.text('Nom du host', 'liveTV.hostName') + H.text('Localisation host', 'liveTV.hostLocation') + H.text('URL de la vidéo / YouTube Live', 'liveTV.videoUrl'), 'Live') +
-    H.card('Compteurs de départ', `<div class="grid-3">${H.number('Spectateurs initiaux', 'liveTV.initialViewers')}${H.number('Likes initiaux', 'liveTV.initialLikes')}</div>`, 'Stats') +
-    H.card('Messages du chat', DATA.liveTV.chatMessages.map((m, i) => H.arrayItem('liveTV.chatMessages', i, `<div class="grid-2">${H.text('Nom', `liveTV.chatMessages.${i}.name`)}${H.select('Couleur', `liveTV.chatMessages.${i}.color`, [{value:'sky',label:'Bleu clair'},{value:'emerald',label:'Vert'},{value:'amber',label:'Orange'},{value:'red',label:'Rouge'}])}</div>${H.textarea('Message', `liveTV.chatMessages.${i}.text`, 2)}`)).join('') + H.addBtn('liveTV.chatMessages', 'Ajouter un message'), 'Chat') +
-    H.card('Offre épinglée en direct', H.text('Tag', 'liveTV.liveOffer.tag') + H.text('Texte', 'liveTV.liveOffer.text') + H.text('CTA — texte', 'liveTV.liveOffer.ctaText') + H.text('CTA — URL', 'liveTV.liveOffer.ctaUrl')),
-
-  heroEditorial: () => H.card('En-tête éditorial', H.text('Titre principal', 'heroEditorial.title') + H.text('Accent de titre', 'heroEditorial.titleAccent') + H.textarea('Sous-titre', 'heroEditorial.subtitle', 3) + `<div class="grid-2">${H.text('CTA 1 — texte', 'heroEditorial.cta1Text')}${H.text('CTA 1 — URL', 'heroEditorial.cta1Url')}${H.text('CTA 2 — texte', 'heroEditorial.cta2Text')}${H.text('CTA 2 — URL', 'heroEditorial.cta2Url')}</div>`, 'Hero') +
-    H.card('Cartes affiches', H.text('Titre de la carte', 'heroEditorial.postersCardTitle') + H.text('Sous-titre de la carte', 'heroEditorial.postersCardSubtitle'), 'Cartes') +
-    H.card('Détails "Siège & Studio"', H.text('Label', 'heroEditorial.seatLabel') + H.text('Titre', 'heroEditorial.seatTitle') + H.text('Adresse', 'heroEditorial.seatAddress'), 'Info') +
-    H.card('Compte à rebours', H.text('Label', 'heroEditorial.countdownLabel') + `<div class="grid-3">${H.number('Jours', 'heroEditorial.countdown.days')}${H.number('Heures', 'heroEditorial.countdown.hours')}${H.number('Minutes', 'heroEditorial.countdown.minutes')}${H.number('Secondes', 'heroEditorial.countdown.seconds')}</div>`, 'Timer') +
-    H.card('3 Affiches en éventail', DATA.heroEditorial.posters.map((p, i) => H.arrayItem('heroEditorial.posters', i, H.image('Image affiche', `heroEditorial.posters.${i}.url`) + H.text('Texte alternatif', `heroEditorial.posters.${i}.alt`))).join('') + H.addBtn('heroEditorial.posters', 'Ajouter une affiche')),
-
-  encocheBleue: () => H.card('En-tête', H.text('Titre', 'encocheBleue.title') + H.textarea('Sous-titre', 'encocheBleue.subtitle', 3), 'Encoche') +
-    H.card('Cartes des réseaux', DATA.encocheBleue.cards.map((c, i) => H.arrayItem('encocheBleue.cards', i, H.text('Titre', `encocheBleue.cards.${i}.title`) + H.textarea('Description', `encocheBleue.cards.${i}.desc`, 2))).join('') + H.addBtn('encocheBleue.cards', 'Ajouter une carte'), 'Réseaux') +
-    H.card('Bloc CTA final', H.text('Titre CTA', 'encocheBleue.ctaTitle') + H.text('Sous-titre CTA', 'encocheBleue.ctaSubtitle') + H.text('Texte bouton', 'encocheBleue.ctaText') + H.text('Pack à sélectionner', 'encocheBleue.ctaPack'), 'CTA'),
-
-  vision: () => H.card('En-tête', H.text('Titre', 'vision.title') + H.text('Accent de titre', 'vision.titleAccent') + H.textarea('Sous-titre', 'vision.subtitle', 3), 'Vision') +
-    H.card('Chiffres clés', DATA.vision.stats.map((s, i) => H.arrayItem('vision.stats', i, `<div class="grid-2">${H.text('Valeur', `vision.stats.${i}.value`)}${H.text('Label', `vision.stats.${i}.label`)}</div>`)).join('') + H.addBtn('vision.stats', 'Ajouter un chiffre'), 'Stats') +
-    H.card('Comparateur Avant / Après — Bloc "APRÈS"', H.text('Badge', 'vision.beforeAfter.afterBadge') + H.text('Titre', 'vision.beforeAfter.afterTitle') + DATA.vision.beforeAfter.afterBullets.map((b, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="vision.beforeAfter.afterBullets" data-del-index="${i}">Supprimer</button></div>${H.text('Ligne', `vision.beforeAfter.afterBullets.${i}`)}</div>`).join('') + H.addBtn('vision.beforeAfter.afterBullets', 'Ajouter une ligne'), 'Avant/Après') +
-    H.card('Comparateur Avant / Après — Bloc "AVANT"', H.text('Badge', 'vision.beforeAfter.beforeBadge') + H.text('Titre', 'vision.beforeAfter.beforeTitle') + DATA.vision.beforeAfter.beforeBullets.map((b, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="vision.beforeAfter.beforeBullets" data-del-index="${i}">Supprimer</button></div>${H.text('Ligne', `vision.beforeAfter.beforeBullets.${i}`)}</div>`).join('') + H.addBtn('vision.beforeAfter.beforeBullets', 'Ajouter une ligne'), 'Avant/Après'),
-
-    studio: () => H.card('En-tête', H.text('Titre', 'studio.title') + H.textarea('Sous-titre', 'studio.subtitle', 3), 'Studio') +
-    H.card('Émissions showcase', DATA.studio.showcases.map((s, i) => H.arrayItem('studio.showcases', i, `<div class="grid-2">${H.text('Tag', `studio.showcases.${i}.tag`)}${H.text('Titre', `studio.showcases.${i}.title`)}</div>${H.text('Invité / Description', `studio.showcases.${i}.guest`)}${H.image('Image', `studio.showcases.${i}.image`)}<div class="grid-2">${H.text('CTA texte', `studio.showcases.${i}.ctaText`)}${H.text('CTA URL', `studio.showcases.${i}.ctaUrl`)}</div>`)).join('') + H.addBtn('studio.showcases', 'Ajouter une émission'), 'Showcase') +
-    H.card('Playlist Podcasts (Hub d\'écoute)', DATA.studio.podcasts.map((p, i) => H.arrayItem('studio.podcasts', i, 
-      H.text('Titre de l\'épisode', `studio.podcasts.${i}.title`) + 
-      H.text('Description courte', `studio.podcasts.${i}.desc`) + 
-      H.text('URL Audio (mp3)', `studio.podcasts.${i}.audioUrl`) + 
-      H.text('Durée affichée (ex: 03:45)', `studio.podcasts.${i}.duration`) + 
-      H.image('Photo de couverture', `studio.podcasts.${i}.coverUrl`) + 
-      H.textarea('Paroles / Transcription', `studio.podcasts.${i}.lyrics`, 5)
-    )).join('') + H.addBtn('studio.podcasts', 'Ajouter un épisode'), 'Podcasts'),
-
-  poles: () => H.card('En-tête', H.text('Titre', 'poles.title') + H.textarea('Sous-titre', 'poles.subtitle', 3), 'Pôles') +
-    H.card('Onglets des pôles', DATA.poles.tabs.map((t, i) => H.arrayItem('poles.tabs', i, `<div class="grid-2">${H.text('Nom', `poles.tabs.${i}.name`)}${H.text('Sous-titre', `poles.tabs.${i}.sub`)}</div>${H.text('Titre du contenu', `poles.tabs.${i}.contentTitle`)}${H.textarea('Contenu', `poles.tabs.${i}.content`, 4)}`)).join('') + H.addBtn('poles.tabs', 'Ajouter un pôle'), 'Pôles'),
-
-  packs: () => {
-    const headersHtml = DATA.packs.headers.map((h, i) => `
-      <div class="array-item">
-        <div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="packs.headers" data-del-index="${i}">Supprimer</button></div>
-        <div class="grid-3">
-          ${H.text('Nom du pack', `packs.headers.${i}.name`)}
-          ${H.text('Prix (ex: 128 900)', `packs.headers.${i}.price`)}
-          ${H.text('Durée', `packs.headers.${i}.duration`)}
-          ${H.text('Badge', `packs.headers.${i}.badge`)}
-          ${H.text('Texte bouton CTA', `packs.headers.${i}.ctaLabel`)}
+    function renderNav(type, elId, list) {
+      document.getElementById(elId).innerHTML = list.map((item, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center bg-white/5 p-2.5 rounded-xl">
+          <input class="cms-input col-span-4" value="${item.label}" onchange="updateNav('${type}', ${i}, 'label', this.value)" />
+          <input class="cms-input col-span-4" value="${item.href}" onchange="updateNav('${type}', ${i}, 'href', this.value)" />
+          <label class="col-span-2 flex items-center gap-1.5 text-xs"><input type="checkbox" ${item.highlight ? "checked" : ""} onchange="updateNav('${type}', ${i}, 'highlight', this.checked)" /> Rouge</label>
+          <button type="button" onclick="removeNav('${type}', ${i})" class="col-span-2 py-1.5 rounded-lg bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
         </div>
-        ${H.check('Pack mis en avant (highlight)', `packs.headers.${i}.highlighted`)}
-      </div>`).join('');
-
-    const rowsHtml = DATA.packs.rows.map((r, i) => `
-      <tr>
-        <td><input type="text" data-path="packs.rows.${i}.label" value="${esc(r.label)}"></td>
-        ${r.values.map((v, j) => `<td><textarea data-path="packs.rows.${i}.values.${j}" rows="2">${esc(v)}</textarea></td>`).join('')}
-        <td style="text-align:center;"><button class="btn-del" data-del-path="packs.rows" data-del-index="${i}">🗑</button></td>
-      </tr>`).join('');
-
-    const headersCell = DATA.packs.headers.map(h => `<th>${esc(h.name)}<br><span style="font-weight:400;text-transform:none;font-size:10px;">${esc(h.price)} F · ${esc(h.duration)}</span></th>`).join('') + '<th>Actions</th>';
-
-    return H.card('En-tête de section', H.text('Titre de section', 'packs.sectionTitle') + H.textarea('Sous-titre de section', 'packs.sectionSubtitle', 3) + H.text('Texte de disponibilité', 'packs.availabilityText'), 'Section') +
-      H.card('Les 5 en-têtes de packs (nom, prix, durée, badge, CTA)', headersHtml + H.addBtn('packs.headers', 'Ajouter un pack'), 'Packs') +
-      H.card('Tableau comparatif — Lignes de prestations', `<div class="pack-scroll"><table class="pack-table"><thead><tr><th>Prestation</th>${headersCell}</tr></thead><tbody>${rowsHtml}</tbody></table></div>` + H.addBtn('packs.rows', 'Ajouter une ligne'), 'Tableau');
-  },
-
-  simulator: () => H.card('En-tête simulateur', H.text('Titre', 'simulator.title') + H.text('Sous-titre', 'simulator.subtitle'), 'Simulateur') +
-    H.card('Objectifs', DATA.simulator.goals.map((g, i) => H.arrayItem('simulator.goals', i, `<div class="grid-2">${H.text('Valeur interne', `simulator.goals.${i}.value`)}${H.text('Libellé affiché', `simulator.goals.${i}.label`)}</div>`)).join('') + H.addBtn('simulator.goals', 'Ajouter un objectif'), 'Objectifs') +
-    H.card('Options studio', DATA.simulator.studioOptions.map((g, i) => H.arrayItem('simulator.studioOptions', i, `<div class="grid-2">${H.text('Valeur interne', `simulator.studioOptions.${i}.value`)}${H.text('Libellé', `simulator.studioOptions.${i}.label`)}</div>`)).join('') + H.addBtn('simulator.studioOptions', 'Ajouter une option'), 'Studio') +
-    H.card('Budgets', DATA.simulator.budgets.map((g, i) => H.arrayItem('simulator.budgets', i, `<div class="grid-2">${H.text('Valeur interne', `simulator.budgets.${i}.value`)}${H.text('Libellé', `simulator.budgets.${i}.label`)}</div>`)).join('') + H.addBtn('simulator.budgets', 'Ajouter un budget'), 'Budgets'),
-
-  roi: () => H.card('Calculateur ROI', H.text('Titre', 'roi.title') + H.textarea('Sous-titre', 'roi.subtitle', 2) + `<div class="grid-3">${H.number('Panier moyen par défaut (F CFA)', 'roi.defaultAvg')}${H.number('Clients/mois par défaut', 'roi.defaultClients')}${H.number('Minimum panier', 'roi.minAvg')}${H.number('Maximum panier', 'roi.maxAvg')}${H.number('Pas du slider panier', 'roi.stepAvg')}${H.number('Minimum clients', 'roi.minClients')}${H.number('Maximum clients', 'roi.maxClients')}</div>`, 'ROI'),
-
-  quote: () => H.card('Générateur de devis', H.text('Titre', 'quote.title') + H.textarea('Sous-titre', 'quote.subtitle', 2) + H.number('Prix Pack Office (F CFA)', 'quote.officePrice'), 'Devis') +
-    H.card('Packs proposés dans le devis', DATA.quote.packs.map((p, i) => H.arrayItem('quote.packs', i, `<div class="grid-2">${H.number('Valeur (F CFA)', `quote.packs.${i}.value`)}${H.text('Libellé', `quote.packs.${i}.label`)}</div>`)).join('') + H.addBtn('quote.packs', 'Ajouter un pack'), 'Devis'),
-
-  siteDemos: () => H.card('En-tête', H.text('Titre', 'siteDemos.title') + H.textarea('Sous-titre', 'siteDemos.subtitle', 3), 'Démos') +
-    H.card('Démos des 5 packs', DATA.siteDemos.demos.map((d, i) => H.arrayItem('siteDemos.demos', i, `<div class="grid-2">${H.text('Niveau', `siteDemos.demos.${i}.level`)}${H.text('Prix (F CFA)', `siteDemos.demos.${i}.price`)}</div>${H.text('Titre', `siteDemos.demos.${i}.title`)}${H.textarea('Description', `siteDemos.demos.${i}.desc`, 2)}${H.image('Image miniature', `siteDemos.demos.${i}.image`)}${H.text('URL démo', `siteDemos.demos.${i}.url`)}<label class="fld"><span>Fonctionnalités (une par ligne)</span><textarea data-path="siteDemos.demos.${i}.features.__join__" rows="4">${esc((d.features||[]).join('\n'))}</textarea></label>`)).join('') + H.addBtn('siteDemos.demos', 'Ajouter une démo'), 'Démos'),
-
-  packOffice: () => H.card('Section Pack Office (contrôle total)', H.text('Titre', 'packOffice.title') + H.textarea('Description', 'packOffice.desc', 3) + H.text('Prix affiché (ex: 4 999)', 'packOffice.price') + H.text('Texte du bouton CTA', 'packOffice.ctaText') + H.text('Pack à sélectionner au clic', 'packOffice.ctaPack'), 'Pack Office') +
-    H.card('Bullet points', DATA.packOffice.bullets.map((b, i) => `<div class="array-item"><div class="array-item-h"><div class="array-item-num">${i+1}</div><button class="btn-del" data-del-path="packOffice.bullets" data-del-index="${i}">Supprimer</button></div>${H.text('Ligne', `packOffice.bullets.${i}`)}</div>`).join('') + H.addBtn('packOffice.bullets', 'Ajouter un bullet'), 'Bullets') +
-    H.card('Affiche publicitaire (image de droite)', H.image('Image de l\'affiche', 'packOffice.image') + H.text('Tag affiche', 'packOffice.posterTag') + H.text('Légende affiche', 'packOffice.posterCaption'), 'Affiche'),
-
-  testimonials: () => H.card('En-tête', H.text('Titre', 'testimonials.title') + H.textarea('Sous-titre', 'testimonials.subtitle', 2), 'Témoignages') +
-    H.card('Liste des témoignages', DATA.testimonials.items.map((t, i) => H.arrayItem('testimonials.items', i, H.textarea('Citation', `testimonials.items.${i}.quote`, 3) + `<div class="grid-2">${H.text('Auteur', `testimonials.items.${i}.author`)}${H.text('Rôle / Entreprise', `testimonials.items.${i}.role`)}${H.text('Localisation / Pack', `testimonials.items.${i}.location`)}${H.text('Badge', `testimonials.items.${i}.badge`)}${H.number('Note (1-5)', `testimonials.items.${i}.rating`)}</div>${H.check('Mettre en avant (fond sombre)', `testimonials.items.${i}.highlighted`)}`)).join('') + H.addBtn('testimonials.items', 'Ajouter un témoignage'), 'Avis'),
-
-  partners: () => H.card('En-tête', H.text('Titre', 'partners.title') + H.textarea('Sous-titre', 'partners.subtitle', 2), 'Partenaires') +
-    H.card('Logos partenaires (upload ou URL)', DATA.partners.items.map((p, i) => H.arrayItem('partners.items', i, H.text('Nom du partenaire', `partners.items.${i}.name`) + H.image('Logo / Image du partenaire', `partners.items.${i}.image`))).join('') + H.addBtn('partners.items', 'Ajouter un partenaire'), 'Logos'),
-
-  lexique: () => H.card('En-tête', H.text('Titre', 'lexique.title'), 'FAQ') +
-    H.card('Questions / Réponses', DATA.lexique.items.map((q, i) => H.arrayItem('lexique.items', i, H.text('Question', `lexique.items.${i}.question`) + H.textarea('Réponse', `lexique.items.${i}.answer`, 4))).join('') + H.addBtn('lexique.items', 'Ajouter une question'), 'FAQ')
-};
-
-const TITLES = {
-  general: '⚙️ Général & Réseaux', liveBanner: '📢 Bandeau Live', carousel: '🎬 Carrousel Hero',
-  marquee: '📜 Marquee défilant', liveTV: '🔴 Live TV & Chat', heroEditorial: '🎯 Hero Éditorial',
-  encocheBleue: '✓ Encoche Bleue', vision: '👁️ Vision & Chiffres', studio: '🎙️ Studio & Médias',
-  poles: "🧩 Pôles d'expertise", packs: '💎 Les 5 Packs', simulator: '🧮 Simulateur',
-  roi: '📈 Calculateur ROI', quote: '📝 Devis', siteDemos: '🖥️ Démos Sites',
-  packOffice: '💼 Pack Office', testimonials: '💬 Témoignages', partners: '🤝 Partenaires',
-  lexique: '📖 Lexique / FAQ'
-};
-
-function renderSection(id) {
-  CURRENT = id;
-  document.getElementById('pageTitle').textContent = TITLES[id] || id;
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.nav === id));
-  const content = document.getElementById('content');
-  content.innerHTML = RENDERERS[id] ? RENDERERS[id]() : '<p>Section introuvable.</p>';
-  if (window.innerWidth < 1024) document.getElementById('sidebar').classList.remove('open');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-document.addEventListener('click', (e) => {
-  const nav = e.target.closest('.nav-item');
-  if (nav) { renderSection(nav.dataset.nav); return; }
-
-  const add = e.target.closest('[data-add-path]');
-  if (add) {
-    const path = add.dataset.addPath;
-    const tpl = TEMPLATES[path];
-    if (!tpl) return;
-    const arr = getByPath(DATA, path);
-    if (Array.isArray(arr)) {
-      arr.push(JSON.parse(JSON.stringify(tpl)));
-      markDirty();
-      renderSection(CURRENT);
+      `).join("");
     }
-    return;
-  }
+    window.updateNav = (t, i, f, v) => { (t === "main" ? window.fullCfg.mainNavbar : window.fullCfg.marketNavbar)[i][f] = v; };
+    window.addNavRow = (t) => { (t === "main" ? window.fullCfg.mainNavbar : window.fullCfg.marketNavbar).push({ label: "Nouveau Lien", href: "#", highlight: false, visible: true }); fillAllUI(); };
+    window.removeNav = (t, i) => { (t === "main" ? window.fullCfg.mainNavbar : window.fullCfg.marketNavbar).splice(i, 1); fillAllUI(); };
 
-  const del = e.target.closest('[data-del-path]');
-  if (del) {
-    const path = del.dataset.delPath;
-    const idx = parseInt(del.dataset.delIndex, 10);
-    const arr = getByPath(DATA, path);
-    if (Array.isArray(arr) && !isNaN(idx)) {
-      if (!confirm('Supprimer cet élément ?')) return;
-      arr.splice(idx, 1);
-      markDirty();
-      renderSection(CURRENT);
+    window.renderCarousel = function () {
+      document.getElementById("carouselEditor").innerHTML = window.fullCfg.carouselSlides.map((s, i) => `
+        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-amber-300">Slide Carrousel #${i + 1}</span>
+            <button type="button" onclick="window.removeCarouselSlide(${i})" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select class="cms-input" onchange="window.fullCfg.carouselSlides[${i}].type = this.value">
+              <option value="image" ${s.type === 'image' ? 'selected' : ''}>🖼️ Image (JPG/PNG)</option>
+              <option value="video" ${s.type === 'video' ? 'selected' : ''}>🎬 Vidéo MP4</option>
+            </select>
+            <input class="cms-input" value="${s.badge || ''}" onchange="window.fullCfg.carouselSlides[${i}].badge = this.value" placeholder="Badge" />
+          </div>
+          <input class="cms-input" value="${s.src || ''}" onchange="window.fullCfg.carouselSlides[${i}].src = this.value" placeholder="assets/videos/slide.mp4 ou assets/images/slide.jpg" />
+          <input class="cms-input" value="${s.title || ''}" onchange="window.fullCfg.carouselSlides[${i}].title = this.value" placeholder="Grand Titre" />
+          <textarea rows="2" class="cms-input" onchange="window.fullCfg.carouselSlides[${i}].desc = this.value" placeholder="Texte descriptif">${s.desc || ''}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${s.btnText || ''}" onchange="window.fullCfg.carouselSlides[${i}].btnText = this.value" placeholder="Texte du bouton" />
+            <input class="cms-input" value="${s.btnHref || ''}" onchange="window.fullCfg.carouselSlides[${i}].btnHref = this.value" placeholder="Lien du bouton" />
+          </div>
+        </div>
+      `).join("");
+    };
+    window.addCarouselSlide = () => {
+      window.fullCfg.carouselSlides.push({ type: "image", src: "assets/images/nouvelle-slide.jpg", badge: "NOUVEAU", title: "Titre de la slide", desc: "Description...", btnText: "Découvrir", btnHref: "#devis" });
+      window.renderCarousel();
+    };
+    window.removeCarouselSlide = (i) => {
+      window.fullCfg.carouselSlides.splice(i, 1);
+      window.renderCarousel();
+    };
+
+    function renderPosters() {
+      document.getElementById("postersEditor").innerHTML = window.rawDoc.postersList.map((p, i) => `
+        <div class="bg-white/5 p-3.5 rounded-xl space-y-2">
+          <span class="text-xs font-bold text-red-400">Affiche Hero 0${i + 1}</span>
+          <input class="cms-input" value="${p.title || p.alt || ''}" onchange="window.rawDoc.postersList[${i}].title = this.value; window.rawDoc.postersList[${i}].alt = this.value;" />
+          <input class="cms-input" value="${p.url || p.image || ''}" onchange="window.rawDoc.postersList[${i}].url = this.value" />
+          <textarea rows="2" class="cms-input" onchange="window.rawDoc.postersList[${i}].desc = this.value">${p.desc || ''}</textarea>
+        </div>
+      `).join("");
     }
-    return;
-  }
 
-  const clear = e.target.closest('[data-clear-path]');
-  if (clear) {
-    const path = clear.dataset.clearPath;
-    setByPath(DATA, path, '');
-    markDirty();
-    renderSection(CURRENT);
-  }
-});
+    window.renderStudioMedia = function () {
+      document.getElementById("studioMediaEditor").innerHTML = window.fullCfg.studioMedia.map((m, i) => `
+        <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
+          <div class="flex justify-between"><span class="text-xs font-bold text-sky-300">Média Studio #${i + 1}</span><button type="button" onclick="window.fullCfg.studioMedia.splice(${i},1); window.renderStudioMedia();" class="text-xs text-red-400 cursor-pointer">Supprimer</button></div>
+          <input class="cms-input" value="${m.title || ''}" onchange="window.fullCfg.studioMedia[${i}].title = this.value" />
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${m.tag || ''}" onchange="window.fullCfg.studioMedia[${i}].tag = this.value" />
+            <select class="cms-input" onchange="window.fullCfg.studioMedia[${i}].type = this.value">
+              <option value="image" ${m.type === 'image' ? 'selected' : ''}>Image</option>
+              <option value="video" ${m.type === 'video' ? 'selected' : ''}>Vidéo MP4</option>
+            </select>
+          </div>
+          <input class="cms-input" value="${m.src || ''}" onchange="window.fullCfg.studioMedia[${i}].src = this.value" />
+        </div>
+      `).join("");
+    };
+    window.addStudioMedia = () => {
+      window.fullCfg.studioMedia.push({ title: "Nouveau Visuel Studio", tag: "STUDIO", type: "image", src: "assets/images/studio.jpg" });
+      window.renderStudioMedia();
+    };
 
-document.addEventListener('input', (e) => {
-  const el = e.target;
-  const path = el.dataset.path;
-  if (!path) return;
-  if (path.endsWith('.features.__join__')) {
-    setByPath(DATA, path.replace('.__join__', ''), el.value.split('\n'));
-  } else {
-    let val = el.type === 'checkbox' ? el.checked : el.value;
-    if (el.type === 'number') val = parseFloat(val) || 0;
-    setByPath(DATA, path, val);
-  }
-  markDirty();
-});
+    window.renderPodcasts = function () {
+      document.getElementById("podcastsEditor").innerHTML = window.fullCfg.podcastEpisodes.map((ep, i) => `
+        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
+          <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">🎙️ Podcast Mis en Avant #${i + 1}</span><button type="button" onclick="window.fullCfg.podcastEpisodes.splice(${i},1); window.renderPodcasts();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
+          <input class="cms-input" value="${ep.title || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].title = this.value" placeholder="Titre de l'épisode" />
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${ep.guest || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].guest = this.value" placeholder="Invité / Sous-titre" />
+            <input class="cms-input" value="${ep.duration || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].duration = this.value" placeholder="Durée (ex: 12:30)" />
+          </div>
+          <input class="cms-input" value="${ep.coverUrl || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].coverUrl = this.value" placeholder="Image Couverture : assets/podcasts/ep1.jpg" />
+          <input class="cms-input" value="${ep.audioUrl || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].audioUrl = this.value" placeholder="Fichier Audio MP3 : assets/podcasts/ep1.mp3" />
+          <textarea rows="2" class="cms-input" onchange="window.fullCfg.podcastEpisodes[${i}].lyrics = this.value" placeholder="Notes / Transcription">${ep.lyrics || ''}</textarea>
+        </div>
+      `).join("");
+    };
+    window.addPodcastEpisode = () => {
+      window.fullCfg.podcastEpisodes.push({ id: Date.now(), title: "Nouvel Épisode avec Invité", guest: "Invité Spécial · Lomé", coverUrl: "assets/podcasts/invite.jpg", audioUrl: "assets/podcasts/audio.mp3", duration: "10:00", lyrics: "" });
+      window.renderPodcasts();
+    };
 
-document.addEventListener('change', async (e) => {
-  const el = e.target;
-  if (el.matches('input[type="file"][data-file-path]')) {
-    const path = el.dataset.filePath;
-    const file = el.files[0];
-    if (!file) return;
-    const dataUrl = await compressImageFile(file, 900, 0.75);
-    setByPath(DATA, path, dataUrl);
-    markDirty();
-    const preview = document.querySelector(`[data-preview-path="${path}"]`);
-    if (preview) preview.innerHTML = `<img src="${dataUrl}" alt="">`;
-    toast('🖼️ Image optimisée et chargée');
-  }
-});
-
-window.exportJSON = function () {
-  const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'data.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast('⬇️ data.json exporté');
-};
-
-window.importJSON = function (e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    try {
-      const parsed = JSON.parse(ev.target.result);
-      DATA = deepMerge(JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
-      markDirty();
-      renderSection(CURRENT);
-      toast('⬆️ Données importées — cliquez sur Publier');
-    } catch (err) {
-      alert('Fichier JSON invalide : ' + err.message);
+    function renderSectionsToggles() {
+      document.getElementById("sectionsToggles").innerHTML = Object.entries(SECTION_LABELS).map(([k, label]) => `
+        <label class="flex items-center gap-2 bg-white/5 p-3 rounded-xl cursor-pointer">
+          <input type="checkbox" ${window.rawDoc.sections[k] !== false ? "checked" : ""} onchange="window.rawDoc.sections['${k}'] = this.checked" />
+          <span>${label}</span>
+        </label>
+      `).join("");
     }
-  };
-  reader.readAsText(file);
-  e.target.value = '';
-};
 
-window.addEventListener('beforeunload', (e) => {
-  if (window.DIRTY) { e.preventDefault(); e.returnValue = ''; }
-});
-document.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); window.saveAll(false); }
-});
-</script>
+    window.renderPartners = function () {
+      document.getElementById("partnersEditor").innerHTML = window.rawDoc.partnerLogos.map((p, i) => `
+        <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
+          <div class="flex justify-between"><span class="text-xs font-bold text-amber-300">Partenaire #${i + 1}</span><button type="button" onclick="window.rawDoc.partnerLogos.splice(${i},1); window.renderPartners();" class="text-xs text-red-400 cursor-pointer">Supprimer</button></div>
+          <input class="cms-input" value="${p.name || ''}" onchange="window.rawDoc.partnerLogos[${i}].name = this.value" />
+          <input class="cms-input" value="${p.logo || ''}" onchange="window.rawDoc.partnerLogos[${i}].logo = this.value" />
+        </div>
+      `).join("");
+    };
+    window.addPartnerLogo = () => {
+      window.rawDoc.partnerLogos.push({ name: "Nouveau Partenaire", logo: "assets/images/logo-partenaire.png" });
+      window.renderPartners();
+    };
+
+    window.renderClients = function () {
+      document.getElementById("clientsEditor").innerHTML = window.rawDoc.clientsList.map((c, i) => `
+        <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
+          <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">Avis #${i + 1}</span><button type="button" onclick="window.rawDoc.clientsList.splice(${i},1); window.renderClients();" class="text-xs text-red-400 cursor-pointer">Supprimer</button></div>
+          <input class="cms-input" value="${c.name || ''}" onchange="window.rawDoc.clientsList[${i}].name = this.value" />
+          <input class="cms-input" value="${c.sub || ''}" onchange="window.rawDoc.clientsList[${i}].sub = this.value" />
+          <input class="cms-input" value="${c.badge || ''}" onchange="window.rawDoc.clientsList[${i}].badge = this.value" />
+          <textarea rows="2" class="cms-input" onchange="window.rawDoc.clientsList[${i}].quote = this.value">${c.quote || ''}</textarea>
+        </div>
+      `).join("");
+    };
+    window.addClientReview = () => {
+      window.rawDoc.clientsList.push({ name: "Dirigeant PME", sub: "Lomé · Togo", badge: "Client vérifié", quote: "Accompagnement exceptionnel." });
+      window.renderClients();
+    };
+
+    function renderMpPacks() {
+      document.getElementById("mpPacksEditor").innerHTML = window.fullCfg.mpPacks.map((pk, i) => `
+        <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
+          <span class="text-xs font-bold text-red-400">Pack Print #${i + 1}</span>
+          <input class="cms-input" value="${pk.title}" onchange="window.fullCfg.mpPacks[${i}].title = this.value" />
+          <input class="cms-input" value="${pk.price}" onchange="window.fullCfg.mpPacks[${i}].price = this.value" />
+          <input class="cms-input" value="${pk.subtitle}" onchange="window.fullCfg.mpPacks[${i}].subtitle = this.value" />
+        </div>
+      `).join("");
+    }
+
+    window.renderProducts = function () {
+      document.getElementById("productsEditor").innerHTML = window.fullCfg.marketProducts.map((p, i) => `
+        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
+          <div class="flex justify-between"><span class="text-xs font-bold text-amber-300">Produit #${i + 1}</span><button type="button" onclick="window.fullCfg.marketProducts.splice(${i},1); window.renderProducts();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${p.name}" onchange="window.fullCfg.marketProducts[${i}].name = this.value" />
+            <select class="cms-input" onchange="window.fullCfg.marketProducts[${i}].category = this.value">
+              <option value="plv" ${p.category === 'plv' ? 'selected' : ''}>Kakémonos & PLV</option>
+              <option value="print" ${p.category === 'print' ? 'selected' : ''}>Cartes & Flyers</option>
+              <option value="textile" ${p.category === 'textile' ? 'selected' : ''}>T-Shirts & Chapeaux</option>
+              <option value="goodies" ${p.category === 'goodies' ? 'selected' : ''}>Gourdes, Stylos, Montres, Sacs</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="number" class="cms-input" value="${p.unitPrice}" onchange="window.fullCfg.marketProducts[${i}].unitPrice = Number(this.value)" />
+            <input class="cms-input" value="${p.priceLabel}" onchange="window.fullCfg.marketProducts[${i}].priceLabel = this.value" />
+          </div>
+          <input class="cms-input" value="${p.image}" onchange="window.fullCfg.marketProducts[${i}].image = this.value" />
+          <textarea rows="2" class="cms-input" onchange="window.fullCfg.marketProducts[${i}].desc = this.value">${p.desc}</textarea>
+        </div>
+      `).join("");
+    };
+    window.addProduct = () => {
+      window.fullCfg.marketProducts.unshift({ id: "prod_" + Date.now(), category: "goodies", badge: "NOUVEAU", delay: "⚡ 48h", name: "Nouveau Produit", unitPrice: 10000, priceLabel: "10 000 F CFA", desc: "Description...", image: "assets/marketplace/photo.jpg" });
+      window.renderProducts();
+    };
+
+    window.renderPortfolio = function () {
+      document.getElementById("portfolioEditor").innerHTML = window.fullCfg.marketPortfolio.map((post, i) => `
+        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
+          <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">📸 Réalisation #${i + 1}</span><button type="button" onclick="window.fullCfg.marketPortfolio.splice(${i},1); window.renderPortfolio();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
+          <input class="cms-input" value="${post.title}" onchange="window.fullCfg.marketPortfolio[${i}].title = this.value" />
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${post.tag}" onchange="window.fullCfg.marketPortfolio[${i}].tag = this.value" />
+            <select class="cms-input" onchange="window.fullCfg.marketPortfolio[${i}].cat = this.value">
+              <option value="event" ${post.cat === 'event' ? 'selected' : ''}>Stands & Kakémonos</option>
+              <option value="apparel" ${post.cat === 'apparel' ? 'selected' : ''}>Textiles & Casquettes</option>
+              <option value="corporate" ${post.cat === 'corporate' ? 'selected' : ''}>Coffrets VIP & Print</option>
+            </select>
+          </div>
+          <input class="cms-input" value="${post.image}" onchange="window.fullCfg.marketPortfolio[${i}].image = this.value" />
+          <textarea rows="2" class="cms-input" onchange="window.fullCfg.marketPortfolio[${i}].desc = this.value">${post.desc}</textarea>
+        </div>
+      `).join("");
+    };
+    window.addPortfolio = () => {
+      window.fullCfg.marketPortfolio.unshift({ cat: "corporate", tag: "NOUVELLE RÉALISATION", date: "Lomé · Premium Agency", title: "Projet livré à Lomé", desc: "Détails...", image: "assets/portfolio/photo.jpg", packId: "pack-equipe" });
+      window.renderPortfolio();
+    };
+
+    // PUBLICATION GLOBALE DANS FIRESTORE
+    document.getElementById("publishAllBtn").addEventListener("click", async () => {
+      const rd = window.rawDoc;
+      const fc = window.fullCfg;
+
+      rd.phone = document.getElementById("cfgPhone").value.trim();
+      fc.whatsapp = document.getElementById("cfgWhatsapp").value.trim();
+      rd.email = document.getElementById("cfgEmail").value.trim();
+      fc.address = document.getElementById("cfgAddress").value.trim();
+      fc.mapsUrl = document.getElementById("cfgMapsUrl").value.trim();
+      fc.hours = document.getElementById("cfgHours").value.trim();
+      rd.fbUrl = document.getElementById("cfgFb").value.trim();
+      rd.igUrl = document.getElementById("cfgIg").value.trim();
+      rd.tiktokUrl = document.getElementById("cfgTiktok").value.trim();
+      rd.ytUrl = document.getElementById("cfgYt").value.trim();
+      rd.liUrl = document.getElementById("cfgLi").value.trim();
+
+      rd.bannerText = document.getElementById("cfgBannerText").value.trim();
+      rd.heroTitle = document.getElementById("cfgHeroTitle").value.trim();
+      rd.heroSub = document.getElementById("cfgHeroSub").value.trim();
+
+      fc.sectionTexts = {
+        heroBadge: document.getElementById("txtHeroBadge").value.trim(),
+        visionTitle: document.getElementById("txtVisionTitle").value.trim(),
+        visionDesc: document.getElementById("txtVisionDesc").value.trim(),
+        studioTitle: document.getElementById("txtStudioTitle").value.trim(),
+        studioDesc: document.getElementById("txtStudioDesc").value.trim(),
+        badgeTitle: document.getElementById("txtBadgeTitle").value.trim(),
+        badgeDesc: document.getElementById("txtBadgeDesc").value.trim(),
+        polesTitle: document.getElementById("txtPolesTitle").value.trim(),
+        polesDesc: document.getElementById("txtPolesDesc").value.trim(),
+        mpPrevTitle: document.getElementById("txtMpPrevTitle").value.trim(),
+        mpPrevImg: document.getElementById("txtMpPrevImg").value.trim()
+      };
+
+      rd.priceBronze = document.getElementById("priceBronze").value.trim();
+      rd.priceArgent = document.getElementById("priceArgent").value.trim();
+      rd.priceGold = document.getElementById("priceGold").value.trim();
+      rd.pricePlatine = document.getElementById("pricePlatine").value.trim();
+      rd.priceDiamant = document.getElementById("priceDiamant").value.trim();
+
+      rd.packOffice = {
+        ...rd.packOffice,
+        badge: document.getElementById("poBadge").value.trim(),
+        title: document.getElementById("poTitle").value.trim(),
+        desc: document.getElementById("poDesc").value.trim(),
+        ctaText: document.getElementById("poCtaText").value.trim(),
+        posterImage: document.getElementById("poPosterImg").value.trim()
+      };
+
+      rd.liveActive = document.getElementById("liveActive").value === "true";
+      rd.liveHost = document.getElementById("liveHost").value.trim();
+      rd.liveUrl = document.getElementById("liveUrl").value.trim();
+      if (fc.podcastEpisodes[0]) {
+        rd.audioUrl = fc.podcastEpisodes[0].audioUrl;
+      }
+
+      fc.marketHeroTitle = document.getElementById("mpHeroTitle").value.trim();
+      fc.marketHeroSub = document.getElementById("mpHeroSub").value.trim();
+
+      rd.fullConfigJson = JSON.stringify(fc);
+      await setDoc(doc(db, "site", "config"), rd, { merge: true });
+
+      const toast = document.getElementById("toastSave");
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3500);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".cms-tab").forEach(t => t.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+  </script>
 </body>
 </html>
