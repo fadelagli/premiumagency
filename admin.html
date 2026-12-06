@@ -84,6 +84,7 @@
       <button type="button" data-tab="tab-texts" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">4. Textes Sections, Packs & Office</button>
       <button type="button" data-tab="tab-social" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">5. Partenaires & Avis Clients</button>
       <button type="button" data-tab="tab-market" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">6. Marketplace & Blog Portfolio</button>
+      <button type="button" data-tab="tab-regie" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">7. Régie & Campagnes</button>
     </div>
   </header>
 
@@ -313,6 +314,22 @@
         <div id="portfolioEditor" class="grid md:grid-cols-2 gap-4"></div>
       </div>
     </section>
+
+    <!-- ===================================================================
+         ONGLET 7 : RÉGIE MÉDIA & CAMPAGNES PARTENAIRES
+    ==================================================================== -->
+    <section id="tab-regie" class="cms-tab hidden space-y-6">
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">7. Régie Média & Affiches Clients (`#regie-campagnes`)</h2>
+            <p class="text-xs text-slate-400">Ajoutez autant d'affiches, produits ou vidéos que souhaité avec leurs 3 boutons d'action (WhatsApp, Offre, Site Web).</p>
+          </div>
+          <button type="button" onclick="window.addRegieCampaign()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-700 text-xs font-bold cursor-pointer">+ Ajouter une campagne</button>
+        </div>
+        <div id="regieCampaignsList" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
   </main>
 
  <script type="module">
@@ -479,6 +496,7 @@
       renderNav("main", "mainNavEditor", fc.mainNavbar);
       renderNav("market", "marketNavEditor", fc.marketNavbar);
       window.renderCarousel();
+      window.renderRegieAdminList();
       renderPosters();
 
       document.getElementById("liveActive").value = String(Boolean(rd.liveActive));
@@ -570,6 +588,110 @@
     window.removeCarouselSlide = (i) => {
       window.fullCfg.carouselSlides.splice(i, 1);
       window.renderCarousel();
+    };
+
+    window.renderRegieAdminList = function () {
+      if (!Array.isArray(window.fullCfg.regieCampaigns) || window.fullCfg.regieCampaigns.length === 0) {
+        window.fullCfg.regieCampaigns = [
+          {
+            title: "Afrique Plus BTP — Villas Clés en Main",
+            advertiser: "Afrique Plus BTP Lomé",
+            category: "promo",
+            badge: "OFFRE IMMOBILIÈRE",
+            mediaType: "image",
+            mediaUrl: "assets/images/affiche-1.jpg",
+            price: "Sur devis personnalisé",
+            desc: "Construction moderne, rénovation et suivi de chantier de A à Z avec garantie décennale à Lomé.",
+            whatsapp: "22873223939",
+            offerUrl: "#devis",
+            siteUrl: "https://www.afriqueplusbtp.com",
+            views: "428"
+          },
+          {
+            title: "Barattini Coffee — Machines & Capsules",
+            advertiser: "Carrefour Fati Délices",
+            category: "produit",
+            badge: "EN STOCK • LOMÉ",
+            mediaType: "image",
+            mediaUrl: "assets/images/affiche-2.jpg",
+            price: "À partir de 4 500 F CFA",
+            desc: "Savourez l'authentique expresso italien au bureau ou à la maison. Livraison express partout à Lomé.",
+            whatsapp: "22873223939",
+            offerUrl: "marketplace.html",
+            siteUrl: "marketplace.html",
+            views: "615"
+          },
+          {
+            title: "Émission Live & Podcast Business",
+            advertiser: "Premium Studio 4K",
+            category: "video",
+            badge: "SPOT STUDIO",
+            mediaType: "image",
+            mediaUrl: "assets/images/affiche-3.jpg",
+            price: "Pack Visibilité 360°",
+            desc: "Passez sur notre plateau TV multi-caméras et diffusez votre marque simultanément sur tous les réseaux.",
+            whatsapp: "22873223939",
+            offerUrl: "#packs",
+            siteUrl: "#live-tv",
+            views: "892"
+          }
+        ];
+      }
+      const box = document.getElementById("regieCampaignsList");
+      if (!box) return;
+      box.innerHTML = window.fullCfg.regieCampaigns.map((c, idx) => `
+        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-amber-300">Campagne Régie #${idx + 1}</span>
+            <button type="button" onclick="window.fullCfg.regieCampaigns.splice(${idx}, 1); window.renderRegieAdminList();" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select class="cms-input" onchange="window.fullCfg.regieCampaigns[${idx}].mediaType = this.value">
+              <option value="image" ${c.mediaType !== 'video' ? 'selected' : ''}>Affiche / Produit (JPG/PNG)</option>
+              <option value="video" ${c.mediaType === 'video' ? 'selected' : ''}>Vidéo MP4</option>
+            </select>
+            <select class="cms-input" onchange="window.fullCfg.regieCampaigns[${idx}].category = this.value">
+              <option value="promo" ${c.category === 'promo' ? 'selected' : ''}>Promotions & Offres</option>
+              <option value="produit" ${c.category === 'produit' ? 'selected' : ''}>Produits & Ventes</option>
+              <option value="video" ${c.category === 'video' ? 'selected' : ''}>Spots Vidéo</option>
+              <option value="evenement" ${c.category === 'evenement' ? 'selected' : ''}>Événements</option>
+            </select>
+          </div>
+          <input class="cms-input" value="${(c.mediaUrl || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].mediaUrl = this.value" placeholder="Chemin image/vidéo (ex: assets/images/pub-1.jpg)" />
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${(c.advertiser || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].advertiser = this.value" placeholder="Nom du client / Annonceur" />
+            <input class="cms-input" value="${(c.badge || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].badge = this.value" placeholder="Badge (ex: OFFRE SPÉCIALE)" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${(c.title || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].title = this.value" placeholder="Titre de la campagne" />
+            <input class="cms-input" value="${(c.price || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].price = this.value" placeholder="Prix ou mention (optionnel)" />
+          </div>
+          <textarea rows="2" class="cms-input" onchange="window.fullCfg.regieCampaigns[${idx}].desc = this.value" placeholder="Description courte de l'offre...">${c.desc || ''}</textarea>
+          <div class="grid grid-cols-3 gap-2">
+            <input class="cms-input" value="${(c.whatsapp || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].whatsapp = this.value" placeholder="WhatsApp (ex: 22890000000)" />
+            <input class="cms-input" value="${(c.offerUrl || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].offerUrl = this.value" placeholder="Lien Profiter de l'offre" />
+            <input class="cms-input" value="${(c.siteUrl || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].siteUrl = this.value" placeholder="Lien Visiter le site (https://...)" />
+          </div>
+        </div>
+      `).join("");
+    };
+    window.addRegieCampaign = () => {
+      if (!Array.isArray(window.fullCfg.regieCampaigns)) window.fullCfg.regieCampaigns = [];
+      window.fullCfg.regieCampaigns.unshift({
+        title: "Nouvelle Campagne Partenaire",
+        advertiser: "Entreprise Partenaire",
+        category: "promo",
+        badge: "NOUVEAU",
+        mediaType: "image",
+        mediaUrl: "assets/images/affiche-1.jpg",
+        price: "",
+        desc: "Découvrez notre offre exclusive disponible dès maintenant.",
+        whatsapp: "22873223939",
+        offerUrl: "#devis",
+        siteUrl: "https://",
+        views: "120"
+      });
+      window.renderRegieAdminList();
     };
 
     function renderPosters() {
@@ -791,8 +913,7 @@
       toast.classList.remove("hidden");
       setTimeout(() => toast.classList.add("hidden"), 3500);
     });
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
+document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".cms-tab").forEach(t => t.classList.add("hidden"));
