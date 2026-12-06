@@ -418,12 +418,12 @@
   </div>
 </section>
 
-<!-- Modale Lightbox HD Plein Écran pour les Affiches & Vidéos de la Régie -->
-<div id="paRegieModal" class="fixed inset-0 z-[9999] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-  <div class="relative w-full max-w-4xl bg-[#0F172A] border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
-    <button type="button" id="paRegieModalClose" aria-label="Fermer" class="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/70 hover:bg-brand-red text-white font-bold flex items-center justify-center cursor-pointer transition">✕</button>
-    <div id="paRegieModalMedia" class="w-full bg-black flex items-center justify-center overflow-hidden max-h-[62vh]"></div>
-    <div id="paRegieModalFooter" class="p-5 sm:p-6 bg-[#0F172A] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"></div>
+<!-- Modale Lightbox HD Plein Écran (Bouton Fermer actif + Cadre ajusté à l'affiche) -->
+<div id="paRegieModal" onclick="if(event.target===this) window.closePaRegieModal()" class="fixed inset-0 z-[9999] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+  <div class="relative w-full max-w-xl bg-[#0F172A] border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[94vh]">
+    <button type="button" id="paRegieModalClose" onclick="window.closePaRegieModal()" aria-label="Fermer" class="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-brand-red hover:bg-red-600 text-white font-extrabold text-base flex items-center justify-center shadow-xl cursor-pointer transition">✕</button>
+    <div id="paRegieModalMedia" class="w-full bg-[#070B14] flex items-center justify-center overflow-hidden"></div>
+    <div id="paRegieModalFooter" class="p-4 sm:p-5 bg-[#0F172A] border-t border-white/10 flex flex-col gap-3"></div>
   </div>
 </div>
 
@@ -2040,7 +2040,7 @@
       if (typeof window.renderPaRegieCampaigns === 'function') {
         window.renderPaRegieCampaigns(window.paCurrentRegieCat || 'all');
       }
-      toggleSection('#regie-campagnes', sec.regie);
+      
 
       // Synchronise aussi le tableau utilisé par la modale d'agrandissement
       if (posters.length > 0) {
@@ -2328,6 +2328,7 @@
       toggleSection('#pack-office', sec.packOffice);
       toggleSection('#avis-clients', sec.clients);
       toggleSection('#partenaires', sec.partners);
+      toggleSection('#regie-campagnes', sec.regie);
 
       // Bandeau Live supérieur & Audio Podcast
       if (d.bannerText) {
@@ -2352,18 +2353,19 @@
       if (d.ytUrl) document.querySelectorAll('[data-social="youtube"]').forEach(a => a.href = d.ytUrl);
       if (d.liUrl) document.querySelectorAll('[data-social="linkedin"]').forEach(a => a.href = d.liUrl);
 
-     // Logos Partenaires (#partners-grid) — 100% du logo visible sans coupure ni espace vide
+      // Logos Partenaires (#partners-grid)
       if (Array.isArray(d.partnerLogos) && d.partnerLogos.length > 0) {
         const pGrid = document.getElementById('partners-grid');
         if (pGrid) {
+          pGrid.dataset.cmsLocked = "1";
           pGrid.innerHTML = d.partnerLogos.map(p => {
             const safeName = String(p.name || 'Partenaire').replace(/"/g, '&quot;');
-            const safeLogo = String(p.logo || '').replace(/"/g, '&quot;');
+            const safeLogo = String(p.logo || '').trim().replace(/"/g, '&quot;');
             return `
               <div class="relative bg-white border border-slate-200/80 rounded-xl h-28 overflow-hidden flex items-center justify-center p-2 hover:border-brand-red transition" title="${safeName}">
                 ${safeLogo
-                  ? `<img src="${safeLogo}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl opacity-35 scale-125 pointer-events-none" />
-                     <img src="${safeLogo}" alt="${safeName}" onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-sm text-brand-dark px-4 text-center\\'>${safeName}</span>';" class="relative z-10 max-w-full max-h-full object-contain" />`
+                  ? `<img src="${safeLogo}" alt="" aria-hidden="true" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover blur-xl opacity-35 scale-125 pointer-events-none" />
+                     <img src="${safeLogo}" alt="${safeName}" onerror="console.warn('Logo introuvable sur Hostinger :', this.src); this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-sm text-brand-dark px-4 text-center\\'>${safeName}</span>';" class="relative z-10 max-w-full max-h-full object-contain" />`
                   : `<span class="font-display font-extrabold text-sm text-brand-dark px-4 text-center">${safeName}</span>`}
               </div>
             `;
@@ -2672,6 +2674,17 @@
       };
     };
 
+    window.closePaRegieModal = function() {
+      const modal = document.getElementById('paRegieModal');
+      const mediaBox = document.getElementById('paRegieModalMedia');
+      if (modal) modal.classList.add('hidden');
+      if (mediaBox) mediaBox.innerHTML = '';
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') window.closePaRegieModal();
+    });
+
     window.openPaRegieModal = function(idx) {
       const icons = window.getPaRegieIcons();
       const list = window.paRegieCampaignsData || [];
@@ -2688,9 +2701,9 @@
       const waNum = String(item.whatsapp || '').replace(/\D/g, '');
       const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(item.whatsappMsg || `Bonjour, je vous contacte suite à votre annonce "${item.title}" sur Premium Agency.`)}` : '';
 
-      mediaBox.innerHTML = item.mediaType === 'video'
-        ? `<video src="${item.mediaUrl}" class="max-h-[62vh] w-auto max-w-full object-contain" controls autoplay playsinline></video>`
-        : `<img src="${item.mediaUrl}" alt="${safeTitle}" class="max-h-[62vh] w-auto max-w-full object-contain" />`;
+    mediaBox.innerHTML = item.mediaType === 'video'
+        ? `<video src="${item.mediaUrl}" class="max-h-[66vh] w-full object-contain bg-black" controls autoplay playsinline></video>`
+        : `<img src="${item.mediaUrl}" alt="${safeTitle}" class="max-h-[66vh] w-full object-contain bg-[#070B14]" />`;
 
       footerBox.innerHTML = `
         <div>
@@ -2744,7 +2757,7 @@
           <article class="group rounded-3xl bg-[#0F172A] border border-white/10 hover:border-brand-red/60 overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
             <div>
               <!-- Cadre média équilibré (4:3 sur PC pour voir toute la carte sans scroller, 100% visible) -->
-              <div onclick="window.openPaRegieModal(${realIdx})" class="relative w-full aspect-[4/3] bg-slate-950 overflow-hidden cursor-zoom-in">
+              <div onclick="window.openPaRegieModal(${realIdx})" class="relative w-full aspect-[4/5] bg-slate-950 overflow-hidden cursor-zoom-in">
                 ${c.mediaType === 'video'
                   ? `<video src="${c.mediaUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" muted loop autoplay playsinline></video>`
                   : `<img src="${c.mediaUrl}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl opacity-35 scale-110 pointer-events-none" />
@@ -2806,6 +2819,25 @@
     document.querySelectorAll('.pa-regie-tab').forEach(btn => {
       btn.addEventListener('click', () => window.renderPaRegieCampaigns(btn.dataset.regieCat));
     });
+
+    window.sharePaRegieItem = function(title, siteUrl) {
+      const targetUrl = (siteUrl && /^https?:\/\//i.test(siteUrl))
+        ? siteUrl
+        : `${window.location.origin}/#regie-campagnes`;
+      const shareText = `Découvrez "${title}" sur Premium Agency : ${targetUrl}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).catch(() => {});
+      }
+
+      if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        navigator.share({ title: title, text: shareText, url: targetUrl }).catch(() => {
+          window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+        });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+      }
+    };
 
     // 2. CHAT EN DIRECT PARTAGÉ ENTRE TOUS LES VISITEURS DU SITE
     const chatFeed = document.getElementById('paLiveChatFeed');

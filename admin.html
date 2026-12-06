@@ -62,7 +62,7 @@
         <div class="w-9 h-9 rounded-xl bg-[#B91C1C] flex items-center justify-center font-display font-extrabold">P</div>
         <div>
           <h1 class="font-display font-extrabold text-base sm:text-lg leading-none">SUPER ADMIN 360° — PREMIUM AGENCY</h1>
-          <span class="text-[11px] text-emerald-400 font-semibold">● Synchronisation instantanée (Médias sur votre hébergement Hostinger)</span>
+          <span id="cmsSyncStatus" class="text-[11px] text-amber-400 font-semibold">● Chargement des données Firebase...</span>
         </div>
       </div>
 
@@ -332,7 +332,7 @@
     </section>
   </main>
 
- <script type="module">
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -363,6 +363,9 @@
     // EXPOSITION GLOBALE SUR WINDOW POUR QUE TOUS LES BOUTONS ONCLICK FONCTIONNENT
     window.rawDoc = {};
     window.fullCfg = {};
+    window.isCmsDataLoaded = false;
+
+    const escAttr = (val) => String(val ?? "").replace(/"/g, "&quot;");
 
     const SECTION_LABELS = {
       live: "Live Direct TV",
@@ -401,80 +404,114 @@
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
     async function loadData() {
-      const snap = await getDoc(doc(db, "site", "config"));
-      window.rawDoc = snap.exists() ? snap.data() : {};
-      window.fullCfg = window.rawDoc.fullConfigJson ? JSON.parse(window.rawDoc.fullConfigJson) : {};
+      const statusEl = document.getElementById("cmsSyncStatus");
+      try {
+        const snap = await getDoc(doc(db, "site", "config"));
+        window.rawDoc = snap.exists() ? snap.data() : {};
+        window.fullCfg = window.rawDoc.fullConfigJson ? JSON.parse(window.rawDoc.fullConfigJson) : {};
 
-      const fc = window.fullCfg;
-      const rd = window.rawDoc;
+        const fc = window.fullCfg;
+        const rd = window.rawDoc;
 
-      fc.mainNavbar = fc.mainNavbar || [
-        { label: "🔴 Live Direct", href: "#live-tv", highlight: true, visible: true },
-        { label: "L'Agence", href: "#vision", highlight: false, visible: true },
-        { label: "Studio & Médias", href: "#studio", highlight: false, visible: true },
-        { label: "Encoche Bleue ✓", href: "#encoche-bleue", highlight: false, visible: true },
-        { label: "🛍️ Marketplace", href: "#marketplace-preview", highlight: true, visible: true },
-        { label: "Les 5 Packs", href: "#packs", highlight: false, visible: true }
-      ];
-      fc.marketNavbar = fc.marketNavbar || [
-        { label: "Accueil", href: "index.html", highlight: false, visible: true },
-        { label: "✨ Studio Logo", href: "#mockup-studio", highlight: true, visible: true },
-        { label: "Catalogue", href: "#catalogue", highlight: false, visible: true },
-        { label: "3 Packs", href: "#packs-print", highlight: false, visible: true },
-        { label: "Simulateur", href: "#simulateur-print", highlight: false, visible: true },
-        { label: "Blog Portfolio", href: "#portfolio", highlight: true, visible: true }
-      ];
-      fc.carouselSlides = fc.carouselSlides || [
-        { type: "image", src: "assets/images/slide-1.jpg", badge: "STUDIO 4K LOMÉ", title: "Production Audiovisuelle & Émissions Live", desc: "Tournage multi-caméras, podcasts et diffusion simultanée sur tous vos réseaux.", btnText: "Réserver le plateau", btnHref: "#devis" },
-        { type: "video", src: "assets/videos/demo-studio.mp4", badge: "EN COULISSES", title: "Découvrez notre plateau en action", desc: "Un équipement broadcast professionnel au cœur de Lomé (Rue 304 TOT).", btnText: "Découvrir nos packs", btnHref: "#packs" }
-      ];
-      fc.studioMedia = fc.studioMedia || [
-        { title: "Plateau Principal 4K", tag: "N°1 · STUDIO", type: "image", src: "assets/images/studio-1.jpg" },
-        { title: "Régie Podcast & Son", tag: "N°2 · PODCAST", type: "image", src: "assets/images/studio-2.jpg" },
-        { title: "Tournage Spot Pub", tag: "N°3 · VIDÉO", type: "video", src: "assets/videos/spot-1.mp4" }
-      ];
-      // LES 3 PODCASTS MIS EN AVANT PAR DÉFAUT
-      fc.podcastEpisodes = (Array.isArray(fc.podcastEpisodes) && fc.podcastEpisodes.length > 0) ? fc.podcastEpisodes : [
-        { id: 1, title: "Épisode 01 : Doubler ses ventes locales grâce au digital à Lomé", guest: "Invité : Direction Commerciale · Studio 304 TOT", coverUrl: "assets/podcasts/ep1.jpg", audioUrl: "assets/podcasts/ep1.mp3", duration: "12:30", lyrics: "Découvrez les leviers concrets pour transformer votre visibilité locale..." },
-        { id: 2, title: "Épisode 02 : Pourquoi la certification Encoche Bleue change tout", guest: "Invité : Expert Réseaux Sociaux · Premium Agency", coverUrl: "assets/podcasts/ep2.jpg", audioUrl: "assets/podcasts/ep2.mp3", duration: "09:45", lyrics: "Comment rassurer vos clients sur WhatsApp, Facebook et Instagram..." },
-        { id: 3, title: "Épisode 03 : Réussir son branding physique et ses événements B2B", guest: "Invité : Directeur Création · Marketplace 360°", coverUrl: "assets/podcasts/ep3.jpg", audioUrl: "assets/podcasts/ep3.mp3", duration: "14:15", lyrics: "De l'identité visuelle aux kakémonos et coffrets VIP..." }
-      ];
-      fc.sectionTexts = fc.sectionTexts || {
-        heroBadge: "AGENCE DIGITALE, STUDIO MÉDIA & CERTIFICATIONS • LOMÉ",
-        visionTitle: "",
-        visionDesc: "",
-        studioTitle: "",
-        studioDesc: "",
-        badgeTitle: "",
-        badgeDesc: "",
-        polesTitle: "",
-        polesDesc: "",
-        mpPrevTitle: "",
-        mpPrevImg: "assets/marketplace/vitrine.jpg"
-      };
-      fc.mpPacks = fc.mpPacks || [
-        { title: "Pack Lancement Pro", price: "45 000", subtitle: "Livraison express 48h · Maquettes incluses" },
-        { title: "Pack Équipe & Visibilité", price: "115 000", subtitle: "Livraison 72h · Habillage complet d'équipe" },
-        { title: "Pack Corporate VIP 360°", price: "225 000", subtitle: "Cadeaux dirigeants, séminaires & grands comptes" }
-      ];
-      fc.marketProducts = fc.marketProducts || [
-        { id: "kakemono", category: "plv", badge: "PLV & STAND", delay: "⚡ Express 48h", name: "Kakémono Roll-Up Grand Format", unitPrice: 25000, priceLabel: "25 000 F CFA", desc: "Structure aluminium 85×200 cm, bâche HD anti-reflet.", image: "assets/marketplace/kakemono.jpg" }
-      ];
-      fc.marketPortfolio = fc.marketPortfolio || [
-        { cat: "event", tag: "STAND & KAKÉMONOS", date: "Lomé · B2B", title: "Habillage stand d'exposition avec 4 Kakémonos HD", desc: "Conception graphique et impression grand format livrée à Lomé.", image: "assets/portfolio/realisation-1.jpg", packId: "kakemono" }
-      ];
+        if (!Array.isArray(fc.mainNavbar) || fc.mainNavbar.length === 0) {
+          fc.mainNavbar = [
+            { label: "🔴 Live Direct", href: "#live-tv", highlight: true, visible: true },
+            { label: "L'Agence", href: "#vision", highlight: false, visible: true },
+            { label: "Studio & Médias", href: "#studio", highlight: false, visible: true },
+            { label: "Encoche Bleue ✓", href: "#encoche-bleue", highlight: false, visible: true },
+            { label: "🛍️ Marketplace", href: "#marketplace-preview", highlight: true, visible: true },
+            { label: "Les 5 Packs", href: "#packs", highlight: false, visible: true }
+          ];
+        }
+        if (!Array.isArray(fc.marketNavbar) || fc.marketNavbar.length === 0) {
+          fc.marketNavbar = [
+            { label: "Accueil", href: "index.html", highlight: false, visible: true },
+            { label: "✨ Studio Logo", href: "#mockup-studio", highlight: true, visible: true },
+            { label: "Catalogue", href: "#catalogue", highlight: false, visible: true },
+            { label: "3 Packs", href: "#packs-print", highlight: false, visible: true },
+            { label: "Simulateur", href: "#simulateur-print", highlight: false, visible: true },
+            { label: "Blog Portfolio", href: "#portfolio", highlight: true, visible: true }
+          ];
+        }
+        if (!Array.isArray(fc.carouselSlides) || fc.carouselSlides.length === 0) {
+          fc.carouselSlides = [
+            { type: "image", src: "assets/images/slide-1.jpg", badge: "STUDIO 4K LOMÉ", title: "Production Audiovisuelle & Émissions Live", desc: "Tournage multi-caméras, podcasts et diffusion simultanée sur tous vos réseaux.", btnText: "Réserver le plateau", btnHref: "#devis" },
+            { type: "video", src: "assets/videos/demo-studio.mp4", badge: "EN COULISSES", title: "Découvrez notre plateau en action", desc: "Un équipement broadcast professionnel au cœur de Lomé (Rue 304 TOT).", btnText: "Découvrir nos packs", btnHref: "#packs" }
+          ];
+        }
+        if (!Array.isArray(fc.studioMedia) || fc.studioMedia.length === 0) {
+          fc.studioMedia = [
+            { title: "Plateau Principal 4K", tag: "N°1 · STUDIO", type: "image", src: "assets/images/studio-1.jpg" },
+            { title: "Régie Podcast & Son", tag: "N°2 · PODCAST", type: "image", src: "assets/images/studio-2.jpg" },
+            { title: "Tournage Spot Pub", tag: "N°3 · VIDÉO", type: "video", src: "assets/videos/spot-1.mp4" }
+          ];
+        }
+        if (!Array.isArray(fc.podcastEpisodes) || fc.podcastEpisodes.length === 0) {
+          fc.podcastEpisodes = [
+            { id: 1, title: "Épisode 01 : Doubler ses ventes locales grâce au digital à Lomé", guest: "Invité : Direction Commerciale · Studio 304 TOT", coverUrl: "assets/podcasts/ep1.jpg", audioUrl: "assets/podcasts/ep1.mp3", duration: "12:30", lyrics: "Découvrez les leviers concrets pour transformer votre visibilité locale..." },
+            { id: 2, title: "Épisode 02 : Pourquoi la certification Encoche Bleue change tout", guest: "Invité : Expert Réseaux Sociaux · Premium Agency", coverUrl: "assets/podcasts/ep2.jpg", audioUrl: "assets/podcasts/ep2.mp3", duration: "09:45", lyrics: "Comment rassurer vos clients sur WhatsApp, Facebook et Instagram..." },
+            { id: 3, title: "Épisode 03 : Réussir son branding physique et ses événements B2B", guest: "Invité : Directeur Création · Marketplace 360°", coverUrl: "assets/podcasts/ep3.jpg", audioUrl: "assets/podcasts/ep3.mp3", duration: "14:15", lyrics: "De l'identité visuelle aux kakémonos et coffrets VIP..." }
+          ];
+        }
+        fc.sectionTexts = fc.sectionTexts || {
+          heroBadge: "AGENCE DIGITALE, STUDIO MÉDIA & CERTIFICATIONS • LOMÉ",
+          visionTitle: "",
+          visionDesc: "",
+          studioTitle: "",
+          studioDesc: "",
+          badgeTitle: "",
+          badgeDesc: "",
+          polesTitle: "",
+          polesDesc: "",
+          mpPrevTitle: "",
+          mpPrevImg: "assets/marketplace/vitrine.jpg"
+        };
+        if (!Array.isArray(fc.mpPacks) || fc.mpPacks.length === 0) {
+          fc.mpPacks = [
+            { title: "Pack Lancement Pro", price: "45 000", subtitle: "Livraison express 48h · Maquettes incluses" },
+            { title: "Pack Équipe & Visibilité", price: "115 000", subtitle: "Livraison 72h · Habillage complet d'équipe" },
+            { title: "Pack Corporate VIP 360°", price: "225 000", subtitle: "Cadeaux dirigeants, séminaires & grands comptes" }
+          ];
+        }
+        if (!Array.isArray(fc.marketProducts) || fc.marketProducts.length === 0) {
+          fc.marketProducts = [
+            { id: "kakemono", category: "plv", badge: "PLV & STAND", delay: "⚡ Express 48h", name: "Kakémono Roll-Up Grand Format", unitPrice: 25000, priceLabel: "25 000 F CFA", desc: "Structure aluminium 85×200 cm, bâche HD anti-reflet.", image: "assets/marketplace/kakemono.jpg" }
+          ];
+        }
+        if (!Array.isArray(fc.marketPortfolio) || fc.marketPortfolio.length === 0) {
+          fc.marketPortfolio = [
+            { cat: "event", tag: "STAND & KAKÉMONOS", date: "Lomé · B2B", title: "Habillage stand d'exposition avec 4 Kakémonos HD", desc: "Conception graphique et impression grand format livrée à Lomé.", image: "assets/portfolio/realisation-1.jpg", packId: "kakemono" }
+          ];
+        }
 
-      rd.postersList = rd.postersList || [
-        { tag: "CAMPAGNE 01", title: "Propulsez Votre Marque à Lomé", desc: "Sites web & 40 000 partages/mois.", url: "assets/images/affiche-1.jpg" },
-        { tag: "CAMPAGNE 02", title: "Plateau Direct & Émissions 4K", desc: "Studio Rue 304 TOT.", url: "assets/images/affiche-2.jpg" },
-        { tag: "CAMPAGNE 03", title: "Certification Encoche Bleue ✓", desc: "WhatsApp, Facebook, Instagram, TikTok.", url: "assets/images/affiche-3.jpg" }
-      ];
-      rd.partnerLogos = rd.partnerLogos || [{ name: "Partenaire 1", logo: "assets/images/partner-1.png" }];
-      rd.clientsList = rd.clientsList || [{ name: "Direction Générale", sub: "Entreprise BTP · Lomé", badge: "Client vérifié", quote: "Service rapide et visibilité immédiate sur nos chantiers." }];
-      rd.packOffice = rd.packOffice || { badge: "BONUS PRODUCTIVITÉ", title: "Pack Microsoft Office Complet à Vie", desc: "Word, Excel, PowerPoint, Outlook installés et activés sur vos postes.", ctaText: "Commander le Pack Office", posterImage: "assets/images/pack-office.jpg" };
-      rd.sections = rd.sections || {};
+        if (!Array.isArray(rd.postersList) || rd.postersList.length === 0) {
+          rd.postersList = [
+            { tag: "CAMPAGNE 01", title: "Propulsez Votre Marque à Lomé", desc: "Sites web & 40 000 partages/mois.", url: "assets/images/affiche-1.jpg" },
+            { tag: "CAMPAGNE 02", title: "Plateau Direct & Émissions 4K", desc: "Studio Rue 304 TOT.", url: "assets/images/affiche-2.jpg" },
+            { tag: "CAMPAGNE 03", title: "Certification Encoche Bleue ✓", desc: "WhatsApp, Facebook, Instagram, TikTok.", url: "assets/images/affiche-3.jpg" }
+          ];
+        }
+        if (!Array.isArray(rd.partnerLogos) || rd.partnerLogos.length === 0) {
+          rd.partnerLogos = [{ name: "Partenaire 1", logo: "assets/images/partner-1.png" }];
+        }
+        if (!Array.isArray(rd.clientsList) || rd.clientsList.length === 0) {
+          rd.clientsList = [{ name: "Direction Générale", sub: "Entreprise BTP · Lomé", badge: "Client vérifié", quote: "Service rapide et visibilité immédiate sur nos chantiers." }];
+        }
+        rd.packOffice = rd.packOffice || { badge: "BONUS PRODUCTIVITÉ", title: "Pack Microsoft Office Complet à Vie", desc: "Word, Excel, PowerPoint, Outlook installés et activés sur vos postes.", ctaText: "Commander le Pack Office", posterImage: "assets/images/pack-office.jpg" };
+        rd.sections = rd.sections || {};
 
-      fillAllUI();
+        fillAllUI();
+        window.isCmsDataLoaded = true;
+        if (statusEl) {
+          statusEl.textContent = "● Synchronisation instantanée active (Médias sur votre hébergement Hostinger)";
+          statusEl.className = "text-[11px] text-emerald-400 font-semibold";
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "⚠ Erreur de lecture Firebase : " + err.message;
+          statusEl.className = "text-[11px] text-red-400 font-semibold";
+        }
+      }
     }
 
     function fillAllUI() {
@@ -546,8 +583,8 @@
     function renderNav(type, elId, list) {
       document.getElementById(elId).innerHTML = list.map((item, i) => `
         <div class="grid grid-cols-12 gap-2 items-center bg-white/5 p-2.5 rounded-xl">
-          <input class="cms-input col-span-4" value="${item.label}" onchange="updateNav('${type}', ${i}, 'label', this.value)" />
-          <input class="cms-input col-span-4" value="${item.href}" onchange="updateNav('${type}', ${i}, 'href', this.value)" />
+          <input class="cms-input col-span-4" value="${escAttr(item.label)}" oninput="updateNav('${type}', ${i}, 'label', this.value)" />
+          <input class="cms-input col-span-4" value="${escAttr(item.href)}" oninput="updateNav('${type}', ${i}, 'href', this.value)" />
           <label class="col-span-2 flex items-center gap-1.5 text-xs"><input type="checkbox" ${item.highlight ? "checked" : ""} onchange="updateNav('${type}', ${i}, 'highlight', this.checked)" /> Rouge</label>
           <button type="button" onclick="removeNav('${type}', ${i})" class="col-span-2 py-1.5 rounded-lg bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
         </div>
@@ -569,14 +606,14 @@
               <option value="image" ${s.type === 'image' ? 'selected' : ''}>🖼️ Image (JPG/PNG)</option>
               <option value="video" ${s.type === 'video' ? 'selected' : ''}>🎬 Vidéo MP4</option>
             </select>
-            <input class="cms-input" value="${s.badge || ''}" onchange="window.fullCfg.carouselSlides[${i}].badge = this.value" placeholder="Badge" />
+            <input class="cms-input" value="${escAttr(s.badge)}" oninput="window.fullCfg.carouselSlides[${i}].badge = this.value" placeholder="Badge" />
           </div>
-          <input class="cms-input" value="${s.src || ''}" onchange="window.fullCfg.carouselSlides[${i}].src = this.value" placeholder="assets/videos/slide.mp4 ou assets/images/slide.jpg" />
-          <input class="cms-input" value="${s.title || ''}" onchange="window.fullCfg.carouselSlides[${i}].title = this.value" placeholder="Grand Titre" />
-          <textarea rows="2" class="cms-input" onchange="window.fullCfg.carouselSlides[${i}].desc = this.value" placeholder="Texte descriptif">${s.desc || ''}</textarea>
+          <input class="cms-input" value="${escAttr(s.src)}" oninput="window.fullCfg.carouselSlides[${i}].src = this.value" placeholder="assets/videos/slide.mp4 ou assets/images/slide.jpg" />
+          <input class="cms-input" value="${escAttr(s.title)}" oninput="window.fullCfg.carouselSlides[${i}].title = this.value" placeholder="Grand Titre" />
+          <textarea rows="2" class="cms-input" oninput="window.fullCfg.carouselSlides[${i}].desc = this.value" placeholder="Texte descriptif">${s.desc || ''}</textarea>
           <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${s.btnText || ''}" onchange="window.fullCfg.carouselSlides[${i}].btnText = this.value" placeholder="Texte du bouton" />
-            <input class="cms-input" value="${s.btnHref || ''}" onchange="window.fullCfg.carouselSlides[${i}].btnHref = this.value" placeholder="Lien du bouton" />
+            <input class="cms-input" value="${escAttr(s.btnText)}" oninput="window.fullCfg.carouselSlides[${i}].btnText = this.value" placeholder="Texte du bouton" />
+            <input class="cms-input" value="${escAttr(s.btnHref)}" oninput="window.fullCfg.carouselSlides[${i}].btnHref = this.value" placeholder="Lien du bouton" />
           </div>
         </div>
       `).join("");
@@ -657,20 +694,20 @@
               <option value="evenement" ${c.category === 'evenement' ? 'selected' : ''}>Événements</option>
             </select>
           </div>
-          <input class="cms-input" value="${(c.mediaUrl || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].mediaUrl = this.value" placeholder="Chemin image/vidéo (ex: assets/images/pub-1.jpg)" />
+          <input class="cms-input" value="${escAttr(c.mediaUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].mediaUrl = this.value" placeholder="Chemin image/vidéo (ex: assets/images/pub-1.jpg)" />
           <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${(c.advertiser || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].advertiser = this.value" placeholder="Nom du client / Annonceur" />
-            <input class="cms-input" value="${(c.badge || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].badge = this.value" placeholder="Badge (ex: OFFRE SPÉCIALE)" />
+            <input class="cms-input" value="${escAttr(c.advertiser)}" oninput="window.fullCfg.regieCampaigns[${idx}].advertiser = this.value" placeholder="Nom du client / Annonceur" />
+            <input class="cms-input" value="${escAttr(c.badge)}" oninput="window.fullCfg.regieCampaigns[${idx}].badge = this.value" placeholder="Badge (ex: OFFRE SPÉCIALE)" />
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${(c.title || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].title = this.value" placeholder="Titre de la campagne" />
-            <input class="cms-input" value="${(c.price || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].price = this.value" placeholder="Prix ou mention (optionnel)" />
+            <input class="cms-input" value="${escAttr(c.title)}" oninput="window.fullCfg.regieCampaigns[${idx}].title = this.value" placeholder="Titre de la campagne" />
+            <input class="cms-input" value="${escAttr(c.price)}" oninput="window.fullCfg.regieCampaigns[${idx}].price = this.value" placeholder="Prix ou mention (optionnel)" />
           </div>
-          <textarea rows="2" class="cms-input" onchange="window.fullCfg.regieCampaigns[${idx}].desc = this.value" placeholder="Description courte de l'offre...">${c.desc || ''}</textarea>
+          <textarea rows="2" class="cms-input" oninput="window.fullCfg.regieCampaigns[${idx}].desc = this.value" placeholder="Description courte de l'offre...">${c.desc || ''}</textarea>
           <div class="grid grid-cols-3 gap-2">
-            <input class="cms-input" value="${(c.whatsapp || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].whatsapp = this.value" placeholder="WhatsApp (ex: 22890000000)" />
-            <input class="cms-input" value="${(c.offerUrl || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].offerUrl = this.value" placeholder="Lien Profiter de l'offre" />
-            <input class="cms-input" value="${(c.siteUrl || '').replace(/"/g, '&quot;')}" onchange="window.fullCfg.regieCampaigns[${idx}].siteUrl = this.value" placeholder="Lien Visiter le site (https://...)" />
+            <input class="cms-input" value="${escAttr(c.whatsapp)}" oninput="window.fullCfg.regieCampaigns[${idx}].whatsapp = this.value" placeholder="WhatsApp (ex: 22890000000)" />
+            <input class="cms-input" value="${escAttr(c.offerUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].offerUrl = this.value" placeholder="Lien Profiter de l'offre" />
+            <input class="cms-input" value="${escAttr(c.siteUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].siteUrl = this.value" placeholder="Lien Visiter le site (https://...)" />
           </div>
         </div>
       `).join("");
@@ -698,9 +735,9 @@
       document.getElementById("postersEditor").innerHTML = window.rawDoc.postersList.map((p, i) => `
         <div class="bg-white/5 p-3.5 rounded-xl space-y-2">
           <span class="text-xs font-bold text-red-400">Affiche Hero 0${i + 1}</span>
-          <input class="cms-input" value="${p.title || p.alt || ''}" onchange="window.rawDoc.postersList[${i}].title = this.value; window.rawDoc.postersList[${i}].alt = this.value;" />
-          <input class="cms-input" value="${p.url || p.image || ''}" onchange="window.rawDoc.postersList[${i}].url = this.value" />
-          <textarea rows="2" class="cms-input" onchange="window.rawDoc.postersList[${i}].desc = this.value">${p.desc || ''}</textarea>
+          <input class="cms-input" value="${escAttr(p.title || p.alt)}" oninput="window.rawDoc.postersList[${i}].title = this.value; window.rawDoc.postersList[${i}].alt = this.value;" />
+          <input class="cms-input" value="${escAttr(p.url || p.image)}" oninput="window.rawDoc.postersList[${i}].url = this.value" />
+          <textarea rows="2" class="cms-input" oninput="window.rawDoc.postersList[${i}].desc = this.value">${p.desc || ''}</textarea>
         </div>
       `).join("");
     }
@@ -709,15 +746,15 @@
       document.getElementById("studioMediaEditor").innerHTML = window.fullCfg.studioMedia.map((m, i) => `
         <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
           <div class="flex justify-between"><span class="text-xs font-bold text-sky-300">Média Studio #${i + 1}</span><button type="button" onclick="window.fullCfg.studioMedia.splice(${i},1); window.renderStudioMedia();" class="text-xs text-red-400 cursor-pointer">Supprimer</button></div>
-          <input class="cms-input" value="${m.title || ''}" onchange="window.fullCfg.studioMedia[${i}].title = this.value" />
+          <input class="cms-input" value="${escAttr(m.title)}" oninput="window.fullCfg.studioMedia[${i}].title = this.value" />
           <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${m.tag || ''}" onchange="window.fullCfg.studioMedia[${i}].tag = this.value" />
+            <input class="cms-input" value="${escAttr(m.tag)}" oninput="window.fullCfg.studioMedia[${i}].tag = this.value" />
             <select class="cms-input" onchange="window.fullCfg.studioMedia[${i}].type = this.value">
               <option value="image" ${m.type === 'image' ? 'selected' : ''}>Image</option>
               <option value="video" ${m.type === 'video' ? 'selected' : ''}>Vidéo MP4</option>
             </select>
           </div>
-          <input class="cms-input" value="${m.src || ''}" onchange="window.fullCfg.studioMedia[${i}].src = this.value" />
+          <input class="cms-input" value="${escAttr(m.src)}" oninput="window.fullCfg.studioMedia[${i}].src = this.value" />
         </div>
       `).join("");
     };
@@ -730,14 +767,14 @@
       document.getElementById("podcastsEditor").innerHTML = window.fullCfg.podcastEpisodes.map((ep, i) => `
         <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
           <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">🎙️ Podcast Mis en Avant #${i + 1}</span><button type="button" onclick="window.fullCfg.podcastEpisodes.splice(${i},1); window.renderPodcasts();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
-          <input class="cms-input" value="${ep.title || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].title = this.value" placeholder="Titre de l'épisode" />
+          <input class="cms-input" value="${escAttr(ep.title)}" oninput="window.fullCfg.podcastEpisodes[${i}].title = this.value" placeholder="Titre de l'épisode" />
           <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${ep.guest || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].guest = this.value" placeholder="Invité / Sous-titre" />
-            <input class="cms-input" value="${ep.duration || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].duration = this.value" placeholder="Durée (ex: 12:30)" />
+            <input class="cms-input" value="${escAttr(ep.guest)}" oninput="window.fullCfg.podcastEpisodes[${i}].guest = this.value" placeholder="Invité / Sous-titre" />
+            <input class="cms-input" value="${escAttr(ep.duration)}" oninput="window.fullCfg.podcastEpisodes[${i}].duration = this.value" placeholder="Durée (ex: 12:30)" />
           </div>
-          <input class="cms-input" value="${ep.coverUrl || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].coverUrl = this.value" placeholder="Image Couverture : assets/podcasts/ep1.jpg" />
-          <input class="cms-input" value="${ep.audioUrl || ''}" onchange="window.fullCfg.podcastEpisodes[${i}].audioUrl = this.value" placeholder="Fichier Audio MP3 : assets/podcasts/ep1.mp3" />
-          <textarea rows="2" class="cms-input" onchange="window.fullCfg.podcastEpisodes[${i}].lyrics = this.value" placeholder="Notes / Transcription">${ep.lyrics || ''}</textarea>
+          <input class="cms-input" value="${escAttr(ep.coverUrl)}" oninput="window.fullCfg.podcastEpisodes[${i}].coverUrl = this.value" placeholder="Image Couverture : assets/podcasts/ep1.jpg" />
+          <input class="cms-input" value="${escAttr(ep.audioUrl)}" oninput="window.fullCfg.podcastEpisodes[${i}].audioUrl = this.value" placeholder="Fichier Audio MP3 : assets/podcasts/ep1.mp3" />
+          <textarea rows="2" class="cms-input" oninput="window.fullCfg.podcastEpisodes[${i}].lyrics = this.value" placeholder="Notes / Transcription">${ep.lyrics || ''}</textarea>
         </div>
       `).join("");
     };
@@ -759,8 +796,8 @@
       document.getElementById("partnersEditor").innerHTML = window.rawDoc.partnerLogos.map((p, i) => `
         <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
           <div class="flex justify-between"><span class="text-xs font-bold text-amber-300">Partenaire #${i + 1}</span><button type="button" onclick="window.rawDoc.partnerLogos.splice(${i},1); window.renderPartners();" class="text-xs text-red-400 cursor-pointer">Supprimer</button></div>
-          <input class="cms-input" value="${p.name || ''}" onchange="window.rawDoc.partnerLogos[${i}].name = this.value" />
-          <input class="cms-input" value="${p.logo || ''}" onchange="window.rawDoc.partnerLogos[${i}].logo = this.value" />
+          <input class="cms-input" value="${escAttr(p.name)}" oninput="window.rawDoc.partnerLogos[${i}].name = this.value" placeholder="Nom du partenaire" />
+          <input class="cms-input" value="${escAttr(p.logo)}" oninput="window.rawDoc.partnerLogos[${i}].logo = this.value" placeholder="assets/images/logo-partenaire.png" />
         </div>
       `).join("");
     };
@@ -773,10 +810,10 @@
       document.getElementById("clientsEditor").innerHTML = window.rawDoc.clientsList.map((c, i) => `
         <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
           <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">Avis #${i + 1}</span><button type="button" onclick="window.rawDoc.clientsList.splice(${i},1); window.renderClients();" class="text-xs text-red-400 cursor-pointer">Supprimer</button></div>
-          <input class="cms-input" value="${c.name || ''}" onchange="window.rawDoc.clientsList[${i}].name = this.value" />
-          <input class="cms-input" value="${c.sub || ''}" onchange="window.rawDoc.clientsList[${i}].sub = this.value" />
-          <input class="cms-input" value="${c.badge || ''}" onchange="window.rawDoc.clientsList[${i}].badge = this.value" />
-          <textarea rows="2" class="cms-input" onchange="window.rawDoc.clientsList[${i}].quote = this.value">${c.quote || ''}</textarea>
+          <input class="cms-input" value="${escAttr(c.name)}" oninput="window.rawDoc.clientsList[${i}].name = this.value" />
+          <input class="cms-input" value="${escAttr(c.sub)}" oninput="window.rawDoc.clientsList[${i}].sub = this.value" />
+          <input class="cms-input" value="${escAttr(c.badge)}" oninput="window.rawDoc.clientsList[${i}].badge = this.value" />
+          <textarea rows="2" class="cms-input" oninput="window.rawDoc.clientsList[${i}].quote = this.value">${c.quote || ''}</textarea>
         </div>
       `).join("");
     };
@@ -789,9 +826,9 @@
       document.getElementById("mpPacksEditor").innerHTML = window.fullCfg.mpPacks.map((pk, i) => `
         <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
           <span class="text-xs font-bold text-red-400">Pack Print #${i + 1}</span>
-          <input class="cms-input" value="${pk.title}" onchange="window.fullCfg.mpPacks[${i}].title = this.value" />
-          <input class="cms-input" value="${pk.price}" onchange="window.fullCfg.mpPacks[${i}].price = this.value" />
-          <input class="cms-input" value="${pk.subtitle}" onchange="window.fullCfg.mpPacks[${i}].subtitle = this.value" />
+          <input class="cms-input" value="${escAttr(pk.title)}" oninput="window.fullCfg.mpPacks[${i}].title = this.value" />
+          <input class="cms-input" value="${escAttr(pk.price)}" oninput="window.fullCfg.mpPacks[${i}].price = this.value" />
+          <input class="cms-input" value="${escAttr(pk.subtitle)}" oninput="window.fullCfg.mpPacks[${i}].subtitle = this.value" />
         </div>
       `).join("");
     }
@@ -801,7 +838,7 @@
         <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
           <div class="flex justify-between"><span class="text-xs font-bold text-amber-300">Produit #${i + 1}</span><button type="button" onclick="window.fullCfg.marketProducts.splice(${i},1); window.renderProducts();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
           <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${p.name}" onchange="window.fullCfg.marketProducts[${i}].name = this.value" />
+            <input class="cms-input" value="${escAttr(p.name)}" oninput="window.fullCfg.marketProducts[${i}].name = this.value" />
             <select class="cms-input" onchange="window.fullCfg.marketProducts[${i}].category = this.value">
               <option value="plv" ${p.category === 'plv' ? 'selected' : ''}>Kakémonos & PLV</option>
               <option value="print" ${p.category === 'print' ? 'selected' : ''}>Cartes & Flyers</option>
@@ -810,11 +847,11 @@
             </select>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <input type="number" class="cms-input" value="${p.unitPrice}" onchange="window.fullCfg.marketProducts[${i}].unitPrice = Number(this.value)" />
-            <input class="cms-input" value="${p.priceLabel}" onchange="window.fullCfg.marketProducts[${i}].priceLabel = this.value" />
+            <input type="number" class="cms-input" value="${escAttr(p.unitPrice)}" oninput="window.fullCfg.marketProducts[${i}].unitPrice = Number(this.value)" />
+            <input class="cms-input" value="${escAttr(p.priceLabel)}" oninput="window.fullCfg.marketProducts[${i}].priceLabel = this.value" />
           </div>
-          <input class="cms-input" value="${p.image}" onchange="window.fullCfg.marketProducts[${i}].image = this.value" />
-          <textarea rows="2" class="cms-input" onchange="window.fullCfg.marketProducts[${i}].desc = this.value">${p.desc}</textarea>
+          <input class="cms-input" value="${escAttr(p.image)}" oninput="window.fullCfg.marketProducts[${i}].image = this.value" />
+          <textarea rows="2" class="cms-input" oninput="window.fullCfg.marketProducts[${i}].desc = this.value">${p.desc || ''}</textarea>
         </div>
       `).join("");
     };
@@ -827,17 +864,17 @@
       document.getElementById("portfolioEditor").innerHTML = window.fullCfg.marketPortfolio.map((post, i) => `
         <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
           <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">📸 Réalisation #${i + 1}</span><button type="button" onclick="window.fullCfg.marketPortfolio.splice(${i},1); window.renderPortfolio();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
-          <input class="cms-input" value="${post.title}" onchange="window.fullCfg.marketPortfolio[${i}].title = this.value" />
+          <input class="cms-input" value="${escAttr(post.title)}" oninput="window.fullCfg.marketPortfolio[${i}].title = this.value" />
           <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${post.tag}" onchange="window.fullCfg.marketPortfolio[${i}].tag = this.value" />
+            <input class="cms-input" value="${escAttr(post.tag)}" oninput="window.fullCfg.marketPortfolio[${i}].tag = this.value" />
             <select class="cms-input" onchange="window.fullCfg.marketPortfolio[${i}].cat = this.value">
               <option value="event" ${post.cat === 'event' ? 'selected' : ''}>Stands & Kakémonos</option>
               <option value="apparel" ${post.cat === 'apparel' ? 'selected' : ''}>Textiles & Casquettes</option>
               <option value="corporate" ${post.cat === 'corporate' ? 'selected' : ''}>Coffrets VIP & Print</option>
             </select>
           </div>
-          <input class="cms-input" value="${post.image}" onchange="window.fullCfg.marketPortfolio[${i}].image = this.value" />
-          <textarea rows="2" class="cms-input" onchange="window.fullCfg.marketPortfolio[${i}].desc = this.value">${post.desc}</textarea>
+          <input class="cms-input" value="${escAttr(post.image)}" oninput="window.fullCfg.marketPortfolio[${i}].image = this.value" />
+          <textarea rows="2" class="cms-input" oninput="window.fullCfg.marketPortfolio[${i}].desc = this.value">${post.desc || ''}</textarea>
         </div>
       `).join("");
     };
@@ -848,6 +885,11 @@
 
     // PUBLICATION GLOBALE DANS FIRESTORE
     document.getElementById("publishAllBtn").addEventListener("click", async () => {
+      if (!window.isCmsDataLoaded) {
+        alert("Patientez 2 secondes que les données actuelles finissent de charger avant de publier.");
+        return;
+      }
+
       const rd = window.rawDoc;
       const fc = window.fullCfg;
 
@@ -913,7 +955,8 @@
       toast.classList.remove("hidden");
       setTimeout(() => toast.classList.add("hidden"), 3500);
     });
-document.querySelectorAll(".tab-btn").forEach(btn => {
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".cms-tab").forEach(t => t.classList.add("hidden"));
