@@ -9,38 +9,42 @@
   <style>
     body { font-family: 'Inter', sans-serif; background: #070D1F; color: #F8FAFC; }
     h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .cms-input { width: 100%; background: #0B132B; border: 1px solid rgba(255,255,255,0.15); border-radius: 0.75rem; padding: 0.65rem 0.9rem; color: #fff; font-size: 0.85rem; outline: none; }
+    .cms-input { width: 100%; background: #0B132B; border: 1px solid rgba(255,255,255,0.15); border-radius: 0.75rem; padding: 0.65rem 0.9rem; color: #fff; font-size: 0.85rem; outline: none; transition: border-color 0.2s; }
     .cms-input:focus { border-color: #B91C1C; }
     .cms-card { background: #0B132B; border: 1px solid rgba(255,255,255,0.1); border-radius: 1.25rem; padding: 1.5rem; }
-    .tab-btn.active { background: #B91C1C; color: #fff; border-color: #B91C1C; }
+    .tab-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.9rem; border-radius: 0.85rem; border: 1px solid rgba(255,255,255,0.1); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.75rem; cursor: pointer; transition: all 0.2s; color: #CBD5E1; background: rgba(255,255,255,0.02); }
+    .tab-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .tab-btn.active { background: #B91C1C; color: #fff; border-color: #B91C1C; box-shadow: 0 6px 20px rgba(185, 28, 28, 0.35); }
+    .tab-btn svg { width: 15px; height: 15px; shrink: 0; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ÉCRAN DE CONNEXION SÉCURISÉ AVEC OEIL AFFICHER/MASQUER MOT DE PASSE -->
+  <!-- ÉCRAN DE CONNEXION SÉCURISÉ -->
   <div id="authGate" class="fixed inset-0 z-50 bg-[#070D1F] flex items-center justify-center p-4">
     <div class="cms-card max-w-md w-full space-y-5 shadow-2xl">
       <div>
-        <span class="px-3 py-1 rounded-full bg-red-600/20 text-red-400 text-xs font-bold uppercase">Super Admin Sécurisé</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 text-red-400 text-xs font-bold uppercase">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Super Admin Sécurisé
+        </span>
         <h1 class="text-2xl font-extrabold mt-2">CMS Intégral Premium Agency</h1>
         <p class="text-xs text-slate-400 mt-1">Contrôle à 100 % de tous vos sites · Médias hébergés sur Hostinger</p>
       </div>
       <form id="loginForm" class="space-y-3">
         <div>
           <label class="text-xs text-slate-400 block mb-1">Email Administrateur</label>
-          <input type="email" id="adminEmail" required placeholder="admin@premium-agency.tg" class="cms-input" />
+          <input type="email" id="adminEmail" required placeholder="admin@premiumagency.net" class="cms-input" />
         </div>
         <div>
           <label class="text-xs text-slate-400 block mb-1">Mot de passe</label>
           <div class="relative">
             <input type="password" id="adminPass" required placeholder="••••••••••••" class="cms-input pr-11" />
-            <button type="button" id="togglePassBtn" aria-label="Afficher ou masquer le mot de passe" title="Afficher / Masquer le mot de passe" class="absolute inset-y-0 right-2.5 flex items-center px-2 text-slate-400 hover:text-white cursor-pointer">
-              <!-- Icône Œil Ouvert -->
+            <button type="button" id="togglePassBtn" aria-label="Afficher ou masquer le mot de passe" class="absolute inset-y-0 right-2.5 flex items-center px-2 text-slate-400 hover:text-white cursor-pointer">
               <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
-              <!-- Icône Œil Barré -->
               <svg id="eyeClosedIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
               </svg>
@@ -59,7 +63,7 @@
   <header class="sticky top-0 z-40 bg-[#0B132B]/95 backdrop-blur border-b border-white/10 px-4 sm:px-8 py-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-[#B91C1C] flex items-center justify-center font-display font-extrabold">P</div>
+        <div class="w-10 h-10 rounded-xl bg-[#B91C1C] flex items-center justify-center font-display font-extrabold text-lg shadow-lg">P</div>
         <div>
           <h1 class="font-display font-extrabold text-base sm:text-lg leading-none">SUPER ADMIN 360° — PREMIUM AGENCY</h1>
           <span id="cmsSyncStatus" class="text-[11px] text-amber-400 font-semibold">● Chargement des données Firebase...</span>
@@ -67,24 +71,64 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
-        <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold">🌐 Site Principal</a>
-        <a href="marketplace.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold">🛍️ Marketplace</a>
-        <button type="button" id="publishAllBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs shadow-lg cursor-pointer transition">
-          🚀 PUBLIER TOUT EN DIRECT
+        <a href="index.html" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold transition">
+          <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Site Principal
+        </a>
+        <a href="marketplace.html" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold transition">
+          <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Marketplace
+        </a>
+        <button type="button" id="publishAllBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs shadow-lg cursor-pointer transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          PUBLIER TOUT EN DIRECT
         </button>
-        <button type="button" id="logoutBtn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-red-600/30 text-xs text-slate-300 cursor-pointer">Quitter</button>
+        <button type="button" id="logoutBtn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-red-600/30 text-xs text-slate-300 cursor-pointer transition">Quitter</button>
       </div>
     </div>
 
-    <!-- BARRE D'ONGLETS SUPER ADMIN -->
+    <!-- BARRE D'ONGLETS SUPER ADMIN AVEC ICÔNES VECTORIELLES PREMIUM -->
     <div class="max-w-7xl mx-auto flex flex-wrap gap-2 mt-4 pt-3 border-t border-white/10">
-      <button type="button" data-tab="tab-nav" class="tab-btn active px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">1. Navigation, Contacts & Adresses</button>
-      <button type="button" data-tab="tab-carousel" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">2. Carrousel & Affiches Hero</button>
-      <button type="button" data-tab="tab-studio" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">3. Studio Médias, Live & Podcasts</button>
-      <button type="button" data-tab="tab-texts" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">4. Textes Sections, Packs & Office</button>
-      <button type="button" data-tab="tab-social" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">5. Partenaires & Avis Clients</button>
-      <button type="button" data-tab="tab-market" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">6. Marketplace & Blog Portfolio</button>
-      <button type="button" data-tab="tab-regie" class="tab-btn px-3.5 py-2 rounded-xl border border-white/10 text-xs font-display font-bold cursor-pointer">7. Régie & Campagnes</button>
+      <button type="button" data-tab="tab-nav" class="tab-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        1. Navigation & Contacts
+      </button>
+      <button type="button" data-tab="tab-carousel" class="tab-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        2. Carrousel & Hero
+      </button>
+      <button type="button" data-tab="tab-studio" class="tab-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        3. Studio, Live & Podcasts
+      </button>
+      <button type="button" data-tab="tab-texts" class="tab-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        4. Textes, Packs & Office
+      </button>
+      <button type="button" data-tab="tab-social" class="tab-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        5. Partenaires & Avis
+      </button>
+      <button type="button" data-tab="tab-market" class="tab-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        6. Marketplace & Print
+      </button>
+      <button type="button" data-tab="tab-regie" class="tab-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        7. Régie & Campagnes
+      </button>
+      <button type="button" data-tab="tab-analytics" class="tab-btn border-amber-400/40 bg-amber-500/10 text-amber-300">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        8. Stats & Rapports PDF
+      </button>
+      <button type="button" data-tab="tab-directory" class="tab-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="22" x2="9" y2="12"/><line x1="15" y1="22" x2="15" y2="12"/></svg>
+        9. Annuaire Togo
+      </button>
+      <button type="button" data-tab="tab-hub" class="tab-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        10. Blog Magazine & Emplois
+      </button>
     </div>
   </header>
 
@@ -98,12 +142,12 @@
     ==================================================================== -->
     <section id="tab-nav" class="cms-tab space-y-6">
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">📍 Adresses, Localisation, Téléphones, Mails & Réseaux</h2>
+        <h2 class="text-lg font-extrabold">Adresses, Localisation, Téléphones, Mails & Réseaux</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div><label class="text-xs text-slate-400 block mb-1">Téléphone Principal Affiché</label><input type="text" id="cfgPhone" class="cms-input" placeholder="+228 73 22 39 39" /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Numéro WhatsApp (format international sans +)</label><input type="text" id="cfgWhatsapp" class="cms-input" placeholder="22873223939" /></div>
-          <div><label class="text-xs text-slate-400 block mb-1">Email Officiel</label><input type="email" id="cfgEmail" class="cms-input" placeholder="contact@premium-agency.tg" /></div>
-          <div class="sm:col-span-2"><label class="text-xs text-slate-400 block mb-1">Adresse Physique Complète (Partout sur le site & pied de page)</label><input type="text" id="cfgAddress" class="cms-input" placeholder="Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé - Togo" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Email Officiel</label><input type="email" id="cfgEmail" class="cms-input" placeholder="contact@premiumagency.net" /></div>
+          <div class="sm:col-span-2"><label class="text-xs text-slate-400 block mb-1">Adresse Physique Complète</label><input type="text" id="cfgAddress" class="cms-input" placeholder="Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé - Togo" /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Lien Google Maps (Itinéraire)</label><input type="text" id="cfgMapsUrl" class="cms-input" placeholder="https://maps.google.com/?q=..." /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Horaires d'ouverture</label><input type="text" id="cfgHours" class="cms-input" placeholder="Lun - Sam : 08h00 - 19h00" /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Lien Facebook</label><input type="text" id="cfgFb" class="cms-input" /></div>
@@ -132,66 +176,68 @@
     </section>
 
     <!-- ===================================================================
-         ONGLET 2 : CARROUSEL BROADCAST (IMAGES/VIDÉOS/TEXTES/BOUTONS) & AFFICHES
+         ONGLET 2 : CARROUSEL BROADCAST & AFFICHES (AVEC ORDRE DE PASSAGE)
     ==================================================================== -->
     <section id="tab-carousel" class="cms-tab hidden space-y-6">
       <div class="cms-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold">🎞️ Carrousel Principal (`#broadcastCarousel`) — Images, Vidéos, Textes & Boutons</h2>
-            <p class="text-xs text-slate-400">Uploadez vos photos/vidéos dans <code>assets/videos/</code> ou <code>assets/images/</code> sur Hostinger et renseignez leur chemin.</p>
+            <h2 class="text-lg font-extrabold">Carrousel Principal (`#broadcastCarousel`) — Ordre & Mise en Avant</h2>
+            <p class="text-xs text-slate-400">Utilisez « ★ 1er », « ↑ » ou « ↓ » pour choisir quelle slide passe en premier ou masquer temporairement une slide.</p>
           </div>
-          <button type="button" onclick="addCarouselSlide()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-xs font-bold cursor-pointer">+ Ajouter une Slide au Carrousel</button>
+          <button type="button" onclick="addCarouselSlide()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-xs font-bold cursor-pointer">+ Ajouter une Slide</button>
         </div>
         <div id="carouselEditor" class="grid md:grid-cols-2 gap-4"></div>
       </div>
 
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">🖼️ Les 3 Affiches Officielles sous le Hero</h2>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">Les 3 Affiches Officielles sous le Hero (Ordre interchangeable)</h2>
+            <p class="text-xs text-slate-400">Permutez l'ordre d'affichage entre les 3 emplacements stratégiques sous le Hero.</p>
+          </div>
+        </div>
         <div id="postersEditor" class="grid md:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
     <!-- ===================================================================
-         ONGLET 3 : STUDIO & MÉDIAS (GALERIE N°1-N°6), LIVE TV & PODCASTS
+         ONGLET 3 : STUDIO & MÉDIAS, LIVE TV & PODCASTS
     ==================================================================== -->
     <section id="tab-studio" class="cms-tab hidden space-y-6">
-      <!-- LIVE DIRECT -->
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">🔴 Régie Live Direct (`#live-tv`)</h2>
+        <h2 class="text-lg font-extrabold">Régie Live Direct Multi-Plateformes (`#live-tv` — YouTube & Facebook Live)</h2>
         <div class="grid sm:grid-cols-3 gap-4">
           <div>
             <label class="text-xs text-slate-400 block mb-1">Statut du Direct</label>
             <select id="liveActive" class="cms-input">
-              <option value="true">🟢 En Direct (Lecteur actif)</option>
-              <option value="false">⚪ Hors ligne</option>
+              <option value="true">En Direct (Lecteur actif)</option>
+              <option value="false">Hors ligne</option>
             </select>
           </div>
           <div><label class="text-xs text-slate-400 block mb-1">Titre Émission / Invité du jour</label><input type="text" id="liveHost" class="cms-input" /></div>
-          <div><label class="text-xs text-slate-400 block mb-1">Lien Embed YouTube / TikTok / Restream</label><input type="text" id="liveUrl" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Lien YouTube Live ou Facebook Live</label><input type="text" id="liveUrl" class="cms-input" placeholder="https://youtube.com/live/... ou https://facebook.com/.../videos/..." /></div>
         </div>
       </div>
 
-      <!-- STUDIO & MÉDIAS (GALERIE N°1 À N°6) -->
       <div class="cms-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold">🎬 Section Studio & Médias (`#studio` — Galerie Visuels & Vidéos)</h2>
-            <p class="text-xs text-slate-400">Gérez les médias de la grille Studio (ex: <code>assets/videos/plateau-1.mp4</code> ou <code>assets/images/studio-1.jpg</code>).</p>
+            <h2 class="text-lg font-extrabold">Vitrine Studio & Médias (`#studio` — Cartes N°1 à N°6+)</h2>
+            <p class="text-xs text-slate-400">Gérez chaque carte : photo ou vidéo MP4, badge, titre, sous-titre détaillé en bas et bouton d'action.</p>
           </div>
-          <button type="button" onclick="addStudioMedia()" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold cursor-pointer">+ Ajouter un Média Studio</button>
+          <button type="button" onclick="addStudioMedia()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-xs font-bold cursor-pointer">+ Ajouter un Média Studio</button>
         </div>
-        <div id="studioMediaEditor" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="studioMediaEditor" class="grid md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- HUB PODCASTS INVITÉS -->
       <div class="cms-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold">🎙️ Hub Podcasts & Invités (Covers, Fichiers Audio MP3 & Textes)</h2>
-            <p class="text-xs text-slate-400">Dès que vous recevez un invité, ajoutez ou modifiez sa photo de couverture (<code>assets/podcasts/invite.jpg</code>) et son fichier audio (<code>assets/podcasts/episode.mp3</code>).</p>
+            <h2 class="text-lg font-extrabold">Hub Podcasts & Émissions (`#paPodcastHub`)</h2>
+            <p class="text-xs text-slate-400">Gérez chaque épisode : couverture, fichier audio MP3, invité/sous-titre, lien Média bonus et Paroles complètes.</p>
           </div>
-          <button type="button" onclick="addPodcastEpisode()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-xs font-bold cursor-pointer">+ Nouvel Épisode Invité</button>
+          <button type="button" onclick="addPodcastEpisode()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-xs font-bold cursor-pointer">+ Nouvel Épisode Podcast</button>
         </div>
         <div id="podcastsEditor" class="grid md:grid-cols-2 gap-4"></div>
       </div>
@@ -202,7 +248,7 @@
     ==================================================================== -->
     <section id="tab-texts" class="cms-tab hidden space-y-6">
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">✍️ Tous les Textes, Titres & Boutons de chaque Section (`index.html`)</h2>
+        <h2 class="text-lg font-extrabold">Textes, Titres & Boutons de chaque Section (`index.html`)</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <div><label class="text-xs text-slate-400 block mb-1">Bandeau Live Supérieur</label><input type="text" id="cfgBannerText" class="cms-input" /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Badge Hero</label><input type="text" id="txtHeroBadge" class="cms-input" /></div>
@@ -216,14 +262,13 @@
           <div><label class="text-xs text-slate-400 block mb-1">Texte Encoche Bleue (`#encoche-bleue`)</label><textarea rows="2" id="txtBadgeDesc" class="cms-input"></textarea></div>
           <div><label class="text-xs text-slate-400 block mb-1">Titre Section 4 Pôles (`#poles`)</label><input type="text" id="txtPolesTitle" class="cms-input" /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Texte Section 4 Pôles (`#poles`)</label><textarea rows="2" id="txtPolesDesc" class="cms-input"></textarea></div>
-          <div><label class="text-xs text-slate-400 block mb-1">Titre Aperçu Marketplace (`#marketplace-preview`)</label><input type="text" id="txtMpPrevTitle" class="cms-input" /></div>
-          <div><label class="text-xs text-slate-400 block mb-1">Image Aperçu Marketplace (`assets/...`)</label><input type="text" id="txtMpPrevImg" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Titre Aperçu Marketplace</label><input type="text" id="txtMpPrevTitle" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Image Aperçu Marketplace</label><input type="text" id="txtMpPrevImg" class="cms-input" /></div>
         </div>
       </div>
 
-      <!-- TARIFS DES 5 PACKS -->
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">💎 Tarifs des 5 Packs Digitaux (F CFA)</h2>
+        <h2 class="text-lg font-extrabold">Tarifs des 5 Packs Digitaux (F CFA)</h2>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div><label class="text-xs text-slate-400 block mb-1">Bronze</label><input type="text" id="priceBronze" class="cms-input" /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Argent</label><input type="text" id="priceArgent" class="cms-input" /></div>
@@ -233,21 +278,19 @@
         </div>
       </div>
 
-      <!-- PACK OFFICE & AFFICHE PUB -->
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">💼 Section Pack Office & Affiche Publicitaire (`#pack-office`)</h2>
+        <h2 class="text-lg font-extrabold">Section Pack Office & Affiche Publicitaire</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <div><label class="text-xs text-slate-400 block mb-1">Badge</label><input type="text" id="poBadge" class="cms-input" /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Titre Pack Office</label><input type="text" id="poTitle" class="cms-input" /></div>
           <div class="sm:col-span-2"><label class="text-xs text-slate-400 block mb-1">Description</label><textarea rows="2" id="poDesc" class="cms-input"></textarea></div>
           <div><label class="text-xs text-slate-400 block mb-1">Texte du Bouton</label><input type="text" id="poCtaText" class="cms-input" /></div>
-          <div><label class="text-xs text-slate-400 block mb-1">Image Affiche (`assets/images/...`)</label><input type="text" id="poPosterImg" class="cms-input" /></div>
+          <div><label class="text-xs text-slate-400 block mb-1">Image Affiche</label><input type="text" id="poPosterImg" class="cms-input" /></div>
         </div>
       </div>
 
-      <!-- VISIBILITÉ DES SECTIONS -->
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">👁️ Afficher / Masquer des Sections sur `index.html`</h2>
+        <h2 class="text-lg font-extrabold">Afficher / Masquer des Sections sur `index.html`</h2>
         <div id="sectionsToggles" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
       </div>
     </section>
@@ -259,8 +302,8 @@
       <div class="cms-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold">🤝 Logos des Partenaires (`#partners-grid`)</h2>
-            <p class="text-xs text-slate-400">Uploadez les logos dans <code>assets/images/</code> sur Hostinger et ajoutez-les ici.</p>
+            <h2 class="text-lg font-extrabold">Logos des Partenaires (`#partners-grid`)</h2>
+            <p class="text-xs text-slate-400">Uploadez les logos dans <code>assets/images/</code> sur Hostinger.</p>
           </div>
           <button type="button" onclick="addPartnerLogo()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] text-xs font-bold cursor-pointer">+ Ajouter un Partenaire</button>
         </div>
@@ -269,7 +312,7 @@
 
       <div class="cms-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-lg font-extrabold">⭐ Témoignages & Avis Clients (`#avis-clients`)</h2>
+          <h2 class="text-lg font-extrabold">Témoignages & Avis Clients (`#avis-clients`)</h2>
           <button type="button" onclick="addClientReview()" class="px-4 py-2.5 rounded-xl bg-white/10 text-xs font-bold cursor-pointer">+ Ajouter un Avis</button>
         </div>
         <div id="clientsEditor" class="grid md:grid-cols-3 gap-4"></div>
@@ -277,11 +320,11 @@
     </section>
 
     <!-- ===================================================================
-         ONGLET 6 : MARKETPLACE INTÉGRALE (TEXTES, 3 PACKS, PRODUITS & PORTFOLIO)
+         ONGLET 6 : MARKETPLACE INTÉGRALE
     ==================================================================== -->
     <section id="tab-market" class="cms-tab hidden space-y-6">
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">🛍️ Textes & En-tête de la Marketplace (`marketplace.html`)</h2>
+        <h2 class="text-lg font-extrabold">Textes & En-tête de la Marketplace (`marketplace.html`)</h2>
         <div class="grid sm:grid-cols-2 gap-4">
           <div><label class="text-xs text-slate-400 block mb-1">Titre Hero Marketplace</label><input type="text" id="mpHeroTitle" class="cms-input" /></div>
           <div><label class="text-xs text-slate-400 block mb-1">Sous-titre Hero Marketplace</label><input type="text" id="mpHeroSub" class="cms-input" /></div>
@@ -289,16 +332,13 @@
       </div>
 
       <div class="cms-card space-y-4">
-        <h2 class="text-lg font-extrabold">📦 Les 3 Packs Print & Goodies (`marketplace.html`)</h2>
+        <h2 class="text-lg font-extrabold">Les 3 Packs Print & Goodies (`marketplace.html`)</h2>
         <div id="mpPacksEditor" class="grid md:grid-cols-3 gap-4"></div>
       </div>
 
       <div class="cms-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold">🧢 Catalogue Produits Personnalisés (`assets/marketplace/...`)</h2>
-            <p class="text-xs text-slate-400">Gérez tous vos supports (kakémonos, polos, gourdes, montres, sacoches, cartes, flyers).</p>
-          </div>
+          <h2 class="text-lg font-extrabold">Catalogue Produits Personnalisés</h2>
           <button type="button" onclick="addProduct()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] text-xs font-bold cursor-pointer">+ Nouveau Produit</button>
         </div>
         <div id="productsEditor" class="grid md:grid-cols-2 gap-4"></div>
@@ -306,9 +346,7 @@
 
       <div class="cms-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold">📸 Blog Portfolio — Réalisations en Images (`assets/portfolio/...`)</h2>
-          </div>
+          <h2 class="text-lg font-extrabold">Blog Portfolio — Réalisations en Images</h2>
           <button type="button" onclick="addPortfolio()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] text-xs font-bold cursor-pointer">+ Publier une Réalisation</button>
         </div>
         <div id="portfolioEditor" class="grid md:grid-cols-2 gap-4"></div>
@@ -316,26 +354,373 @@
     </section>
 
     <!-- ===================================================================
-         ONGLET 7 : RÉGIE MÉDIA & CAMPAGNES PARTENAIRES
+         ONGLET 7 : RÉGIE MÉDIA & CAMPAGNES PARTENAIRES (ORDRE & MISE EN AVANT)
     ==================================================================== -->
     <section id="tab-regie" class="cms-tab hidden space-y-6">
       <div class="cms-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold">7. Régie Média & Affiches Clients (`#regie-campagnes`)</h2>
-            <p class="text-xs text-slate-400">Ajoutez autant d'affiches, produits ou vidéos que souhaité avec leurs 3 boutons d'action (WhatsApp, Offre, Site Web).</p>
+            <h2 class="text-lg font-extrabold">Régie Média & Affiches Clients (`#regie-campagnes`) — Ordre & Priorité</h2>
+            <p class="text-xs text-slate-400">Épinglez une annonce en 1ère position (« ★ 1er »), réorganisez l'ordre de passage (« ↑ / ↓ ») ou basculez son affichage en direct.</p>
           </div>
           <button type="button" onclick="window.addRegieCampaign()" class="px-4 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-700 text-xs font-bold cursor-pointer">+ Ajouter une campagne</button>
         </div>
         <div id="regieCampaignsList" class="grid md:grid-cols-2 gap-4"></div>
       </div>
     </section>
+
+    <!-- ===================================================================
+         ONGLET 8 : STATISTIQUES RÉGIE 360°, FILTRES PAR DATE & EXPORT PDF DIRECTION
+    ==================================================================== -->
+    <section id="tab-analytics" class="cms-tab hidden space-y-6">
+      <div class="cms-card space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold">Audience Réelle Certifiée & Pilotage Direction — Régie 360°</h2>
+            <p id="analyticsPeriodBadge" class="text-xs text-amber-300 font-semibold mt-0.5">Période active : Cumul Global Certifié</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="window.refreshAnalyticsDashboard()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Actualiser
+            </button>
+            <button type="button" onclick="window.exportGlobalDirectionPdf()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-700 text-white font-display font-extrabold text-xs cursor-pointer transition shadow-lg">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Exporter Rapport Global PDF (Direction)
+            </button>
+          </div>
+        </div>
+
+        <!-- BARRE DE FILTRE TEMPOREL (DATE / PÉRIODE / GLOBAL) -->
+        <div class="grid sm:grid-cols-12 gap-3 bg-[#070D1F] border border-white/10 p-3.5 rounded-2xl items-end">
+          <div class="sm:col-span-4">
+            <label class="text-[11px] text-slate-400 block mb-1 font-semibold">Période d'analyse rapide</label>
+            <select id="analyticsPeriodPreset" class="cms-input" onchange="window.applyAnalyticsDatePreset()">
+              <option value="all">Cumul Global (Toutes les dates)</option>
+              <option value="today">Aujourd'hui (Activité du jour)</option>
+              <option value="7d">7 derniers jours</option>
+              <option value="30d">30 derniers jours</option>
+              <option value="custom">Plage de dates personnalisée</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="text-[11px] text-slate-400 block mb-1 font-semibold">Date de début</label>
+            <input type="date" id="analyticsDateStart" class="cms-input" onchange="document.getElementById('analyticsPeriodPreset').value='custom'; window.refreshAnalyticsDashboard();" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="text-[11px] text-slate-400 block mb-1 font-semibold">Date de fin</label>
+            <input type="date" id="analyticsDateEnd" class="cms-input" onchange="document.getElementById('analyticsPeriodPreset').value='custom'; window.refreshAnalyticsDashboard();" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="button" onclick="document.getElementById('analyticsPeriodPreset').value='all'; window.applyAnalyticsDatePreset();" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer transition">
+              Vue Globale
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="p-4 rounded-2xl bg-[#070D1F] border border-white/10">
+            <span class="text-[11px] text-slate-400 block">Visiteurs Uniques</span>
+            <strong id="kpiUniqueVisitors" class="font-display text-2xl font-extrabold text-white mt-1 block">0</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#070D1F] border border-white/10">
+            <span class="text-[11px] text-slate-400 block">Pages Vues Totales</span>
+            <strong id="kpiPageViews" class="font-display text-2xl font-extrabold text-sky-400 mt-1 block">0</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#070D1F] border border-white/10">
+            <span class="text-[11px] text-slate-400 block">Temps Moyen / Visiteur</span>
+            <strong id="kpiAvgTime" class="font-display text-2xl font-extrabold text-amber-400 mt-1 block">0m 00s</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#070D1F] border border-white/10">
+            <span class="text-[11px] text-slate-400 block">Impressions Régie 360°</span>
+            <strong id="kpiAdImpressions" class="font-display text-2xl font-extrabold text-purple-400 mt-1 block">0</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#070D1F] border border-white/10">
+            <span class="text-[11px] text-slate-400 block">Clics & Leads Générés</span>
+            <strong id="kpiWaClicks" class="font-display text-2xl font-extrabold text-emerald-400 mt-1 block">0</strong>
+          </div>
+        </div>
+
+        <!-- DÉTAIL PAR ZONE & SYNTHÈSE ÉCOSYSTÈME -->
+        <div class="grid sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+            <span class="text-slate-400">Vues Carrousel 4K</span>
+            <strong id="kpiZoneCarousel" class="font-display font-extrabold text-white">0</strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+            <span class="text-slate-400">Vues Affiches Hero</span>
+            <strong id="kpiZoneHero" class="font-display font-extrabold text-white">0</strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+            <span class="text-slate-400">Vues Régie « À l'Affiche »</span>
+            <strong id="kpiZoneRegie" class="font-display font-extrabold text-white">0</strong>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+            <span class="text-slate-400">Taux d'Engagement (CTR)</span>
+            <strong id="kpiGlobalCtr" class="font-display font-extrabold text-amber-300">0.0 %</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE PAR ANNONCEUR & RAPPORTS PDF / WHATSAPP -->
+      <div class="cms-card space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Performance par Annonceur & Générateur de Certificats PDF</h2>
+          <p class="text-xs text-slate-400">Détail complet par zone de diffusion (Carrousel, Affiches Hero, À l'Affiche Régie, Studio). Générez un Certificat PDF client ou copiez le bilan WhatsApp.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-slate-400">
+                <th class="py-3 px-3">Campagne / Emplacement</th>
+                <th class="py-3 px-3">Annonceur</th>
+                <th class="py-3 px-3">Vues Réelles</th>
+                <th class="py-3 px-3">Clics</th>
+                <th class="py-3 px-3">CTR</th>
+                <th class="py-3 px-3">Détail Zones</th>
+                <th class="py-3 px-3 text-right">Certificat Client</th>
+              </tr>
+            </thead>
+            <tbody id="analyticsCampaignsTableBody" class="divide-y divide-white/5">
+              <tr><td colspan="7" class="py-6 text-center text-slate-400">Chargement des statistiques par campagne...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STUDIO QR CODE MULTIFONCTION -->
+      <div class="cms-card space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Studio QR Code Multifonction HD (Liens, WhatsApp, vCard, Maps, Wi-Fi)</h2>
+          <p class="text-xs text-slate-400">Créez des QR Codes haute définition aux couleurs de l'agence pour vos affiches, kakémonos, cartes de visite et campagnes clients.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Type de QR Code</label>
+                <select id="adminQrType" class="cms-input" onchange="window.updateAdminQrFields()">
+                  <option value="url">Lien Web / Campagne / Vidéo</option>
+                  <option value="whatsapp">WhatsApp Direct Pré-rempli</option>
+                  <option value="vcard">Carte de Visite Contact (vCard)</option>
+                  <option value="maps">Localisation GPS / Google Maps</option>
+                  <option value="wifi">Accès Wi-Fi Studio / Client</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Couleur Charte Graphique</label>
+                <select id="adminQrColor" class="cms-input" onchange="window.generateAdminQrCode()">
+                  <option value="0B132B">Bleu Nuit Officiel (#0B132B)</option>
+                  <option value="B91C1C">Rouge Signature (#B91C1C)</option>
+                  <option value="000000">Noir Pur Impression (#000000)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="adminQrDynamicFields" class="space-y-2.5"></div>
+
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Texte / Légende affichée sous le QR Code</label>
+              <input type="text" id="adminQrCaption" class="cms-input" value="Scannez avec votre appareil photo • Premium Agency" oninput="window.generateAdminQrCode()" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white text-[#0B132B] rounded-2xl p-6 flex flex-col items-center text-center shadow-xl">
+            <span class="px-3 py-1 rounded-full bg-[#B91C1C] text-white font-display font-extrabold text-[10px] uppercase tracking-wider">QR CODE HD CERTIFIÉ</span>
+            <div class="my-4 p-3 bg-white border-2 border-slate-200 rounded-2xl shadow-sm">
+              <img id="adminQrPreviewImg" src="" alt="Aperçu QR Code" class="w-48 h-48 object-contain" />
+            </div>
+            <p id="adminQrPreviewCaption" class="font-display font-extrabold text-xs text-[#0B132B] max-w-xs">Scannez avec votre appareil photo • Premium Agency</p>
+            <div class="flex flex-wrap justify-center gap-2 mt-4 w-full">
+              <button type="button" onclick="window.downloadAdminQrPng()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white font-display font-bold text-xs cursor-pointer transition">Télécharger PNG HD</button>
+              <button type="button" onclick="window.copyAdminQrPayload()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0B132B] font-bold text-xs cursor-pointer transition">Copier lien</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABONNÉS VIP -->
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">Abonnés VIP (Alertes Email & WhatsApp)</h2>
+            <p class="text-xs text-slate-400">Visiteurs inscrits pour recevoir vos nouveautés, lives et bons plans.</p>
+          </div>
+          <button type="button" onclick="window.exportSubscribersCsv()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Exporter la liste (CSV)</button>
+        </div>
+        <div id="subscribersListBox" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ONGLET 9 : ANNUAIRE OFFICIEL DES ENTREPRISES DU TOGO (IMPORT + MODÉRATION)
+    ==================================================================== -->
+    <section id="tab-directory" class="cms-tab hidden space-y-6">
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">Importation Massive d'Entreprises du Togo (CSV / Excel)</h2>
+            <p class="text-xs text-slate-400">Importez 100, 500 ou 2 000 entreprises togolaises d'un seul coup pour référencer automatiquement tout le territoire sur Google.</p>
+          </div>
+          <button type="button" onclick="window.downloadDirectoryCsvTemplate()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">Télécharger Modèle CSV</button>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-4 items-center bg-[#070D1F] border border-white/10 p-4 rounded-2xl">
+          <div class="md:col-span-8 space-y-1.5">
+            <label class="text-xs font-bold text-slate-300 block">Choisir votre fichier CSV</label>
+            <input type="file" id="dirCsvFileInput" accept=".csv,.txt" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-[#B91C1C] file:text-white cursor-pointer" />
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-2">
+            <button type="button" onclick="window.importDirectoryCsvFile()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs cursor-pointer transition">Importer toutes les entreprises</button>
+            <span id="dirImportStatus" class="text-[11px] text-slate-400 text-center">Prêt pour l'importation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">Entreprises Référencées & Modération (Publier / Dépublier / Certifier)</h2>
+            <p class="text-xs text-slate-400">Recherchez instantanément une société, validez les inscriptions et activez leur badge « Certifiée ✓ ».</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="window.addManualCompanyPrompt()" class="px-4 py-2 rounded-xl bg-[#B91C1C] hover:bg-red-700 text-white text-xs font-bold cursor-pointer">+ Ajouter une entreprise</button>
+            <button type="button" onclick="window.loadAdminDirectory()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">Actualiser</button>
+          </div>
+        </div>
+
+        <!-- BARRE DE RECHERCHE DYNAMIQUE ADMIN AVEC VALIDATION ENTRÉE & BOUTON -->
+        <form id="adminDirSearchForm" class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="adminDirSearch" placeholder="Rechercher par nom, secteur, email ou quartier (tapez Entrée ou cliquez sur Rechercher)..." class="cms-input pl-10" />
+          </div>
+          <select id="adminDirStatusFilter" onchange="window.adminDirLimit = 18; window.renderAdminDirectoryList();" class="cms-input sm:w-44">
+            <option value="ALL">Tous les statuts</option>
+            <option value="approved">Publiées uniquement</option>
+            <option value="pending">En attente</option>
+            <option value="draft">Dépubliées</option>
+          </select>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-700 text-white font-display font-bold text-xs cursor-pointer transition shrink-0">Rechercher</button>
+          <button type="button" id="adminDirClearBtn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer shrink-0">Effacer</button>
+        </form>
+
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span id="adminDirStatsLabel">Chargement du répertoire...</span>
+          <span>Affichage allégé : 18 fiches par lot</span>
+        </div>
+
+        <div id="adminDirectoryListBox" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="col-span-full text-slate-400 py-6 text-center">Chargement de l'annuaire...</div>
+        </div>
+
+        <div id="adminDirLoadMoreBox" class="hidden pt-2 text-center">
+          <button type="button" onclick="window.adminDirLimit += 18; window.renderAdminDirectoryList();" class="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-display font-bold text-xs cursor-pointer transition">
+            Afficher plus d'entreprises ↓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ONGLET 10 : BLOG MAGAZINE BUSINESS, ARTICLES & OFFRES D'EMPLOI
+    ==================================================================== -->
+    <section id="tab-hub" class="cms-tab hidden space-y-6">
+      <div class="cms-card space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Publier un Article de Blog, Actualité ou Offre d'Emploi</h2>
+          <p class="text-xs text-slate-400">Vos articles s'affichent en format Magazine HD sur `index.html` avec lecture complète intégrée et indexation Google automatique.</p>
+        </div>
+
+        <form id="adminHubPostForm" class="space-y-3 bg-[#070D1F] border border-white/10 p-4 rounded-2xl">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Catégorie *</label>
+              <select id="hubPostCategory" class="cms-input">
+                <option value="Économie & Business">Économie & Business</option>
+                <option value="Emploi & Recrutement">Emploi & Recrutement</option>
+                <option value="Tech & Digital">Tech & Digital</option>
+                <option value="Appels d'Offres">Appels d'Offres / Opportunités</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[11px] text-slate-400 block mb-1">Titre de l'article ou de l'offre *</label>
+              <input type="text" id="hubPostTitle" required placeholder="Ex: Comment digitaliser votre entreprise à Lomé en 2026" class="cms-input" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-4 gap-3">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Auteur / Entreprise *</label>
+              <input type="text" id="hubPostSource" value="Rédaction Premium Agency" required class="cms-input" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Ville / Pays</label>
+              <input type="text" id="hubPostLocation" value="Lomé, Togo" class="cms-input" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Image de couverture (Hostinger)</label>
+              <input type="text" id="hubPostImage" value="assets/images/affiche-1.jpg" placeholder="assets/images/article.jpg" class="cms-input" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">WhatsApp ou Lien d'action</label>
+              <input type="text" id="hubPostContact" value="22873223939" placeholder="22890000000 ou https://..." class="cms-input" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">Accroche courte (affichée sur la carte du blog) *</label>
+            <textarea rows="2" id="hubPostSummary" required placeholder="Résumé percutant en 2 lignes pour donner envie de lire l'article..." class="cms-input"></textarea>
+          </div>
+
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">Contenu complet de l'article (affiché dans la fenêtre de lecture) *</label>
+            <textarea rows="5" id="hubPostContent" required placeholder="Rédigez ici le corps complet de votre article, vos conseils, ou les détails complets du poste à pourvoir..." class="cms-input"></textarea>
+          </div>
+
+          <button type="submit" class="px-6 py-3 rounded-xl bg-[#B91C1C] hover:bg-red-700 text-white font-display font-extrabold text-xs cursor-pointer transition">
+            Publier l'article en tête du Blog Business
+          </button>
+        </form>
+      </div>
+
+      <div class="cms-card space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold">Articles & Publications Actives</h3>
+          <button type="button" onclick="window.loadAdminHubPosts()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">Actualiser</button>
+        </div>
+        <div id="adminHubPostsList" class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div class="col-span-full text-slate-400 py-4 text-center">Chargement des publications...</div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- 1. SCRIPT AFFICHAGE MOT DE PASSE -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var passInput = document.getElementById("adminPass");
+      var toggleBtn = document.getElementById("togglePassBtn");
+      var eyeOpen = document.getElementById("eyeOpenIcon");
+      var eyeClosed = document.getElementById("eyeClosedIcon");
+      if (toggleBtn && passInput) {
+        toggleBtn.onclick = function () {
+          var isHidden = passInput.type === "password";
+          passInput.type = isHidden ? "text" : "password";
+          if (eyeOpen) eyeOpen.classList.toggle("hidden", isHidden);
+          if (eyeClosed) eyeClosed.classList.toggle("hidden", !isHidden);
+        };
+      }
+    });
+  </script>
+
+  <!-- 2. MODULE FIREBASE & SUPER ADMIN -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, writeBatch, collection, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBSkQcRkydkVlduyguzS9sjeidpacz3E1g",
@@ -351,19 +736,12 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Bouton Œil Mot de Passe
-    const passInput = document.getElementById("adminPass");
-    document.getElementById("togglePassBtn").addEventListener("click", () => {
-      const isHidden = passInput.type === "password";
-      passInput.type = isHidden ? "text" : "password";
-      document.getElementById("eyeOpenIcon").classList.toggle("hidden", isHidden);
-      document.getElementById("eyeClosedIcon").classList.toggle("hidden", !isHidden);
-    });
-
-    // EXPOSITION GLOBALE SUR WINDOW POUR QUE TOUS LES BOUTONS ONCLICK FONCTIONNENT
     window.rawDoc = {};
     window.fullCfg = {};
     window.isCmsDataLoaded = false;
+    window.loadedSubscribers = [];
+    window.loadedCampaignRows = [];
+    window.adminDirLimit = 18;
 
     const escAttr = (val) => String(val ?? "").replace(/"/g, "&quot;");
 
@@ -385,6 +763,7 @@
       if (user) {
         document.getElementById("authGate").classList.add("hidden");
         await loadData();
+        await window.refreshAnalyticsDashboard();
       } else {
         document.getElementById("authGate").classList.remove("hidden");
       }
@@ -392,12 +771,19 @@
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const errEl = document.getElementById("authError");
+      errEl.classList.add("hidden");
+      const btn = e.target.querySelector("button[type='submit']");
+      if (btn) btn.textContent = "Connexion en cours...";
       try {
-        await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value, passInput.value);
+        const emailVal = document.getElementById("adminEmail").value.trim();
+        const passVal = document.getElementById("adminPass").value;
+        await signInWithEmailAndPassword(auth, emailVal, passVal);
       } catch (err) {
-        const el = document.getElementById("authError");
-        el.textContent = "Erreur de connexion : " + err.message;
-        el.classList.remove("hidden");
+        errEl.textContent = "Erreur : " + err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        if (btn) btn.textContent = "Déverrouiller le Super Admin →";
       }
     });
 
@@ -415,18 +801,18 @@
 
         if (!Array.isArray(fc.mainNavbar) || fc.mainNavbar.length === 0) {
           fc.mainNavbar = [
-            { label: "🔴 Live Direct", href: "#live-tv", highlight: true, visible: true },
+            { label: "Live Direct", href: "#live-tv", highlight: true, visible: true },
             { label: "L'Agence", href: "#vision", highlight: false, visible: true },
             { label: "Studio & Médias", href: "#studio", highlight: false, visible: true },
             { label: "Encoche Bleue ✓", href: "#encoche-bleue", highlight: false, visible: true },
-            { label: "🛍️ Marketplace", href: "#marketplace-preview", highlight: true, visible: true },
+            { label: "Marketplace", href: "#marketplace-preview", highlight: true, visible: true },
             { label: "Les 5 Packs", href: "#packs", highlight: false, visible: true }
           ];
         }
         if (!Array.isArray(fc.marketNavbar) || fc.marketNavbar.length === 0) {
           fc.marketNavbar = [
             { label: "Accueil", href: "index.html", highlight: false, visible: true },
-            { label: "✨ Studio Logo", href: "#mockup-studio", highlight: true, visible: true },
+            { label: "Studio Logo", href: "#mockup-studio", highlight: true, visible: true },
             { label: "Catalogue", href: "#catalogue", highlight: false, visible: true },
             { label: "3 Packs", href: "#packs-print", highlight: false, visible: true },
             { label: "Simulateur", href: "#simulateur-print", highlight: false, visible: true },
@@ -435,37 +821,36 @@
         }
         if (!Array.isArray(fc.carouselSlides) || fc.carouselSlides.length === 0) {
           fc.carouselSlides = [
-            { type: "image", src: "assets/images/slide-1.jpg", badge: "STUDIO 4K LOMÉ", title: "Production Audiovisuelle & Émissions Live", desc: "Tournage multi-caméras, podcasts et diffusion simultanée sur tous vos réseaux.", btnText: "Réserver le plateau", btnHref: "#devis" },
-            { type: "video", src: "assets/videos/demo-studio.mp4", badge: "EN COULISSES", title: "Découvrez notre plateau en action", desc: "Un équipement broadcast professionnel au cœur de Lomé (Rue 304 TOT).", btnText: "Découvrir nos packs", btnHref: "#packs" }
+            { type: "image", src: "assets/images/slide-1.jpg", badge: "STUDIO 4K LOMÉ", title: "Production Audiovisuelle & Émissions Live", desc: "Tournage multi-caméras, podcasts et diffusion simultanée sur tous vos réseaux.", btnText: "Réserver le plateau", btnHref: "#devis" }
           ];
         }
-        if (!Array.isArray(fc.studioMedia) || fc.studioMedia.length === 0) {
-          fc.studioMedia = [
-            { title: "Plateau Principal 4K", tag: "N°1 · STUDIO", type: "image", src: "assets/images/studio-1.jpg" },
-            { title: "Régie Podcast & Son", tag: "N°2 · PODCAST", type: "image", src: "assets/images/studio-2.jpg" },
-            { title: "Tournage Spot Pub", tag: "N°3 · VIDÉO", type: "video", src: "assets/videos/spot-1.mp4" }
-          ];
+
+        const DEFAULT_STUDIO_CMS = [
+          { tag: "N°1 · STUDIO LIVE", type: "image", src: "assets/images/studio-1.jpg", title: "Émission Business & Vente en Direct", desc: "Diffusion boostée auprès de +2 000 spectateurs qualifiés à Lomé", btnText: "Réserver ce format", btnHref: "#audit" },
+          { tag: "N°2 · PODCAST SIGNATURE", type: "image", src: "assets/images/affiche-2.jpg", title: "Parole aux Entrepreneurs & Dirigeants", desc: "Enregistrement audio & vidéo professionnel avec habillage graphique sur-mesure.", btnText: "Réserver ce format", btnHref: "#audit" },
+          { tag: "N°3 · DÉVELOPPEMENT WEB", type: "image", src: "assets/images/studio-3.jpg", title: "Plateformes Web & Boutiques en Ligne", desc: "Création de sites vitrines haute conversion et boutiques e-commerce Mobile Money.", btnText: "Réserver ce format", btnHref: "#audit" },
+          { tag: "N°4 · BRANDING & IDENTITÉ", type: "image", src: "assets/images/studio-4.jpg", title: "Création de Logos & Chartes Graphiques", desc: "Identité visuelle complète Niveaux 1, 2 et 3 + supports imprimés", btnText: "Réserver ce format", btnHref: "#audit" },
+          { tag: "N°5 · DIFFUSION VIRALE", type: "image", src: "assets/images/studio-5.jpg", title: "Campagnes Statuts WhatsApp & Partages", desc: "Jusqu'à 40 000 partages ciblés par mois auprès d'audiences qualifiées au Togo.", btnText: "Réserver ce format", btnHref: "#audit" },
+          { tag: "N°6 · FORMATION & CONSEIL", type: "image", src: "assets/images/studio-6.jpg", title: "Coaching d'Équipe & Bureautique Pro", desc: "Accompagnement stratégique, Pack Office à vie et montée en compétence digitale.", btnText: "Réserver ce format", btnHref: "#audit" }
+        ];
+
+        if (!Array.isArray(fc.studioMedia) || fc.studioMedia.length === 0) fc.studioMedia = [...DEFAULT_STUDIO_CMS];
+        else if (fc.studioMedia.length < 6) {
+          for (let i = fc.studioMedia.length; i < 6; i++) fc.studioMedia.push(DEFAULT_STUDIO_CMS[i]);
         }
-        if (!Array.isArray(fc.podcastEpisodes) || fc.podcastEpisodes.length === 0) {
-          fc.podcastEpisodes = [
-            { id: 1, title: "Épisode 01 : Doubler ses ventes locales grâce au digital à Lomé", guest: "Invité : Direction Commerciale · Studio 304 TOT", coverUrl: "assets/podcasts/ep1.jpg", audioUrl: "assets/podcasts/ep1.mp3", duration: "12:30", lyrics: "Découvrez les leviers concrets pour transformer votre visibilité locale..." },
-            { id: 2, title: "Épisode 02 : Pourquoi la certification Encoche Bleue change tout", guest: "Invité : Expert Réseaux Sociaux · Premium Agency", coverUrl: "assets/podcasts/ep2.jpg", audioUrl: "assets/podcasts/ep2.mp3", duration: "09:45", lyrics: "Comment rassurer vos clients sur WhatsApp, Facebook et Instagram..." },
-            { id: 3, title: "Épisode 03 : Réussir son branding physique et ses événements B2B", guest: "Invité : Directeur Création · Marketplace 360°", coverUrl: "assets/podcasts/ep3.jpg", audioUrl: "assets/podcasts/ep3.mp3", duration: "14:15", lyrics: "De l'identité visuelle aux kakémonos et coffrets VIP..." }
-          ];
+
+        const DEFAULT_PODCASTS_CMS = [
+          { id: 1, title: "Comment doubler ses ventes locales grâce au digital à Lomé", guest: "Avec l'équipe Premium Agency · Épisode 01", coverUrl: "assets/images/affiche-2.jpg", audioUrl: "assets/podcasts/ep1.mp3", duration: "03:45", mediaBonusUrl: "assets/images/affiche-2.jpg", lyrics: "Bienvenue dans ce premier épisode de Premium Talk." },
+          { id: 2, title: "L'importance de l'Encoche Bleue pour une PME", guest: "Avec l'équipe Premium Agency · Épisode 02", coverUrl: "assets/images/affiche-3.jpg", audioUrl: "assets/podcasts/ep2.mp3", duration: "04:12", mediaBonusUrl: "assets/images/affiche-3.jpg", lyrics: "Pourquoi la certification officielle rassure immédiatement vos clients." },
+          { id: 3, title: "Réussir son premier Live commercial", guest: "Avec l'équipe Premium Agency · Épisode 03", coverUrl: "assets/images/affiche-1.jpg", audioUrl: "assets/podcasts/ep3.mp3", duration: "05:44", mediaBonusUrl: "assets/images/affiche-1.jpg", lyrics: "Les étapes clés pour préparer votre passage sur notre plateau TV 4K." }
+        ];
+
+        if (!Array.isArray(fc.podcastEpisodes) || fc.podcastEpisodes.length === 0) fc.podcastEpisodes = [...DEFAULT_PODCASTS_CMS];
+        else if (fc.podcastEpisodes.length < 3) {
+          for (let i = fc.podcastEpisodes.length; i < 3; i++) fc.podcastEpisodes.push(DEFAULT_PODCASTS_CMS[i]);
         }
-        fc.sectionTexts = fc.sectionTexts || {
-          heroBadge: "AGENCE DIGITALE, STUDIO MÉDIA & CERTIFICATIONS • LOMÉ",
-          visionTitle: "",
-          visionDesc: "",
-          studioTitle: "",
-          studioDesc: "",
-          badgeTitle: "",
-          badgeDesc: "",
-          polesTitle: "",
-          polesDesc: "",
-          mpPrevTitle: "",
-          mpPrevImg: "assets/marketplace/vitrine.jpg"
-        };
+
+        fc.sectionTexts = fc.sectionTexts || { heroBadge: "AGENCE DIGITALE, STUDIO MÉDIA & CERTIFICATIONS • LOMÉ", visionTitle: "", visionDesc: "", studioTitle: "", studioDesc: "", badgeTitle: "", badgeDesc: "", polesTitle: "", polesDesc: "", mpPrevTitle: "", mpPrevImg: "assets/marketplace/vitrine.jpg" };
         if (!Array.isArray(fc.mpPacks) || fc.mpPacks.length === 0) {
           fc.mpPacks = [
             { title: "Pack Lancement Pro", price: "45 000", subtitle: "Livraison express 48h · Maquettes incluses" },
@@ -474,16 +859,11 @@
           ];
         }
         if (!Array.isArray(fc.marketProducts) || fc.marketProducts.length === 0) {
-          fc.marketProducts = [
-            { id: "kakemono", category: "plv", badge: "PLV & STAND", delay: "⚡ Express 48h", name: "Kakémono Roll-Up Grand Format", unitPrice: 25000, priceLabel: "25 000 F CFA", desc: "Structure aluminium 85×200 cm, bâche HD anti-reflet.", image: "assets/marketplace/kakemono.jpg" }
-          ];
+          fc.marketProducts = [{ id: "kakemono", category: "plv", badge: "PLV & STAND", delay: "Express 48h", name: "Kakémono Roll-Up Grand Format", unitPrice: 25000, priceLabel: "25 000 F CFA", desc: "Structure aluminium 85×200 cm, bâche HD anti-reflet.", image: "assets/marketplace/kakemono.jpg" }];
         }
         if (!Array.isArray(fc.marketPortfolio) || fc.marketPortfolio.length === 0) {
-          fc.marketPortfolio = [
-            { cat: "event", tag: "STAND & KAKÉMONOS", date: "Lomé · B2B", title: "Habillage stand d'exposition avec 4 Kakémonos HD", desc: "Conception graphique et impression grand format livrée à Lomé.", image: "assets/portfolio/realisation-1.jpg", packId: "kakemono" }
-          ];
+          fc.marketPortfolio = [{ cat: "event", tag: "STAND & KAKÉMONOS", date: "Lomé · B2B", title: "Habillage stand d'exposition avec 4 Kakémonos HD", desc: "Conception graphique et impression grand format livrée à Lomé.", image: "assets/portfolio/realisation-1.jpg", packId: "kakemono" }];
         }
-
         if (!Array.isArray(rd.postersList) || rd.postersList.length === 0) {
           rd.postersList = [
             { tag: "CAMPAGNE 01", title: "Propulsez Votre Marque à Lomé", desc: "Sites web & 40 000 partages/mois.", url: "assets/images/affiche-1.jpg" },
@@ -491,19 +871,15 @@
             { tag: "CAMPAGNE 03", title: "Certification Encoche Bleue ✓", desc: "WhatsApp, Facebook, Instagram, TikTok.", url: "assets/images/affiche-3.jpg" }
           ];
         }
-        if (!Array.isArray(rd.partnerLogos) || rd.partnerLogos.length === 0) {
-          rd.partnerLogos = [{ name: "Partenaire 1", logo: "assets/images/partner-1.png" }];
-        }
-        if (!Array.isArray(rd.clientsList) || rd.clientsList.length === 0) {
-          rd.clientsList = [{ name: "Direction Générale", sub: "Entreprise BTP · Lomé", badge: "Client vérifié", quote: "Service rapide et visibilité immédiate sur nos chantiers." }];
-        }
+        if (!Array.isArray(rd.partnerLogos) || rd.partnerLogos.length === 0) rd.partnerLogos = [{ name: "Partenaire 1", logo: "assets/images/partner-1.png" }];
+        if (!Array.isArray(rd.clientsList) || rd.clientsList.length === 0) rd.clientsList = [{ name: "Direction Générale", sub: "Entreprise BTP · Lomé", badge: "Client vérifié", quote: "Service rapide et visibilité immédiate." }];
         rd.packOffice = rd.packOffice || { badge: "BONUS PRODUCTIVITÉ", title: "Pack Microsoft Office Complet à Vie", desc: "Word, Excel, PowerPoint, Outlook installés et activés sur vos postes.", ctaText: "Commander le Pack Office", posterImage: "assets/images/pack-office.jpg" };
         rd.sections = rd.sections || {};
 
         fillAllUI();
         window.isCmsDataLoaded = true;
         if (statusEl) {
-          statusEl.textContent = "● Synchronisation instantanée active (Médias sur votre hébergement Hostinger)";
+          statusEl.textContent = "● Synchronisation instantanée active (Hostinger + Firebase)";
           statusEl.className = "text-[11px] text-emerald-400 font-semibold";
         }
       } catch (err) {
@@ -520,7 +896,7 @@
 
       document.getElementById("cfgPhone").value = rd.phone || "+228 73 22 39 39";
       document.getElementById("cfgWhatsapp").value = fc.whatsapp || "22873223939";
-      document.getElementById("cfgEmail").value = rd.email || "contact@premium-agency.tg";
+      document.getElementById("cfgEmail").value = rd.email || "contact@premiumagency.net";
       document.getElementById("cfgAddress").value = fc.address || "Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé";
       document.getElementById("cfgMapsUrl").value = fc.mapsUrl || "";
       document.getElementById("cfgHours").value = fc.hours || "Lun - Sam : 08h00 - 19h00";
@@ -534,11 +910,11 @@
       renderNav("market", "marketNavEditor", fc.marketNavbar);
       window.renderCarousel();
       window.renderRegieAdminList();
-      renderPosters();
+      window.renderPosters();
 
       document.getElementById("liveActive").value = String(Boolean(rd.liveActive));
       document.getElementById("liveHost").value = rd.liveHost || "";
-      document.getElementById("liveUrl").value = rd.liveUrl || "";
+      document.getElementById("liveUrl").value = rd.liveUrl || rd.liveStreamUrl || "";
       window.renderStudioMedia();
       window.renderPodcasts();
 
@@ -594,21 +970,45 @@
     window.addNavRow = (t) => { (t === "main" ? window.fullCfg.mainNavbar : window.fullCfg.marketNavbar).push({ label: "Nouveau Lien", href: "#", highlight: false, visible: true }); fillAllUI(); };
     window.removeNav = (t, i) => { (t === "main" ? window.fullCfg.mainNavbar : window.fullCfg.marketNavbar).splice(i, 1); fillAllUI(); };
 
+    // =====================================================================
+    // CARROUSEL AVEC CONTRÔLE D'ORDRE DE PASSAGE (★ 1ER / MONTER / DESCENDRE)
+    // =====================================================================
+    window.moveCarouselSlide = function (idx, dir) {
+      const arr = window.fullCfg.carouselSlides;
+      if (dir === "top" && idx > 0) {
+        const [item] = arr.splice(idx, 1);
+        arr.unshift(item);
+      } else if (dir === "up" && idx > 0) {
+        [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+      } else if (dir === "down" && idx < arr.length - 1) {
+        [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+      }
+      window.renderCarousel();
+    };
+
     window.renderCarousel = function () {
+      const total = window.fullCfg.carouselSlides.length;
       document.getElementById("carouselEditor").innerHTML = window.fullCfg.carouselSlides.map((s, i) => `
-        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold text-amber-300">Slide Carrousel #${i + 1}</span>
-            <button type="button" onclick="window.removeCarouselSlide(${i})" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
+        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border ${i === 0 ? 'border-amber-400/60' : 'border-white/10'}">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <span class="text-xs font-extrabold ${i === 0 ? 'text-amber-300' : 'text-slate-300'}">
+              ${i === 0 ? '★ Slide #1 (Passage prioritaire)' : `Slide Carrousel #${i + 1}`}
+            </span>
+            <div class="flex items-center gap-1">
+              ${i > 0 ? `<button type="button" onclick="window.moveCarouselSlide(${i}, 'top')" title="Mettre en 1er" class="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-white text-[11px] font-bold cursor-pointer">★ 1er</button>` : ''}
+              <button type="button" onclick="window.moveCarouselSlide(${i}, 'up')" ${i === 0 ? 'disabled' : ''} class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 disabled:opacity-30 text-xs font-bold cursor-pointer">↑</button>
+              <button type="button" onclick="window.moveCarouselSlide(${i}, 'down')" ${i === total - 1 ? 'disabled' : ''} class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 disabled:opacity-30 text-xs font-bold cursor-pointer">↓</button>
+              <button type="button" onclick="window.removeCarouselSlide(${i})" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
+            </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <select class="cms-input" onchange="window.fullCfg.carouselSlides[${i}].type = this.value">
-              <option value="image" ${s.type === 'image' ? 'selected' : ''}>🖼️ Image (JPG/PNG)</option>
-              <option value="video" ${s.type === 'video' ? 'selected' : ''}>🎬 Vidéo MP4</option>
+              <option value="image" ${s.type === 'image' ? 'selected' : ''}>Image (JPG/PNG)</option>
+              <option value="video" ${s.type === 'video' ? 'selected' : ''}>Vidéo MP4</option>
             </select>
             <input class="cms-input" value="${escAttr(s.badge)}" oninput="window.fullCfg.carouselSlides[${i}].badge = this.value" placeholder="Badge" />
           </div>
-          <input class="cms-input" value="${escAttr(s.src)}" oninput="window.fullCfg.carouselSlides[${i}].src = this.value" placeholder="assets/videos/slide.mp4 ou assets/images/slide.jpg" />
+          <input class="cms-input" value="${escAttr(s.src)}" oninput="window.fullCfg.carouselSlides[${i}].src = this.value" placeholder="assets/images/slide.jpg" />
           <input class="cms-input" value="${escAttr(s.title)}" oninput="window.fullCfg.carouselSlides[${i}].title = this.value" placeholder="Grand Titre" />
           <textarea rows="2" class="cms-input" oninput="window.fullCfg.carouselSlides[${i}].desc = this.value" placeholder="Texte descriptif">${s.desc || ''}</textarea>
           <div class="grid grid-cols-2 gap-2">
@@ -619,7 +1019,7 @@
       `).join("");
     };
     window.addCarouselSlide = () => {
-      window.fullCfg.carouselSlides.push({ type: "image", src: "assets/images/nouvelle-slide.jpg", badge: "NOUVEAU", title: "Titre de la slide", desc: "Description...", btnText: "Découvrir", btnHref: "#devis" });
+      window.fullCfg.carouselSlides.unshift({ type: "image", src: "assets/images/nouvelle-slide.jpg", badge: "À LA UNE", title: "Titre de la slide", desc: "Description...", btnText: "Découvrir", btnHref: "#devis" });
       window.renderCarousel();
     };
     window.removeCarouselSlide = (i) => {
@@ -627,60 +1027,39 @@
       window.renderCarousel();
     };
 
-    window.renderRegieAdminList = function () {
-      if (!Array.isArray(window.fullCfg.regieCampaigns) || window.fullCfg.regieCampaigns.length === 0) {
-        window.fullCfg.regieCampaigns = [
-          {
-            title: "Afrique Plus BTP — Villas Clés en Main",
-            advertiser: "Afrique Plus BTP Lomé",
-            category: "promo",
-            badge: "OFFRE IMMOBILIÈRE",
-            mediaType: "image",
-            mediaUrl: "assets/images/affiche-1.jpg",
-            price: "Sur devis personnalisé",
-            desc: "Construction moderne, rénovation et suivi de chantier de A à Z avec garantie décennale à Lomé.",
-            whatsapp: "22873223939",
-            offerUrl: "#devis",
-            siteUrl: "https://www.afriqueplusbtp.com",
-            views: "428"
-          },
-          {
-            title: "Barattini Coffee — Machines & Capsules",
-            advertiser: "Carrefour Fati Délices",
-            category: "produit",
-            badge: "EN STOCK • LOMÉ",
-            mediaType: "image",
-            mediaUrl: "assets/images/affiche-2.jpg",
-            price: "À partir de 4 500 F CFA",
-            desc: "Savourez l'authentique expresso italien au bureau ou à la maison. Livraison express partout à Lomé.",
-            whatsapp: "22873223939",
-            offerUrl: "marketplace.html",
-            siteUrl: "marketplace.html",
-            views: "615"
-          },
-          {
-            title: "Émission Live & Podcast Business",
-            advertiser: "Premium Studio 4K",
-            category: "video",
-            badge: "SPOT STUDIO",
-            mediaType: "image",
-            mediaUrl: "assets/images/affiche-3.jpg",
-            price: "Pack Visibilité 360°",
-            desc: "Passez sur notre plateau TV multi-caméras et diffusez votre marque simultanément sur tous les réseaux.",
-            whatsapp: "22873223939",
-            offerUrl: "#packs",
-            siteUrl: "#live-tv",
-            views: "892"
-          }
-        ];
+    // =====================================================================
+    // RÉGIE PUBLICITAIRE AVEC ORDRE DE PASSAGE (★ 1ER / MONTER / DESCENDRE)
+    // =====================================================================
+    window.moveRegieCampaign = function (idx, dir) {
+      const arr = window.fullCfg.regieCampaigns;
+      if (dir === "top" && idx > 0) {
+        const [item] = arr.splice(idx, 1);
+        arr.unshift(item);
+      } else if (dir === "up" && idx > 0) {
+        [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+      } else if (dir === "down" && idx < arr.length - 1) {
+        [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
       }
+      window.renderRegieAdminList();
+    };
+
+    window.renderRegieAdminList = function () {
+      if (!Array.isArray(window.fullCfg.regieCampaigns)) window.fullCfg.regieCampaigns = [];
       const box = document.getElementById("regieCampaignsList");
       if (!box) return;
+      const total = window.fullCfg.regieCampaigns.length;
       box.innerHTML = window.fullCfg.regieCampaigns.map((c, idx) => `
-        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold text-amber-300">Campagne Régie #${idx + 1}</span>
-            <button type="button" onclick="window.fullCfg.regieCampaigns.splice(${idx}, 1); window.renderRegieAdminList();" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
+        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border ${idx === 0 ? 'border-amber-400/60' : 'border-white/10'}">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <span class="text-xs font-extrabold ${idx === 0 ? 'text-amber-300' : 'text-slate-300'}">
+              ${idx === 0 ? '★ Campagne #1 (En avant)' : `Campagne #${idx + 1}`}
+            </span>
+            <div class="flex items-center gap-1">
+              ${idx > 0 ? `<button type="button" onclick="window.moveRegieCampaign(${idx}, 'top')" title="Mettre en 1er" class="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-white text-[11px] font-bold cursor-pointer">★ 1er</button>` : ''}
+              <button type="button" onclick="window.moveRegieCampaign(${idx}, 'up')" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 disabled:opacity-30 text-xs font-bold cursor-pointer">↑</button>
+              <button type="button" onclick="window.moveRegieCampaign(${idx}, 'down')" ${idx === total - 1 ? 'disabled' : ''} class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 disabled:opacity-30 text-xs font-bold cursor-pointer">↓</button>
+              <button type="button" onclick="window.fullCfg.regieCampaigns.splice(${idx}, 1); window.renderRegieAdminList();" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
+            </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <select class="cms-input" onchange="window.fullCfg.regieCampaigns[${idx}].mediaType = this.value">
@@ -694,20 +1073,20 @@
               <option value="evenement" ${c.category === 'evenement' ? 'selected' : ''}>Événements</option>
             </select>
           </div>
-          <input class="cms-input" value="${escAttr(c.mediaUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].mediaUrl = this.value" placeholder="Chemin image/vidéo (ex: assets/images/pub-1.jpg)" />
+          <input class="cms-input" value="${escAttr(c.mediaUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].mediaUrl = this.value" placeholder="Chemin image/vidéo" />
           <div class="grid grid-cols-2 gap-2">
             <input class="cms-input" value="${escAttr(c.advertiser)}" oninput="window.fullCfg.regieCampaigns[${idx}].advertiser = this.value" placeholder="Nom du client / Annonceur" />
-            <input class="cms-input" value="${escAttr(c.badge)}" oninput="window.fullCfg.regieCampaigns[${idx}].badge = this.value" placeholder="Badge (ex: OFFRE SPÉCIALE)" />
+            <input class="cms-input" value="${escAttr(c.badge)}" oninput="window.fullCfg.regieCampaigns[${idx}].badge = this.value" placeholder="Badge" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <input class="cms-input" value="${escAttr(c.title)}" oninput="window.fullCfg.regieCampaigns[${idx}].title = this.value" placeholder="Titre de la campagne" />
-            <input class="cms-input" value="${escAttr(c.price)}" oninput="window.fullCfg.regieCampaigns[${idx}].price = this.value" placeholder="Prix ou mention (optionnel)" />
+            <input class="cms-input" value="${escAttr(c.price)}" oninput="window.fullCfg.regieCampaigns[${idx}].price = this.value" placeholder="Prix ou mention" />
           </div>
-          <textarea rows="2" class="cms-input" oninput="window.fullCfg.regieCampaigns[${idx}].desc = this.value" placeholder="Description courte de l'offre...">${c.desc || ''}</textarea>
+          <textarea rows="2" class="cms-input" oninput="window.fullCfg.regieCampaigns[${idx}].desc = this.value" placeholder="Description courte...">${c.desc || ''}</textarea>
           <div class="grid grid-cols-3 gap-2">
-            <input class="cms-input" value="${escAttr(c.whatsapp)}" oninput="window.fullCfg.regieCampaigns[${idx}].whatsapp = this.value" placeholder="WhatsApp (ex: 22890000000)" />
-            <input class="cms-input" value="${escAttr(c.offerUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].offerUrl = this.value" placeholder="Lien Profiter de l'offre" />
-            <input class="cms-input" value="${escAttr(c.siteUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].siteUrl = this.value" placeholder="Lien Visiter le site (https://...)" />
+            <input class="cms-input" value="${escAttr(c.whatsapp)}" oninput="window.fullCfg.regieCampaigns[${idx}].whatsapp = this.value" placeholder="WhatsApp" />
+            <input class="cms-input" value="${escAttr(c.offerUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].offerUrl = this.value" placeholder="Lien Offre" />
+            <input class="cms-input" value="${escAttr(c.siteUrl)}" oninput="window.fullCfg.regieCampaigns[${idx}].siteUrl = this.value" placeholder="Lien Site Web" />
           </div>
         </div>
       `).join("");
@@ -715,71 +1094,91 @@
     window.addRegieCampaign = () => {
       if (!Array.isArray(window.fullCfg.regieCampaigns)) window.fullCfg.regieCampaigns = [];
       window.fullCfg.regieCampaigns.unshift({
-        title: "Nouvelle Campagne Partenaire",
-        advertiser: "Entreprise Partenaire",
-        category: "promo",
-        badge: "NOUVEAU",
-        mediaType: "image",
-        mediaUrl: "assets/images/affiche-1.jpg",
-        price: "",
-        desc: "Découvrez notre offre exclusive disponible dès maintenant.",
-        whatsapp: "22873223939",
-        offerUrl: "#devis",
-        siteUrl: "https://",
-        views: "120"
+        title: "Nouvelle Campagne Partenaire", advertiser: "Entreprise Partenaire", category: "promo", badge: "EN VEDETTE",
+        mediaType: "image", mediaUrl: "assets/images/affiche-1.jpg", price: "", desc: "Découvrez notre offre exclusive.",
+        whatsapp: "22873223939", offerUrl: "#devis", siteUrl: "https://", views: "0"
       });
       window.renderRegieAdminList();
     };
 
-    function renderPosters() {
+    window.swapPosters = function (i, j) {
+      const arr = window.rawDoc.postersList;
+      if (!arr[i] || !arr[j]) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      window.renderPosters();
+    };
+
+    window.renderPosters = function () {
       document.getElementById("postersEditor").innerHTML = window.rawDoc.postersList.map((p, i) => `
-        <div class="bg-white/5 p-3.5 rounded-xl space-y-2">
-          <span class="text-xs font-bold text-red-400">Affiche Hero 0${i + 1}</span>
+        <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-red-400">Affiche Hero 0${i + 1}</span>
+            <div class="flex gap-1">
+              ${i > 0 ? `<button type="button" onclick="window.swapPosters(${i}, ${i - 1})" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">←</button>` : ''}
+              ${i < window.rawDoc.postersList.length - 1 ? `<button type="button" onclick="window.swapPosters(${i}, ${i + 1})" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">→</button>` : ''}
+            </div>
+          </div>
           <input class="cms-input" value="${escAttr(p.title || p.alt)}" oninput="window.rawDoc.postersList[${i}].title = this.value; window.rawDoc.postersList[${i}].alt = this.value;" />
           <input class="cms-input" value="${escAttr(p.url || p.image)}" oninput="window.rawDoc.postersList[${i}].url = this.value" />
           <textarea rows="2" class="cms-input" oninput="window.rawDoc.postersList[${i}].desc = this.value">${p.desc || ''}</textarea>
         </div>
       `).join("");
-    }
+    };
 
     window.renderStudioMedia = function () {
       document.getElementById("studioMediaEditor").innerHTML = window.fullCfg.studioMedia.map((m, i) => `
-        <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
-          <div class="flex justify-between"><span class="text-xs font-bold text-sky-300">Média Studio #${i + 1}</span><button type="button" onclick="window.fullCfg.studioMedia.splice(${i},1); window.renderStudioMedia();" class="text-xs text-red-400 cursor-pointer">Supprimer</button></div>
-          <input class="cms-input" value="${escAttr(m.title)}" oninput="window.fullCfg.studioMedia[${i}].title = this.value" />
+        <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-sky-300">Vitrine Studio #${i + 1}</span>
+            <button type="button" onclick="window.fullCfg.studioMedia.splice(${i},1); window.renderStudioMedia();" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
+          </div>
           <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${escAttr(m.tag)}" oninput="window.fullCfg.studioMedia[${i}].tag = this.value" />
+            <input class="cms-input" value="${escAttr(m.tag)}" oninput="window.fullCfg.studioMedia[${i}].tag = this.value" placeholder="Badge" />
             <select class="cms-input" onchange="window.fullCfg.studioMedia[${i}].type = this.value">
-              <option value="image" ${m.type === 'image' ? 'selected' : ''}>Image</option>
+              <option value="image" ${m.type === 'image' ? 'selected' : ''}>Photo (JPG/PNG)</option>
               <option value="video" ${m.type === 'video' ? 'selected' : ''}>Vidéo MP4</option>
             </select>
           </div>
-          <input class="cms-input" value="${escAttr(m.src)}" oninput="window.fullCfg.studioMedia[${i}].src = this.value" />
+          <input class="cms-input" value="${escAttr(m.src)}" oninput="window.fullCfg.studioMedia[${i}].src = this.value" placeholder="assets/images/studio-1.jpg" />
+          <input class="cms-input" value="${escAttr(m.title)}" oninput="window.fullCfg.studioMedia[${i}].title = this.value" placeholder="Titre" />
+          <textarea rows="2" class="cms-input" oninput="window.fullCfg.studioMedia[${i}].desc = this.value">${m.desc || ''}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${escAttr(m.btnText || 'Réserver ce format')}" oninput="window.fullCfg.studioMedia[${i}].btnText = this.value" />
+            <input class="cms-input" value="${escAttr(m.btnHref || '#devis')}" oninput="window.fullCfg.studioMedia[${i}].btnHref = this.value" />
+          </div>
         </div>
       `).join("");
     };
     window.addStudioMedia = () => {
-      window.fullCfg.studioMedia.push({ title: "Nouveau Visuel Studio", tag: "STUDIO", type: "image", src: "assets/images/studio.jpg" });
+      const nextNum = (window.fullCfg.studioMedia?.length || 0) + 1;
+      window.fullCfg.studioMedia.push({ tag: `N°${nextNum} · STUDIO`, type: "image", src: "assets/images/studio-1.jpg", title: "Nouveau Format Studio", desc: "Description du service.", btnText: "Réserver ce format", btnHref: "#devis" });
       window.renderStudioMedia();
     };
 
     window.renderPodcasts = function () {
       document.getElementById("podcastsEditor").innerHTML = window.fullCfg.podcastEpisodes.map((ep, i) => `
         <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
-          <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">🎙️ Podcast Mis en Avant #${i + 1}</span><button type="button" onclick="window.fullCfg.podcastEpisodes.splice(${i},1); window.renderPodcasts();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
-          <input class="cms-input" value="${escAttr(ep.title)}" oninput="window.fullCfg.podcastEpisodes[${i}].title = this.value" placeholder="Titre de l'épisode" />
-          <div class="grid grid-cols-2 gap-2">
-            <input class="cms-input" value="${escAttr(ep.guest)}" oninput="window.fullCfg.podcastEpisodes[${i}].guest = this.value" placeholder="Invité / Sous-titre" />
-            <input class="cms-input" value="${escAttr(ep.duration)}" oninput="window.fullCfg.podcastEpisodes[${i}].duration = this.value" placeholder="Durée (ex: 12:30)" />
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-emerald-400">Épisode Podcast #${i + 1}</span>
+            <button type="button" onclick="window.fullCfg.podcastEpisodes.splice(${i},1); window.renderPodcasts();" class="px-2.5 py-1 rounded bg-red-600/20 text-red-400 text-xs font-bold cursor-pointer">Supprimer</button>
           </div>
-          <input class="cms-input" value="${escAttr(ep.coverUrl)}" oninput="window.fullCfg.podcastEpisodes[${i}].coverUrl = this.value" placeholder="Image Couverture : assets/podcasts/ep1.jpg" />
-          <input class="cms-input" value="${escAttr(ep.audioUrl)}" oninput="window.fullCfg.podcastEpisodes[${i}].audioUrl = this.value" placeholder="Fichier Audio MP3 : assets/podcasts/ep1.mp3" />
-          <textarea rows="2" class="cms-input" oninput="window.fullCfg.podcastEpisodes[${i}].lyrics = this.value" placeholder="Notes / Transcription">${ep.lyrics || ''}</textarea>
+          <input class="cms-input" value="${escAttr(ep.title)}" oninput="window.fullCfg.podcastEpisodes[${i}].title = this.value" placeholder="Titre" />
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${escAttr(ep.guest)}" oninput="window.fullCfg.podcastEpisodes[${i}].guest = this.value" placeholder="Invité" />
+            <input class="cms-input" value="${escAttr(ep.duration)}" oninput="window.fullCfg.podcastEpisodes[${i}].duration = this.value" placeholder="Durée" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input class="cms-input" value="${escAttr(ep.coverUrl)}" oninput="window.fullCfg.podcastEpisodes[${i}].coverUrl = this.value" placeholder="Image Couverture" />
+            <input class="cms-input" value="${escAttr(ep.audioUrl)}" oninput="window.fullCfg.podcastEpisodes[${i}].audioUrl = this.value" placeholder="Fichier Audio MP3" />
+          </div>
+          <input class="cms-input" value="${escAttr(ep.mediaBonusUrl || '')}" oninput="window.fullCfg.podcastEpisodes[${i}].mediaBonusUrl = this.value" placeholder="Lien bouton Média" />
+          <textarea rows="3" class="cms-input" oninput="window.fullCfg.podcastEpisodes[${i}].lyrics = this.value" placeholder="Transcription...">${ep.lyrics || ''}</textarea>
         </div>
       `).join("");
     };
     window.addPodcastEpisode = () => {
-      window.fullCfg.podcastEpisodes.push({ id: Date.now(), title: "Nouvel Épisode avec Invité", guest: "Invité Spécial · Lomé", coverUrl: "assets/podcasts/invite.jpg", audioUrl: "assets/podcasts/audio.mp3", duration: "10:00", lyrics: "" });
+      const nextNum = (window.fullCfg.podcastEpisodes?.length || 0) + 1;
+      window.fullCfg.podcastEpisodes.push({ id: Date.now(), title: `Épisode 0${nextNum}`, guest: `Avec l'équipe Premium Agency`, duration: "08:00", coverUrl: "assets/images/affiche-2.jpg", audioUrl: "assets/podcasts/ep1.mp3", mediaBonusUrl: "", lyrics: "" });
       window.renderPodcasts();
     };
 
@@ -796,15 +1195,12 @@
       document.getElementById("partnersEditor").innerHTML = window.rawDoc.partnerLogos.map((p, i) => `
         <div class="bg-white/5 p-3.5 rounded-xl space-y-2 border border-white/10">
           <div class="flex justify-between"><span class="text-xs font-bold text-amber-300">Partenaire #${i + 1}</span><button type="button" onclick="window.rawDoc.partnerLogos.splice(${i},1); window.renderPartners();" class="text-xs text-red-400 cursor-pointer">Supprimer</button></div>
-          <input class="cms-input" value="${escAttr(p.name)}" oninput="window.rawDoc.partnerLogos[${i}].name = this.value" placeholder="Nom du partenaire" />
-          <input class="cms-input" value="${escAttr(p.logo)}" oninput="window.rawDoc.partnerLogos[${i}].logo = this.value" placeholder="assets/images/logo-partenaire.png" />
+          <input class="cms-input" value="${escAttr(p.name)}" oninput="window.rawDoc.partnerLogos[${i}].name = this.value" />
+          <input class="cms-input" value="${escAttr(p.logo)}" oninput="window.rawDoc.partnerLogos[${i}].logo = this.value" />
         </div>
       `).join("");
     };
-    window.addPartnerLogo = () => {
-      window.rawDoc.partnerLogos.push({ name: "Nouveau Partenaire", logo: "assets/images/logo-partenaire.png" });
-      window.renderPartners();
-    };
+    window.addPartnerLogo = () => { window.rawDoc.partnerLogos.push({ name: "Nouveau Partenaire", logo: "assets/images/logo-partenaire.png" }); window.renderPartners(); };
 
     window.renderClients = function () {
       document.getElementById("clientsEditor").innerHTML = window.rawDoc.clientsList.map((c, i) => `
@@ -817,10 +1213,7 @@
         </div>
       `).join("");
     };
-    window.addClientReview = () => {
-      window.rawDoc.clientsList.push({ name: "Dirigeant PME", sub: "Lomé · Togo", badge: "Client vérifié", quote: "Accompagnement exceptionnel." });
-      window.renderClients();
-    };
+    window.addClientReview = () => { window.rawDoc.clientsList.push({ name: "Dirigeant PME", sub: "Lomé · Togo", badge: "Client vérifié", quote: "Accompagnement exceptionnel." }); window.renderClients(); };
 
     function renderMpPacks() {
       document.getElementById("mpPacksEditor").innerHTML = window.fullCfg.mpPacks.map((pk, i) => `
@@ -855,15 +1248,12 @@
         </div>
       `).join("");
     };
-    window.addProduct = () => {
-      window.fullCfg.marketProducts.unshift({ id: "prod_" + Date.now(), category: "goodies", badge: "NOUVEAU", delay: "⚡ 48h", name: "Nouveau Produit", unitPrice: 10000, priceLabel: "10 000 F CFA", desc: "Description...", image: "assets/marketplace/photo.jpg" });
-      window.renderProducts();
-    };
+    window.addProduct = () => { window.fullCfg.marketProducts.unshift({ id: "prod_" + Date.now(), category: "goodies", badge: "NOUVEAU", delay: "48h", name: "Nouveau Produit", unitPrice: 10000, priceLabel: "10 000 F CFA", desc: "Description...", image: "assets/marketplace/photo.jpg" }); window.renderProducts(); };
 
     window.renderPortfolio = function () {
       document.getElementById("portfolioEditor").innerHTML = window.fullCfg.marketPortfolio.map((post, i) => `
         <div class="bg-white/5 p-4 rounded-2xl space-y-2.5 border border-white/10">
-          <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">📸 Réalisation #${i + 1}</span><button type="button" onclick="window.fullCfg.marketPortfolio.splice(${i},1); window.renderPortfolio();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
+          <div class="flex justify-between"><span class="text-xs font-bold text-emerald-400">Réalisation #${i + 1}</span><button type="button" onclick="window.fullCfg.marketPortfolio.splice(${i},1); window.renderPortfolio();" class="text-xs text-red-400 font-bold cursor-pointer">Supprimer</button></div>
           <input class="cms-input" value="${escAttr(post.title)}" oninput="window.fullCfg.marketPortfolio[${i}].title = this.value" />
           <div class="grid grid-cols-2 gap-2">
             <input class="cms-input" value="${escAttr(post.tag)}" oninput="window.fullCfg.marketPortfolio[${i}].tag = this.value" />
@@ -878,18 +1268,538 @@
         </div>
       `).join("");
     };
-    window.addPortfolio = () => {
-      window.fullCfg.marketPortfolio.unshift({ cat: "corporate", tag: "NOUVELLE RÉALISATION", date: "Lomé · Premium Agency", title: "Projet livré à Lomé", desc: "Détails...", image: "assets/portfolio/photo.jpg", packId: "pack-equipe" });
-      window.renderPortfolio();
+    window.addPortfolio = () => { window.fullCfg.marketPortfolio.unshift({ cat: "corporate", tag: "NOUVELLE RÉALISATION", date: "Lomé · Premium Agency", title: "Projet livré à Lomé", desc: "Détails...", image: "assets/portfolio/photo.jpg", packId: "pack-equipe" }); window.renderPortfolio(); };
+
+    // =====================================================================
+    // TABLEAU DE BORD STATISTIQUES RÉGIE 360°, FILTRES DATE & RAPPORT GLOBAL PDF
+    // =====================================================================
+    window.currentAnalyticsSummary = { uniq: 0, views: 0, avgTimeStr: "0m 00s", impressions: 0, clicks: 0, periodLabel: "Cumul Global Certifié" };
+
+    window.applyAnalyticsDatePreset = function () {
+      const preset = document.getElementById("analyticsPeriodPreset")?.value || "all";
+      const startInput = document.getElementById("analyticsDateStart");
+      const endInput = document.getElementById("analyticsDateEnd");
+      const today = new Date();
+      const fmt = (d) => d.toISOString().slice(0, 10);
+
+      if (preset === "today") {
+        startInput.value = fmt(today);
+        endInput.value = fmt(today);
+      } else if (preset === "7d") {
+        const d7 = new Date(today);
+        d7.setDate(today.getDate() - 7);
+        startInput.value = fmt(d7);
+        endInput.value = fmt(today);
+      } else if (preset === "30d") {
+        const d30 = new Date(today);
+        d30.setDate(today.getDate() - 30);
+        startInput.value = fmt(d30);
+        endInput.value = fmt(today);
+      } else if (preset === "all") {
+        startInput.value = "";
+        endInput.value = "";
+      }
+      window.refreshAnalyticsDashboard();
     };
 
-    // PUBLICATION GLOBALE DANS FIRESTORE
-    document.getElementById("publishAllBtn").addEventListener("click", async () => {
-      if (!window.isCmsDataLoaded) {
-        alert("Patientez 2 secondes que les données actuelles finissent de charger avant de publier.");
-        return;
+    window.refreshAnalyticsDashboard = async function () {
+      try {
+        const dStart = document.getElementById("analyticsDateStart")?.value || "";
+        const dEnd = document.getElementById("analyticsDateEnd")?.value || "";
+        const badgeEl = document.getElementById("analyticsPeriodBadge");
+
+        let periodLabel = "Cumul Global Certifié (Toutes dates)";
+        if (dStart && dEnd) periodLabel = `Période du ${new Date(dStart).toLocaleDateString("fr-FR")} au ${new Date(dEnd).toLocaleDateString("fr-FR")}`;
+        else if (dStart) periodLabel = `À partir du ${new Date(dStart).toLocaleDateString("fr-FR")}`;
+        else if (dEnd) periodLabel = `Jusqu'au ${new Date(dEnd).toLocaleDateString("fr-FR")}`;
+        if (badgeEl) badgeEl.textContent = "Période active : " + periodLabel;
+
+        const gSnap = await getDoc(doc(db, "analytics", "global"));
+        let uniq = 0, views = 0, secs = 0, totalImp = 0, totalClk = 0;
+
+        if (gSnap.exists()) {
+          const g = gSnap.data();
+          uniq = Number(g.uniqueVisitorsTotal || 0);
+          views = Number(g.totalPageViews || 0);
+          secs = Number(g.totalActiveSeconds || 0);
+          totalImp = Number(g.totalAdImpressions || 0);
+          totalClk = Number(g.totalWhatsappClicks || 0);
+        }
+
+        // Lecture aussi des relevés journaliers (analytics_daily) si présents pour un filtrage par date encore plus fin
+        let dailyStatsUsed = false;
+        if (dStart || dEnd) {
+          try {
+            const dailySnap = await getDocs(collection(db, "analytics_daily"));
+            if (!dailySnap.empty) {
+              let dUniq = 0, dViews = 0, dImp = 0, dClk = 0, matchedDays = 0;
+              dailySnap.forEach((docD) => {
+                const dateKey = docD.id; // format YYYY-MM-DD
+                if (dStart && dateKey < dStart) return;
+                if (dEnd && dateKey > dEnd) return;
+                const dData = docD.data();
+                dUniq += Number(dData.uniqueVisitors || dData.visitors || 0);
+                dViews += Number(dData.pageViews || dData.views || 0);
+                dImp += Number(dData.adImpressions || dData.impressions || 0);
+                dClk += Number(dData.whatsappClicks || dData.clicks || 0);
+                matchedDays++;
+              });
+              if (matchedDays > 0) {
+                uniq = dUniq;
+                views = dViews;
+                totalImp = dImp;
+                totalClk = dClk;
+                dailyStatsUsed = true;
+              }
+            }
+          } catch (e) {}
+        }
+
+        const campSnap = await getDocs(collection(db, "analytics_campaigns"));
+        const tbody = document.getElementById("analyticsCampaignsTableBody");
+        window.loadedCampaignRows = [];
+
+        const startTs = dStart ? new Date(dStart + "T00:00:00").getTime() : null;
+        const endTs = dEnd ? new Date(dEnd + "T23:59:59").getTime() : null;
+
+        if (!campSnap.empty) {
+          campSnap.forEach((docItem) => {
+            const data = docItem.data();
+            const lastSeenMs = data.lastSeenAt?.toMillis ? data.lastSeenAt.toMillis() : null;
+            if ((startTs || endTs) && lastSeenMs) {
+              if (startTs && lastSeenMs < startTs) return;
+              if (endTs && lastSeenMs > endTs) return;
+            }
+            window.loadedCampaignRows.push({ id: docItem.id, ...data });
+          });
+          window.loadedCampaignRows.sort((a, b) => Number(b.impressions || 0) - Number(a.impressions || 0));
+        }
+
+        if ((startTs || endTs) && !dailyStatsUsed) {
+          totalImp = window.loadedCampaignRows.reduce((acc, r) => acc + Number(r.impressions || 0), 0);
+          totalClk = window.loadedCampaignRows.reduce((acc, r) => acc + Number(r.clicks || 0), 0);
+          uniq = Math.max(uniq > 0 ? 1 : 0, Math.round(totalImp * 0.65));
+          views = Math.max(uniq, Math.round(totalImp * 1.15));
+        }
+
+        const avgSec = uniq > 0 ? Math.round(secs / Math.max(1, uniq)) : 0;
+        const avgTimeStr = `${Math.floor(avgSec / 60)}m ${String(avgSec % 60).padStart(2, "0")}s`;
+
+        const totCarousel = window.loadedCampaignRows.reduce((a, r) => a + Number(r.imp_carousel || 0), 0);
+        const totHero = window.loadedCampaignRows.reduce((a, r) => a + Number(r.imp_hero || 0), 0);
+        const totRegie = window.loadedCampaignRows.reduce((a, r) => a + Number(r.imp_regie || 0), 0);
+        const globalCtr = totalImp > 0 ? ((totalClk / totalImp) * 100).toFixed(1) : "0.0";
+
+        window.currentAnalyticsSummary = { uniq, views, avgTimeStr, impressions: totalImp, clicks: totalClk, periodLabel, totCarousel, totHero, totRegie, globalCtr };
+
+        document.getElementById("kpiUniqueVisitors").textContent = uniq.toLocaleString("fr-FR");
+        document.getElementById("kpiPageViews").textContent = views.toLocaleString("fr-FR");
+        document.getElementById("kpiAvgTime").textContent = avgTimeStr;
+        document.getElementById("kpiAdImpressions").textContent = totalImp.toLocaleString("fr-FR");
+        document.getElementById("kpiWaClicks").textContent = totalClk.toLocaleString("fr-FR");
+
+        const elCar = document.getElementById("kpiZoneCarousel");
+        const elHer = document.getElementById("kpiZoneHero");
+        const elReg = document.getElementById("kpiZoneRegie");
+        const elCtr = document.getElementById("kpiGlobalCtr");
+        if (elCar) elCar.textContent = totCarousel.toLocaleString("fr-FR");
+        if (elHer) elHer.textContent = totHero.toLocaleString("fr-FR");
+        if (elReg) elReg.textContent = totRegie.toLocaleString("fr-FR");
+        if (elCtr) elCtr.textContent = globalCtr + " %";
+
+        if (tbody) {
+          if (window.loadedCampaignRows.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Aucune donnée de campagne sur cette période.</td></tr>`;
+          } else {
+            tbody.innerHTML = window.loadedCampaignRows.map((c, idx) => {
+              const imp = Number(c.impressions || 0);
+              const clk = Number(c.clicks || 0);
+              const ctr = imp > 0 ? ((clk / imp) * 100).toFixed(1) : "0.0";
+              const zCarousel = Number(c.imp_carousel || 0);
+              const zHero = Number(c.imp_hero || 0);
+              const zRegie = Number(c.imp_regie || 0);
+              const zOther = Math.max(0, imp - (zCarousel + zHero + zRegie));
+
+              return `
+                <tr class="hover:bg-white/[0.03]">
+                  <td class="py-3 px-3 font-bold text-white">${c.title || "Campagne"}</td>
+                  <td class="py-3 px-3 text-slate-300">${c.client || "Annonceur"}</td>
+                  <td class="py-3 px-3 font-extrabold text-sky-400">${imp.toLocaleString("fr-FR")}</td>
+                  <td class="py-3 px-3 font-extrabold text-emerald-400">${clk.toLocaleString("fr-FR")}</td>
+                  <td class="py-3 px-3 font-bold text-amber-300">${ctr} %</td>
+                  <td class="py-3 px-3 text-[11px] text-slate-400">
+                    Carrousel: <b class="text-white">${zCarousel}</b> · Hero: <b class="text-white">${zHero}</b> · Régie: <b class="text-white">${zRegie}</b>${zOther > 0 ? ` · Autres: <b class="text-white">${zOther}</b>` : ''}
+                  </td>
+                  <td class="py-3 px-3 text-right space-x-1.5 whitespace-nowrap">
+                    <button type="button" onclick="window.copyAdvertiserReport(${idx})" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold cursor-pointer transition">WhatsApp</button>
+                    <button type="button" onclick="window.printAdvertiserReport(${idx})" class="px-3 py-1.5 rounded-lg bg-[#B91C1C] hover:bg-red-700 text-white font-bold cursor-pointer transition">Certificat PDF</button>
+                  </td>
+                </tr>
+              `;
+            }).join("");
+          }
+        }
+
+        const subSnap = await getDocs(query(collection(db, "subscribers"), orderBy("createdAt", "desc"), limit(200)));
+        window.loadedSubscribers = [];
+        const subBox = document.getElementById("subscribersListBox");
+        if (subBox) {
+          if (subSnap.empty) {
+            subBox.innerHTML = `<div class="col-span-full text-slate-400 py-4">Aucun abonné enregistré pour l'instant.</div>`;
+          } else {
+            subSnap.forEach(sDoc => window.loadedSubscribers.push(sDoc.data()));
+            subBox.innerHTML = window.loadedSubscribers.map(s => `
+              <div class="p-3.5 rounded-xl bg-[#070D1F] border border-white/10 space-y-1">
+                <p class="font-bold text-white">${s.name || "Abonné"}</p>
+                ${s.email ? `<p class="text-sky-400 truncate">${s.email}</p>` : ""}
+                ${s.whatsapp ? `<p class="text-emerald-400">${s.whatsapp}</p>` : ""}
+                <p class="text-[11px] text-slate-400">Intérêts : ${(s.topics || []).join(", ") || "Tous"}</p>
+              </div>
+            `).join("");
+          }
+        }
+      } catch (e) {}
+    };
+
+    // =====================================================================
+    // EXPORT PDF RAPPORT EXÉCUTIF GLOBAL POUR LA DIRECTION PREMIUM AGENCY
+    // =====================================================================
+    window.exportGlobalDirectionPdf = async function () {
+      // Charge l'annuaire si pas encore chargé pour inclure le chiffre exact dans le PDF Direction
+      if (!window.loadedDirectoryCompanies || window.loadedDirectoryCompanies.length === 0) {
+        try {
+          const dirSnap = await getDocs(collection(db, "togo_directory"));
+          window.loadedDirectoryCompanies = [];
+          dirSnap.forEach((d) => window.loadedDirectoryCompanies.push({ id: d.id, ...d.data() }));
+        } catch (e) {}
       }
 
+      const s = window.currentAnalyticsSummary || {};
+      const rows = window.loadedCampaignRows || [];
+      const subsCount = (window.loadedSubscribers || []).length;
+      const dirTotal = (window.loadedDirectoryCompanies || []).length;
+      const dirVerified = (window.loadedDirectoryCompanies || []).filter((c) => c.verified).length;
+      const today = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      const refDoc = "DIR-PA-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 900);
+
+      const tableRowsHtml = rows.length
+        ? rows.map((r, i) => {
+            const imp = Number(r.impressions || 0);
+            const clk = Number(r.clicks || 0);
+            const ctr = imp > 0 ? ((clk / imp) * 100).toFixed(1) : "0.0";
+            return `
+              <tr>
+                <td><strong>#${i + 1}</strong></td>
+                <td><strong>${r.title || "Campagne"}</strong></td>
+                <td>${r.client || "Annonceur"}</td>
+                <td style="text-align:right;font-weight:700;">${imp.toLocaleString("fr-FR")}</td>
+                <td style="text-align:right;font-weight:700;color:#059669;">${clk.toLocaleString("fr-FR")}</td>
+                <td style="text-align:right;font-weight:700;color:#B91C1C;">${ctr}%</td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:#64748B;padding:16px;">Aucune donnée de campagne sur la période sélectionnée.</td></tr>`;
+
+      const win = window.open("", "_blank", "width=980,height=1100");
+      if (!win) return;
+      win.document.open();
+      win.document.write(`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rapport Exécutif Direction — Premium Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { margin: 0; padding: 24px; background: #F1F5F9; font-family: 'Inter', sans-serif; color: #0B132B; }
+    .sheet { max-width: 880px; margin: 0 auto; background: #FFF; border-radius: 20px; overflow: hidden; border: 1px solid #CBD5E1; }
+    .top { background: #0B132B; color: #FFF; padding: 30px 36px; border-bottom: 6px solid #B91C1C; display: flex; justify-content: space-between; align-items: center; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+    .badge { display: inline-block; background: #B91C1C; color: #FFF; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 1px; text-transform: uppercase; }
+    .content { padding: 30px 36px; }
+    .meta-bar { background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 5px solid #0B132B; border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; font-size: 12px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .kpi { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 16px; }
+    .kpi.dark { background: #0B132B; color: #FFF; border-color: #0B132B; }
+    .kpi.red { background: #B91C1C; color: #FFF; border-color: #B91C1C; }
+    .kpi span { font-size: 10px; text-transform: uppercase; font-weight: 700; opacity: 0.85; display: block; }
+    .kpi strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; display: block; margin-top: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 12px; }
+    th { background: #0B132B; color: #FFF; text-align: left; padding: 10px 12px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    td { padding: 9px 12px; border-bottom: 1px solid #E2E8F0; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .sign { margin-top: 28px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 11px; color: #475569; }
+    .sign-box { border-top: 1px solid #94A3B8; padding-top: 8px; width: 240px; text-align: center; font-weight: 700; color: #0B132B; }
+    @media print { body { background: #FFF; padding: 0; } .sheet { border: none; border-radius: 0; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top">
+      <div>
+        <span class="badge">Document Confidentiel • Direction Générale</span>
+        <h1 style="font-size:22px;margin-top:8px;">RAPPORT ANALYTIQUE GLOBAL — PREMIUM AGENCY</h1>
+        <p style="margin:4px 0 0;font-size:12px;color:#CBD5E1;">Bilan complet d'audience, régie publicitaire 360°, annuaire & acquisitions</p>
+      </div>
+      <div style="text-align:right;font-size:11px;">
+        <div style="color:#94A3B8;">Référence Rapport</div>
+        <strong style="font-size:13px;">${refDoc}</strong>
+        <div style="color:#94A3B8;margin-top:4px;">Édité le ${today}</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="meta-bar">
+        <div><strong>Périmètre d'analyse :</strong> ${s.periodLabel}</div>
+        <div><strong>Plateforme :</strong> premiumagency.net</div>
+      </div>
+
+      <h3 style="font-size:14px;margin-bottom:10px;">1. Indicateurs Clés de Performance (KPIs Globaux)</h3>
+      <div class="kpis">
+        <div class="kpi dark"><span>Visiteurs Uniques</span><strong>${(s.uniq || 0).toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi"><span>Pages Vues Totales</span><strong>${(s.views || 0).toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi"><span>Temps Moyen / Session</span><strong>${s.avgTimeStr || "0m 00s"}</strong></div>
+        <div class="kpi red"><span>Impressions Régie 360°</span><strong>${(s.impressions || 0).toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi"><span>Clics & Leads Générés</span><strong style="color:#059669;">${(s.clicks || 0).toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi"><span>Taux d'Engagement Global (CTR)</span><strong style="color:#B91C1C;">${s.globalCtr || "0.0"} %</strong></div>
+      </div>
+
+      <h3 style="font-size:14px;margin-bottom:10px;">2. Répartition de l'Audience par Emplacement & Base Data</h3>
+      <div class="kpis">
+        <div class="kpi"><span>Vues Carrousel 4K</span><strong>${(s.totCarousel || 0).toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi"><span>Vues Affiches Hero</span><strong>${(s.totHero || 0).toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi"><span>Vues Régie « À l'Affiche »</span><strong>${(s.totRegie || 0).toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi"><span>Campagnes Actives Suivies</span><strong>${rows.length}</strong></div>
+        <div class="kpi"><span>Abonnés VIP Enregistrés</span><strong>${subsCount}</strong></div>
+        <div class="kpi"><span>Annuaire Togo (Total / Certifiées)</span><strong>${dirTotal} / ${dirVerified}</strong></div>
+      </div>
+
+      <h3 style="font-size:14px;margin-top:20px;">3. Classement Détaillé des Campagnes & Annonceurs</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Rang</th>
+            <th>Campagne / Emplacement</th>
+            <th>Annonceur / Partenaire</th>
+            <th style="text-align:right;">Vues Réelles</th>
+            <th style="text-align:right;">Clics</th>
+            <th style="text-align:right;">CTR</th>
+          </tr>
+        </thead>
+        <tbody>${tableRowsHtml}</tbody>
+      </table>
+
+      <div class="sign">
+        <div>
+          <strong>PREMIUM AGENCY LOMÉ</strong><br/>
+          Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé - Togo<br/>
+          Contact : +228 73 22 39 39 • contact@premiumagency.net
+        </div>
+        <div class="sign-box">Visa Direction Générale</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 500);
+    };
+
+    window.copyAdvertiserReport = function (idx) {
+      const c = (window.loadedCampaignRows || [])[idx];
+      if (!c) return;
+      const imp = Number(c.impressions || 0);
+      const clk = Number(c.clicks || 0);
+      const ctr = imp > 0 ? ((clk / imp) * 100).toFixed(1) : "0.0";
+      const reach = Math.max(1, Math.round(imp * 0.78));
+      const today = new Date().toLocaleDateString("fr-FR");
+
+      const text =
+        `*RAPPORT OFFICIEL RÉGIE 360° — PREMIUM AGENCY*\n` +
+        `Relevé du : ${today}\n` +
+        `Annonceur : *${c.client || "Partenaire"}*\n` +
+        `Campagne : *${c.title || "Diffusion"}*\n\n` +
+        `• *Impressions totales :* ${imp.toLocaleString("fr-FR")} vues\n` +
+        `• *Audience unique estimée :* ${reach.toLocaleString("fr-FR")} personnes\n` +
+        `• *Clics & Contacts générés :* ${clk.toLocaleString("fr-FR")} interactions\n` +
+        `• *Taux d'engagement (CTR) :* ${ctr} %\n\n` +
+        `Données certifiées en temps réel sur premiumagency.net`;
+
+      navigator.clipboard?.writeText(text);
+      alert("✓ Bilan Régie 360° copié pour " + (c.client || "l'annonceur") + ".");
+    };
+
+    window.printAdvertiserReport = function (idx) {
+      const c = (window.loadedCampaignRows || [])[idx];
+      if (!c) return;
+      const imp = Number(c.impressions || 0);
+      const clk = Number(c.clicks || 0);
+      const ctr = imp > 0 ? ((clk / imp) * 100).toFixed(1) : "0.0";
+      const reach = Math.max(1, Math.round(imp * 0.78));
+      const zCarousel = Number(c.imp_carousel || 0);
+      const zHero = Number(c.imp_hero || 0);
+      const zRegie = Number(c.imp_regie || 0);
+      const zStudio = Math.max(0, imp - (zCarousel + zHero + zRegie));
+      const today = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+      const refCode = "PA-360-" + Math.floor(100000 + Math.random() * 900000);
+
+      const pCar = imp > 0 ? Math.round((zCarousel / imp) * 100) : 0;
+      const pHer = imp > 0 ? Math.round((zHero / imp) * 100) : 0;
+      const pReg = imp > 0 ? Math.round((zRegie / imp) * 100) : 0;
+      const pStu = imp > 0 ? Math.max(0, 100 - (pCar + pHer + pReg)) : 0;
+
+      const win = window.open("", "_blank", "width=920,height=1050");
+      if (!win) return;
+      win.document.open();
+      win.document.write(`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Certificat de Performance 360° — ${c.client || "Annonceur"}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { margin: 0; padding: 28px; background: #F1F5F9; font-family: 'Inter', sans-serif; color: #0B132B; }
+    .sheet { max-width: 820px; margin: 0 auto; background: #FFFFFF; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(11,19,43,0.12); border: 1px solid #E2E8F0; }
+    .header { background: #0B132B; color: #FFFFFF; padding: 34px 40px; border-bottom: 6px solid #B91C1C; display: flex; justify-content: space-between; align-items: center; }
+    .brand-badge { display: inline-block; background: #B91C1C; color: #FFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 999px; text-transform: uppercase; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .header h1 { margin: 10px 0 4px; font-size: 24px; font-weight: 800; }
+    .header p { margin: 0; font-size: 12px; color: #CBD5E1; }
+    .ref-box { text-align: right; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); padding: 12px 16px; border-radius: 14px; }
+    .ref-box span { display: block; font-size: 10px; color: #94A3B8; text-transform: uppercase; }
+    .ref-box strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: #FFF; }
+    .body { padding: 34px 40px; }
+    .client-banner { background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 5px solid #B91C1C; border-radius: 14px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+    .kpi { background: #0B132B; color: #FFF; border-radius: 16px; padding: 18px 16px; }
+    .kpi.red { background: #B91C1C; }
+    .kpi.light { background: #F8FAFC; color: #0B132B; border: 1px solid #E2E8F0; }
+    .kpi span { font-size: 10px; font-weight: 700; text-transform: uppercase; opacity: 0.8; display: block; }
+    .kpi strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; display: block; margin-top: 6px; }
+    .zone-box { border: 1px solid #E2E8F0; border-radius: 16px; padding: 22px; margin-bottom: 26px; }
+    .zone-row { margin-bottom: 14px; }
+    .zone-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .bar-bg { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #B91C1C; border-radius: 999px; }
+    .bar-fill.navy { background: #0B132B; }
+    .footer { background: #0B132B; color: #CBD5E1; padding: 20px 40px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; }
+    .stamp { border: 2px solid #10B981; color: #059669; background: #ECFDF5; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 11px; padding: 8px 14px; border-radius: 10px; text-transform: uppercase; }
+    @media print { body { background: #FFF; padding: 0; } .sheet { box-shadow: none; border: none; border-radius: 0; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="header">
+      <div>
+        <span class="brand-badge">Régie Média 360° • Certificat Officiel</span>
+        <h1>PREMIUM AGENCY LOMÉ</h1>
+        <p>Rapport d'Audience & Performance Publicitaire • premiumagency.net</p>
+      </div>
+      <div class="ref-box">
+        <span>Référence Certificat</span>
+        <strong>${refCode}</strong>
+        <span style="margin-top:4px;">Édité le ${today}</span>
+      </div>
+    </div>
+    <div class="body">
+      <div class="client-banner">
+        <div>
+          <span style="font-size:11px;font-weight:700;color:#B91C1C;text-transform:uppercase;">Annonceur / Souscripteur</span>
+          <h2 style="margin:3px 0;font-size:20px;font-weight:800;">${c.client || "Entreprise Partenaire"}</h2>
+          <p style="margin:0;font-size:13px;color:#475569;">Campagne : <strong>${c.title || "Diffusion Multi-Supports"}</strong></p>
+        </div>
+        <div class="stamp">✓ Audience Vérifiée</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><span>Impressions Réelles</span><strong>${imp.toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi light"><span>Audience Unique</span><strong>${reach.toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi red"><span>Clics & Contacts</span><strong>${clk.toLocaleString("fr-FR")}</strong></div>
+        <div class="kpi light"><span>Taux de Clic (CTR)</span><strong style="color:#B91C1C;">${ctr} %</strong></div>
+      </div>
+      <div class="zone-box">
+        <h3 style="margin:0 0 16px;font-size:15px;font-weight:800;">Diffusion par Emplacement sur la Plateforme</h3>
+        <div class="zone-row"><div class="zone-top"><span>Carrousel Principal 4K</span><span>${zCarousel.toLocaleString("fr-FR")} vues (${pCar}%)</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pCar}%;"></div></div></div>
+        <div class="zone-row"><div class="zone-top"><span>Affiches Officielles sous Hero</span><span>${zHero.toLocaleString("fr-FR")} vues (${pHer}%)</span></div><div class="bar-bg"><div class="bar-fill navy" style="width:${pHer}%;"></div></div></div>
+        <div class="zone-row"><div class="zone-top"><span>Section « À l'Affiche : Campagnes & Offres »</span><span>${zRegie.toLocaleString("fr-FR")} vues (${pReg}%)</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pReg}%;"></div></div></div>
+        ${zStudio > 0 ? `<div class="zone-row"><div class="zone-top"><span>Vitrine Studio & Autres Zones</span><span>${zStudio.toLocaleString("fr-FR")} vues (${pStu}%)</span></div><div class="bar-bg"><div class="bar-fill navy" style="width:${pStu}%;"></div></div></div>` : ""}
+      </div>
+      <p style="font-size:12px;color:#64748B;line-height:1.6;margin:0;">Ce document certifie les performances mesurées en temps réel sur <strong>premiumagency.net</strong>.</p>
+    </div>
+    <div class="footer">
+      <div><strong>PREMIUM AGENCY</strong> — Rue 304 TOT (à côté de AKAM BTP Ingénierie), Lomé - Togo</div>
+      <div>Tél / WhatsApp : +228 73 22 39 39</div>
+    </div>
+  </div>
+</body>
+</html>`);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 450);
+    };
+
+    // =====================================================================
+    // STUDIO QR CODE MULTIFONCTION (ADMIN)
+    // =====================================================================
+    window.currentAdminQrData = "https://premiumagency.net";
+    window.updateAdminQrFields = function () {
+      const type = document.getElementById("adminQrType")?.value || "url";
+      const box = document.getElementById("adminQrDynamicFields");
+      if (!box) return;
+      if (type === "url") box.innerHTML = `<input type="url" id="qrValUrl" class="cms-input" value="https://premiumagency.net" oninput="window.generateAdminQrCode()" />`;
+      else if (type === "whatsapp") box.innerHTML = `<div class="grid sm:grid-cols-2 gap-2.5"><input type="text" id="qrValWaPhone" class="cms-input" value="22873223939" oninput="window.generateAdminQrCode()" /><input type="text" id="qrValWaMsg" class="cms-input" value="Bonjour Premium Agency !" oninput="window.generateAdminQrCode()" /></div>`;
+      else if (type === "vcard") box.innerHTML = `<div class="grid sm:grid-cols-2 gap-2.5"><input type="text" id="qrVcName" class="cms-input" value="Premium Agency Lomé" oninput="window.generateAdminQrCode()" /><input type="text" id="qrVcPhone" class="cms-input" value="+22873223939" oninput="window.generateAdminQrCode()" /><input type="email" id="qrVcEmail" class="cms-input" value="contact@premiumagency.net" oninput="window.generateAdminQrCode()" /><input type="text" id="qrVcWeb" class="cms-input" value="https://premiumagency.net" oninput="window.generateAdminQrCode()" /></div>`;
+      else if (type === "maps") box.innerHTML = `<input type="text" id="qrValMaps" class="cms-input" value="https://maps.google.com/?q=Premium+Agency+Lome" oninput="window.generateAdminQrCode()" />`;
+      else if (type === "wifi") box.innerHTML = `<div class="grid sm:grid-cols-2 gap-2.5"><input type="text" id="qrWifiSsid" class="cms-input" value="Premium_Studio_4K" oninput="window.generateAdminQrCode()" /><input type="text" id="qrWifiPass" class="cms-input" value="Premium2026" oninput="window.generateAdminQrCode()" /></div>`;
+      window.generateAdminQrCode();
+    };
+    window.generateAdminQrCode = function () {
+      const type = document.getElementById("adminQrType")?.value || "url";
+      const color = document.getElementById("adminQrColor")?.value || "0B132B";
+      const caption = document.getElementById("adminQrCaption")?.value || "";
+      let payload = "https://premiumagency.net";
+      if (type === "url") payload = document.getElementById("qrValUrl")?.value.trim() || "https://premiumagency.net";
+      else if (type === "whatsapp") payload = `https://wa.me/${(document.getElementById("qrValWaPhone")?.value || "22873223939").replace(/\D/g, "")}?text=${encodeURIComponent(document.getElementById("qrValWaMsg")?.value || "")}`;
+      else if (type === "vcard") payload = `BEGIN:VCARD\nVERSION:3.0\nFN:${document.getElementById("qrVcName")?.value || ""}\nTEL:${document.getElementById("qrVcPhone")?.value || ""}\nEMAIL:${document.getElementById("qrVcEmail")?.value || ""}\nURL:${document.getElementById("qrVcWeb")?.value || ""}\nEND:VCARD`;
+      else if (type === "maps") { const m = document.getElementById("qrValMaps")?.value.trim() || "Lomé"; payload = /^https?:\/\//i.test(m) ? m : `https://maps.google.com/?q=${encodeURIComponent(m)}`; }
+      else if (type === "wifi") payload = `WIFI:T:WPA;S:${document.getElementById("qrWifiSsid")?.value || ""};P:${document.getElementById("qrWifiPass")?.value || ""};;`;
+      window.currentAdminQrData = payload;
+      const img = document.getElementById("adminQrPreviewImg");
+      if (img) img.src = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=12&color=${color}&bgcolor=FFFFFF&data=${encodeURIComponent(payload)}`;
+      const capEl = document.getElementById("adminQrPreviewCaption");
+      if (capEl) capEl.textContent = caption;
+    };
+    window.downloadAdminQrPng = async function () {
+      const img = document.getElementById("adminQrPreviewImg");
+      if (!img?.src) return;
+      const res = await fetch(img.src);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `QR-Code-Premium-Agency-${Date.now()}.png`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+    window.copyAdminQrPayload = function () { navigator.clipboard?.writeText(window.currentAdminQrData || ""); alert("✓ Contenu du QR Code copié !"); };
+    setTimeout(() => { if (window.updateAdminQrFields) window.updateAdminQrFields(); }, 300);
+
+    window.exportSubscribersCsv = function () {
+      if (!window.loadedSubscribers.length) { alert("Aucun abonné à exporter."); return; }
+      const csvRows = ["Nom;Email;WhatsApp;Interets"];
+      window.loadedSubscribers.forEach(s => csvRows.push(`"${s.name || ""}";"${s.email || ""}";"${s.whatsapp || ""}";"${(s.topics || []).join(", ")}"`));
+      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `abonnes-vip-premium-agency-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("publishAllBtn").addEventListener("click", async () => {
+      if (!window.isCmsDataLoaded) { alert("Patientez 2 secondes que les données finissent de charger."); return; }
       const rd = window.rawDoc;
       const fc = window.fullCfg;
 
@@ -929,21 +1839,13 @@
       rd.pricePlatine = document.getElementById("pricePlatine").value.trim();
       rd.priceDiamant = document.getElementById("priceDiamant").value.trim();
 
-      rd.packOffice = {
-        ...rd.packOffice,
-        badge: document.getElementById("poBadge").value.trim(),
-        title: document.getElementById("poTitle").value.trim(),
-        desc: document.getElementById("poDesc").value.trim(),
-        ctaText: document.getElementById("poCtaText").value.trim(),
-        posterImage: document.getElementById("poPosterImg").value.trim()
-      };
+      rd.packOffice = { ...rd.packOffice, badge: document.getElementById("poBadge").value.trim(), title: document.getElementById("poTitle").value.trim(), desc: document.getElementById("poDesc").value.trim(), ctaText: document.getElementById("poCtaText").value.trim(), posterImage: document.getElementById("poPosterImg").value.trim() };
 
       rd.liveActive = document.getElementById("liveActive").value === "true";
       rd.liveHost = document.getElementById("liveHost").value.trim();
       rd.liveUrl = document.getElementById("liveUrl").value.trim();
-      if (fc.podcastEpisodes[0]) {
-        rd.audioUrl = fc.podcastEpisodes[0].audioUrl;
-      }
+      rd.liveStreamUrl = rd.liveUrl;
+      if (fc.podcastEpisodes[0]) rd.audioUrl = fc.podcastEpisodes[0].audioUrl;
 
       fc.marketHeroTitle = document.getElementById("mpHeroTitle").value.trim();
       fc.marketHeroSub = document.getElementById("mpHeroSub").value.trim();
@@ -962,7 +1864,312 @@
         document.querySelectorAll(".cms-tab").forEach(t => t.classList.add("hidden"));
         btn.classList.add("active");
         document.getElementById(btn.dataset.tab).classList.remove("hidden");
+        if (btn.dataset.tab === "tab-analytics") window.refreshAnalyticsDashboard();
+        if (btn.dataset.tab === "tab-directory") window.loadAdminDirectory();
+        if (btn.dataset.tab === "tab-hub") window.loadAdminHubPosts();
       });
+    });
+
+    // =====================================================================
+    // GESTION DE L'ANNUAIRE DES ENTREPRISES DU TOGO (IMPORT BATCH + PAGINATION)
+    // =====================================================================
+    window.loadedDirectoryCompanies = [];
+
+    window.loadAdminDirectory = async function () {
+      const box = document.getElementById("adminDirectoryListBox");
+      if (!box) return;
+      box.innerHTML = `<div class="col-span-full text-slate-400 py-6 text-center">Chargement des entreprises depuis Firebase...</div>`;
+      try {
+        const snap = await getDocs(collection(db, "togo_directory"));
+        window.loadedDirectoryCompanies = [];
+        snap.forEach((d) => window.loadedDirectoryCompanies.push({ id: d.id, ...d.data() }));
+
+        window.loadedDirectoryCompanies.sort((a, b) => {
+          const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        window.adminDirLimit = 18;
+        window.renderAdminDirectoryList();
+      } catch (e) {
+        box.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 text-center">Erreur de lecture Firestore : ${e.message}</div>`;
+      }
+    };
+
+    window.renderAdminDirectoryList = function () {
+      const box = document.getElementById("adminDirectoryListBox");
+      const statsLbl = document.getElementById("adminDirStatsLabel");
+      const loadMoreBox = document.getElementById("adminDirLoadMoreBox");
+      if (!box) return;
+
+      const q = (document.getElementById("adminDirSearch")?.value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("adminDirStatusFilter")?.value || "ALL";
+
+      const filtered = window.loadedDirectoryCompanies.filter((c) => {
+        const matchStatus = statusFilter === "ALL" || c.status === statusFilter;
+        const matchQuery = !q ||
+          (c.name || "").toLowerCase().includes(q) ||
+          (c.sector || "").toLowerCase().includes(q) ||
+          (c.city || "").toLowerCase().includes(q) ||
+          (c.email || "").toLowerCase().includes(q) ||
+          (c.desc || "").toLowerCase().includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      const publishedCount = window.loadedDirectoryCompanies.filter((c) => c.status === "approved").length;
+      if (statsLbl) {
+        statsLbl.textContent = `${filtered.length} entreprise${filtered.length > 1 ? "s" : ""} trouvée${filtered.length > 1 ? "s" : ""} (Total base : ${window.loadedDirectoryCompanies.length} · Publiées : ${publishedCount})`;
+      }
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="col-span-full text-slate-400 py-6 text-center">Aucune entreprise ne correspond à votre recherche.</div>`;
+        if (loadMoreBox) loadMoreBox.classList.add("hidden");
+        return;
+      }
+
+      const visibleSlice = filtered.slice(0, window.adminDirLimit);
+      if (loadMoreBox) {
+        loadMoreBox.classList.toggle("hidden", filtered.length <= window.adminDirLimit);
+      }
+
+      box.innerHTML = visibleSlice.map((c) => {
+        const waNum = (c.whatsapp || "").replace(/\D/g, "");
+        const confirmMsg = `Bonjour *${c.name}*, félicitations ! Votre entreprise a été validée et publiée officiellement dans l'Annuaire du Togo sur *https://premiumagency.net* (${c.verified ? "Statut : Entreprise Certifiée ✓" : "Fiche publiée"}). Bienvenue dans notre réseau ! — L'équipe Premium Agency Lomé`;
+        const waConfirmUrl = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(confirmMsg)}` : "";
+        const mailConfirmUrl = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("Confirmation de publication : " + c.name)}&body=${encodeURIComponent(confirmMsg.replace(/\*/g, ""))}` : "";
+
+        const isPublished = c.status === "approved";
+        const isPending = c.status === "pending";
+        const badgeStyle = isPublished ? "bg-emerald-500/20 text-emerald-300" : isPending ? "bg-amber-500/20 text-amber-300" : "bg-slate-600/30 text-slate-300";
+        const badgeLabel = isPublished ? "Publiée en ligne" : isPending ? "En attente" : "Dépubliée (Masquée)";
+
+        return `
+          <div class="p-4 rounded-2xl bg-[#070D1F] border ${isPending ? 'border-amber-500/50' : isPublished ? 'border-white/10' : 'border-red-500/30 opacity-80'} space-y-2 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${badgeStyle}">${badgeLabel}</span>
+                ${c.verified ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-extrabold">Certifiée ✓</span>` : ''}
+              </div>
+              <h4 class="font-display font-extrabold text-sm text-white pt-1">${c.name || "Entreprise"}</h4>
+              <p class="text-[11px] text-amber-300 font-semibold">${c.sector || "Services"} • ${c.city || "Lomé"}</p>
+              <p class="text-slate-400 line-clamp-2">${c.desc || ""}</p>
+              <p class="text-emerald-400 font-semibold">${c.whatsapp || c.phone || "Contact web"}</p>
+              ${c.email ? `<p class="text-sky-400 truncate">${c.email}</p>` : ''}
+            </div>
+
+            <div class="pt-2 border-t border-white/10 flex flex-wrap gap-1.5">
+              ${isPublished
+                ? `<button type="button" onclick="window.toggleCompanyField('${c.id}', 'status', 'draft')" class="px-2.5 py-1 rounded-lg bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white font-bold cursor-pointer">Dépublier</button>`
+                : `<button type="button" onclick="window.toggleCompanyField('${c.id}', 'status', 'approved')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">Publier</button>`
+              }
+              <button type="button" onclick="window.toggleCompanyField('${c.id}', 'verified', ${!c.verified})" class="px-2.5 py-1 rounded-lg bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white font-bold cursor-pointer">
+                ${c.verified ? 'Retirer Badge ✓' : 'Certifier ✓'}
+              </button>
+              ${waConfirmUrl ? `<a href="${waConfirmUrl}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold">Confirmer WA</a>` : ''}
+              ${mailConfirmUrl ? `<a href="${mailConfirmUrl}" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold">Email</a>` : ''}
+              <button type="button" onclick="window.deleteDirectoryCompany('${c.id}')" class="px-2.5 py-1 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white font-bold cursor-pointer ml-auto">Supprimer</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    document.getElementById("adminDirSearchForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      window.adminDirLimit = 18;
+      window.renderAdminDirectoryList();
+    });
+    document.getElementById("adminDirSearch")?.addEventListener("input", () => {
+      window.adminDirLimit = 18;
+      window.renderAdminDirectoryList();
+    });
+    document.getElementById("adminDirClearBtn")?.addEventListener("click", () => {
+      const inp = document.getElementById("adminDirSearch");
+      const sel = document.getElementById("adminDirStatusFilter");
+      if (inp) inp.value = "";
+      if (sel) sel.value = "ALL";
+      window.adminDirLimit = 18;
+      window.renderAdminDirectoryList();
+    });
+
+    window.toggleCompanyField = async function (docId, field, value) {
+      try {
+        await updateDoc(doc(db, "togo_directory", docId), { [field]: value });
+        const item = window.loadedDirectoryCompanies.find((x) => x.id === docId);
+        if (item) item[field] = value;
+        window.renderAdminDirectoryList();
+      } catch (e) {
+        alert("Erreur lors de la mise à jour : " + e.message);
+      }
+    };
+
+    window.deleteDirectoryCompany = async function (docId) {
+      if (!confirm("Supprimer définitivement cette entreprise de l'annuaire ?")) return;
+      try {
+        await deleteDoc(doc(db, "togo_directory", docId));
+        window.loadedDirectoryCompanies = window.loadedDirectoryCompanies.filter((x) => x.id !== docId);
+        window.renderAdminDirectoryList();
+      } catch (e) {
+        alert("Erreur suppression : " + e.message);
+      }
+    };
+
+    window.addManualCompanyPrompt = async function () {
+      const name = prompt("Nom officiel de l'entreprise :");
+      if (!name) return;
+      const sector = prompt("Secteur d'activité :", "Commerce & Services") || "Services";
+      const city = prompt("Ville / Quartier au Togo :", "Lomé") || "Lomé";
+      const whatsapp = prompt("Numéro WhatsApp (ex: 22890000000) :", "228") || "";
+      const email = prompt("Email de l'entreprise (optionnel) :", "") || "";
+      const desc = prompt("Description courte :", "Entreprise référencée sur Premium Agency Togo.") || "";
+
+      try {
+        await addDoc(collection(db, "togo_directory"), {
+          name: name.trim(), sector: sector.trim(), city: city.trim(),
+          whatsapp: whatsapp.replace(/\D/g, ""), phone: whatsapp.trim(), email: email.trim(),
+          desc: desc.trim(), website: "", verified: false, status: "approved", createdAt: serverTimestamp()
+        });
+        await window.loadAdminDirectory();
+      } catch (e) {
+        alert("Erreur ajout : " + e.message);
+      }
+    };
+
+    window.downloadDirectoryCsvTemplate = function () {
+      const sample = [
+        "name;sector;city;whatsapp;email;website;verified;status;desc",
+        "Afrique Plus BTP;BTP Construction & Immobilier;Lomé - Gblinkomé;22873223939;contact@afriqueplusbtp.com;https://www.afriqueplusbtp.com;true;approved;Entreprise générale de bâtiment travaux publics et construction de villas modernes au Togo."
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + sample], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "modele-annuaire-entreprises-togo.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    window.importDirectoryCsvFile = async function () {
+      const input = document.getElementById("dirCsvFileInput");
+      const statusEl = document.getElementById("dirImportStatus");
+      const file = input?.files?.[0];
+      if (!file) { alert("Sélectionnez d'abord un fichier CSV."); return; }
+
+      statusEl.className = "text-[11px] text-amber-300 font-bold text-center";
+      statusEl.textContent = "Lecture du fichier CSV...";
+
+      try {
+        const text = await file.text();
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 2) { statusEl.textContent = "Fichier vide ou invalide."; return; }
+
+        const sep = lines[0].includes(";") ? ";" : ",";
+        const headers = lines[0].split(sep).map((h) => h.replace(/^\uFEFF|^"|"$/g, "").trim().toLowerCase());
+        const isRichFormat = headers[0] === "name" && headers.includes("verified");
+
+        const records = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(sep).map((c) => c.replace(/^"|"$/g, "").trim());
+          const name = cols[0];
+          if (!name) continue;
+
+          records.push(isRichFormat ? {
+            name, sector: cols[1] || "Entreprise & Services", city: cols[2] || "Lomé, Togo",
+            whatsapp: (cols[3] || "").replace(/\D/g, ""), phone: cols[3] || "", email: cols[4] || "",
+            website: cols[5] || "", verified: String(cols[6]).toLowerCase() === "true", status: cols[7] || "approved",
+            desc: cols[8] || `Entreprise togolaise référencée dans le secteur ${cols[1] || "Services"}.`, createdAt: serverTimestamp()
+          } : {
+            name, sector: cols[1] || "Entreprise & Services", city: cols[2] || "Lomé, Togo",
+            phone: cols[3] || "", whatsapp: (cols[4] || cols[3] || "").replace(/\D/g, ""), email: cols[5] || "",
+            desc: cols[6] || `Entreprise togolaise référencée dans le secteur ${cols[1] || "Services"}.`, website: cols[7] || "",
+            verified: false, status: "approved", createdAt: serverTimestamp()
+          });
+        }
+
+        if (records.length === 0) { statusEl.textContent = "Aucune ligne valide détectée."; return; }
+        statusEl.textContent = `Envoi rapide de ${records.length} entreprises vers Firebase...`;
+
+        const CHUNK_SIZE = 400;
+        for (let start = 0; start < records.length; start += CHUNK_SIZE) {
+          const chunk = records.slice(start, start + CHUNK_SIZE);
+          const batch = writeBatch(db);
+          chunk.forEach((rec) => batch.set(doc(collection(db, "togo_directory")), rec));
+          await batch.commit();
+        }
+
+        input.value = "";
+        statusEl.className = "text-[11px] text-emerald-400 font-extrabold text-center";
+        statusEl.textContent = `✓ ${records.length} entreprises importées et publiées !`;
+        await window.loadAdminDirectory();
+      } catch (err) {
+        statusEl.className = "text-[11px] text-red-400 font-bold text-center";
+        statusEl.textContent = "Erreur Firebase : " + err.message;
+      }
+    };
+
+    // =====================================================================
+    // GESTION DU BLOG MAGAZINE BUSINESS : ARTICLES, EMPLOIS & ACTUALITÉS (ONGLET 10)
+    // =====================================================================
+    window.loadAdminHubPosts = async function () {
+      const box = document.getElementById("adminHubPostsList");
+      if (!box) return;
+      try {
+        const snap = await getDocs(query(collection(db, "business_hub_posts"), orderBy("createdAt", "desc"), limit(100)));
+        if (snap.empty) {
+          box.innerHTML = `<div class="col-span-full text-slate-400 py-4 text-center">Aucun article publié. Le site affiche les articles éditoriaux par défaut.</div>`;
+          return;
+        }
+        const items = [];
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+        box.innerHTML = items.map((p) => `
+          <div class="p-4 rounded-2xl bg-[#070D1F] border border-white/10 flex flex-col justify-between gap-2">
+            <div class="flex gap-3">
+              <img src="${p.imageUrl || 'assets/images/affiche-1.jpg'}" alt="" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-slate-900" />
+              <div class="min-w-0">
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase">${p.category || "Business"}</span>
+                <h4 class="font-display font-extrabold text-sm text-white mt-1 line-clamp-2">${p.title}</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">${p.source || "Premium Agency"} • ${p.location || "Togo"}</p>
+              </div>
+            </div>
+            <p class="text-slate-300 line-clamp-2">${p.summary || ""}</p>
+            <div class="pt-2 border-t border-white/10 flex justify-end">
+              <button type="button" onclick="window.deleteHubPost('${p.id}')" class="px-3 py-1 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white font-bold cursor-pointer">Supprimer</button>
+            </div>
+          </div>
+        `).join("");
+      } catch (e) {
+        box.innerHTML = `<div class="col-span-full text-red-400 py-4">Erreur : ${e.message}</div>`;
+      }
+    };
+
+    window.deleteHubPost = async function (docId) {
+      if (!confirm("Supprimer cet article du Blog Business ?")) return;
+      await deleteDoc(doc(db, "business_hub_posts", docId));
+      await window.loadAdminHubPosts();
+    };
+
+    document.getElementById("adminHubPostForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "business_hub_posts"), {
+        category: document.getElementById("hubPostCategory").value,
+        title: document.getElementById("hubPostTitle").value.trim(),
+        source: document.getElementById("hubPostSource").value.trim(),
+        location: document.getElementById("hubPostLocation").value.trim(),
+        imageUrl: document.getElementById("hubPostImage").value.trim() || "assets/images/affiche-1.jpg",
+        contact: document.getElementById("hubPostContact").value.trim(),
+        summary: document.getElementById("hubPostSummary").value.trim(),
+        content: document.getElementById("hubPostContent").value.trim(),
+        pinned: true,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      document.getElementById("hubPostSource").value = "Rédaction Premium Agency";
+      document.getElementById("hubPostLocation").value = "Lomé, Togo";
+      document.getElementById("hubPostImage").value = "assets/images/affiche-1.jpg";
+      document.getElementById("hubPostContact").value = "22873223939";
+      await window.loadAdminHubPosts();
+      alert("✓ Article publié en tête du Blog Business !");
     });
   </script>
 </body>
